@@ -42,7 +42,6 @@
     {
       "id": "s05",
       "type": "fact",
-      "query": "solar system planets",
       "value": "99.8%",
       "label": "of the Solar System's mass",
       "narration": "The Sun holds about ninety-nine point eight percent of all the mass in the Solar System. Everything else, including Jupiter, is the leftovers.",
@@ -51,7 +50,7 @@
     {
       "id": "s06",
       "type": "image",
-      "query": "Jupiter Juno",
+      "query": "Jupiter Hubble",
       "caption": "Jupiter",
       "narration": "Even Jupiter, the giant of the planets, is small next to it. Nearly a thousand Jupiters would fit inside the Sun.",
       "seconds": 8
