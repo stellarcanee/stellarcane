@@ -4,6 +4,8 @@ export type SceneBase = {
   id: string;
   /** Narration line read by the cloned voice (Kaggle notebook reads this). */
   narration?: string;
+  /** German translation of the line, for the second audio track. */
+  narrationDe?: string;
   /** Fallback length in seconds when no timing.json exists yet. */
   seconds: number;
   /** Reuse the image of another scene (e.g. "s02") instead of searching a new one. */
@@ -52,14 +54,20 @@ export type VideoConfig = {
   episode: number;
   fps: number;
   scenes: Scene[];
-  /** Contiguous scene ids that form the vertical Short. */
-  short: { scenes: string[] };
+  /** "short" = stand-alone Short episode: no long video, all scenes form one Short. */
+  format?: "long" | "short";
+  /** 2–3 vertical Shorts cut from this episode. Scene order is free (a later scene can be the hook). */
+  shorts?: ShortDef[];
+  /** Old form with a single Short; still accepted. */
+  short?: { scenes: string[] };
 };
+
+export type ShortDef = { id: string; title?: string; scenes: string[] };
 
 export type AssetEntry = { file: string; title: string; nasaId: string; credit: string };
 export type Assets = Record<string, AssetEntry>;
 
-/** Written by the Kaggle notebook: seconds from the start of narration.wav. */
+/** Written by the Kaggle notebook: seconds from the start of the narration. */
 export type Timing = { total: number; scenes: Record<string, { start: number; duration: number }> };
 
 /** Written by the Kaggle notebook (Whisper word timestamps). */
@@ -70,7 +78,8 @@ export type EpisodeData = {
   assets: Assets;
   timing: Timing | null;
   captions: Caption[];
-  hasAudio: boolean;
+  /** File name of the narration in the episode folder, or null. */
+  audio: string | null;
 };
 
-export type EpisodeProps = { episode: string; data?: EpisodeData };
+export type EpisodeProps = { episode: string; /** Which Short to render (id in `shorts`). */ short?: string; data?: EpisodeData };

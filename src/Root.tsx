@@ -13,7 +13,7 @@ const metadata =
     return {
       props: { ...props, data },
       fps: data.config.fps,
-      durationInFrames: totalFrames(data, vertical),
+      durationInFrames: totalFrames(data, vertical, props.short),
     };
   };
 

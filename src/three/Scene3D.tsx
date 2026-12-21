@@ -33,19 +33,22 @@ const starMaterial = (color: string) =>
         vec3 col=mix(uColor*vec3(0.85,0.35,0.15), uColor, clamp(v,0.0,1.0));
         col=mix(col, vec3(1.0,0.96,0.8), smoothstep(0.85,1.15,v));
         float limb=pow(max(dot(vN,vV),0.0),0.45);
-        gl_FragColor=vec4(col*(0.55+0.6*limb),1.0); }`,
+        gl_FragColor=vec4(col*(0.55+0.6*limb),1.0);
+        #include <colorspace_fragment>
+      }`,
   });
 
-const haloMaterial = (color: string, power: number, strength: number) =>
+/** `ratio` = halo radius / body radius. Brightest at the body's edge, fading to nothing at the halo's edge. */
+const haloMaterial = (color: string, ratio: number, power: number, strength: number) =>
   new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(color) } },
+    uniforms: { uColor: { value: new THREE.Color(color) }, uGlow: { value: 1 } },
     transparent: true,
     blending: THREE.AdditiveBlending,
     side: THREE.BackSide,
     depthWrite: false,
     vertexShader: VERT,
-    fragmentShader: `uniform vec3 uColor; varying vec3 vN; varying vec3 vV;
-      void main(){ float i=pow(1.0-abs(dot(vN,vV)),${power.toFixed(1)}); gl_FragColor=vec4(uColor*i*${strength.toFixed(2)},1.0); }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uGlow; varying vec3 vN; varying vec3 vV;
+      void main(){ float i=pow(clamp(abs(dot(vN,vV))/${Math.sqrt(1 - 1 / (ratio * ratio)).toFixed(4)},0.0,1.0),${power.toFixed(1)}); gl_FragColor=vec4(uColor*i*uGlow*${strength.toFixed(2)},1.0); }`,
   });
 
 const ringMaterial = () =>
@@ -88,6 +91,7 @@ function useTextures(files: string[]) {
 
 // ---------------- building blocks ----------------
 const Stars: React.FC = () => {
+  const camera = useThree((st) => st.camera) as THREE.PerspectiveCamera;
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const n = 3000;
@@ -104,23 +108,29 @@ const Stars: React.FC = () => {
     return g;
   }, []);
   return (
-    <points geometry={geo}>
+    <points
+      geometry={geo}
+      frustumCulled={false}
+      position={camera.position.toArray()}
+      scale={camera.far / 10000}
+    >
       <pointsMaterial size={1.6} sizeAttenuation={false} color="#cfd8ff" />
     </points>
   );
 };
 
-const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; position?: [number, number, number]; spin: number }> = ({
+const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; position?: [number, number, number]; spin: number; glow?: number }> = ({
   body,
   tex,
   position = [0, 0, 0],
   spin,
+  glow = 1,
 }) => {
   const frame = useCurrentFrame();
   const r = body.radius;
   const star = useMemo(() => (body.star ? starMaterial(body.color ?? "#ffb347") : null), [body.star, body.color]);
   const halo = useMemo(
-    () => (body.star ? haloMaterial(body.color ?? "#ffb347", 2.2, 1.4) : body.name === "Earth" ? haloMaterial("#5b9bff", 3, 1.2) : null),
+    () => (body.star ? haloMaterial(body.color ?? "#ffb347", 1.5, 2.4, 0.75) : body.name === "Earth" ? haloMaterial("#5b9bff", 1.07, 1.8, 0.45) : null),
     [body.star, body.color, body.name],
   );
   const ring = useMemo(() => (body.ring ? ringMaterial() : null), [body.ring]);
@@ -129,6 +139,7 @@ const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; positi
     ring.uniforms.uOut.value = r * 2.27;
   }
   if (star) star.uniforms.uTime.value = frame / 30;
+  if (halo) halo.uniforms.uGlow.value = glow;
   const tilt = ((body.tilt ?? 0) * Math.PI) / 180;
 
   return (
@@ -150,9 +161,9 @@ const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; positi
           </mesh>
         ) : null}
       </group>
-      {halo ? (
+      {halo && glow > 0 ? (
         <mesh material={halo}>
-          <sphereGeometry args={[r * (body.star ? 1.18 : 1.06), 64, 64]} />
+          <sphereGeometry args={[r * (body.star ? 1.5 : 1.07), 64, 64]} />
         </mesh>
       ) : null}
     </group>
@@ -165,7 +176,7 @@ const Cam: React.FC<{ pos: THREE.Vector3; target: THREE.Vector3 }> = ({ pos, tar
   camera.position.copy(pos);
   camera.lookAt(target);
   (camera as THREE.PerspectiveCamera).near = Math.max(0.01, pos.distanceTo(target) * 0.01);
-  (camera as THREE.PerspectiveCamera).far = 20000;
+  (camera as THREE.PerspectiveCamera).far = pos.distanceTo(target) * 200;
   camera.updateProjectionMatrix();
   return null;
 };
@@ -194,7 +205,10 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   const centers: number[] = [];
   bodies.forEach((b, i) => {
     if (i === 0) centers.push(0);
-    else centers.push(centers[i - 1] + bodies[i - 1].radius * 2.5 + b.radius);
+    else {
+      const prev = bodies[i - 1].radius;
+      centers.push(centers[i - 1] + prev + Math.min(2.6 * prev, 0.9 * b.radius) + b.radius);
+    }
   });
   const vec = (c: number) => (horizontal ? new THREE.Vector3(c, 0, 0) : new THREE.Vector3(0, c, 0));
   const n = bodies.length;
@@ -203,8 +217,11 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   const e = n > 1 ? ease(Math.min(1, Math.max(0, (t - j - 0.15) / 0.7))) : 0;
   const dA = frameDist(bodies[j].radius, aspect);
   const dB = frameDist(bodies[Math.min(n - 1, j + 1)].radius, aspect);
-  const d = Math.exp(Math.log(dA) + (Math.log(dB) - Math.log(dA)) * e) * (1 + 0.04 * (frame / dur));
-  const c = centers[j] + (centers[Math.min(n - 1, j + 1)] - centers[j]) * e;
+  const d0 = Math.exp(Math.log(dA) + (Math.log(dB) - Math.log(dA)) * e);
+  const d = d0 * (1 + 0.04 * (frame / dur));
+  // sideways travel is tied to the pull-back, so the camera never flies through the next (much bigger) body
+  const travel = Math.abs(dB - dA) > 1e-6 ? (d0 - dA) / (dB - dA) : e;
+  const c = centers[j] + (centers[Math.min(n - 1, j + 1)] - centers[j]) * travel;
   const target = vec(c);
   const pos = target.clone().add(new THREE.Vector3(horizontal ? 0 : 0, horizontal ? d * 0.06 : -d * 0.06, d));
   const star = bodies.find((b) => b.star);
@@ -218,7 +235,7 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
       <directionalLight position={starPos ? [starPos.x + 3, starPos.y + 10, 6] : [3, 4, 6]} intensity={2.6} />
       <Stars />
       {bodies.map((b, i) => (
-        <Body key={i} body={b} tex={tex} position={vec(centers[i]).toArray() as [number, number, number]} spin={0.006 / Math.max(1, b.radius / 3)} />
+        <Body key={i} body={b} tex={tex} position={vec(centers[i]).toArray() as [number, number, number]} spin={0.006 / Math.max(1, b.radius / 3)} glow={i === j ? 1 - e : i === j + 1 ? e * e : 0} />
       ))}
       <Marker at={vec(0)} camDist={d} opacity={marker} />
     </>
@@ -317,6 +334,7 @@ export const Scene3DView: React.FC<{ scene: Scene3D; dur: number }> = ({ scene, 
   if (!Shot) throw new Error(`Unknown shot "${scene.shot}"`);
   return tex ? (
     <ThreeCanvas width={width} height={height} camera={{ fov: FOV, near: 0.1, far: 20000 }}>
+      <color attach="background" args={["#04060f"]} />
       <Shot scene={scene} dur={dur} tex={tex} aspect={width / height} />
     </ThreeCanvas>
   ) : null;

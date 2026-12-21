@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Scene3DView } from "./three/Scene3D";
-import { sceneTimes } from "./load";
+import { layout } from "./load";
 import { FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
 import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
 
@@ -142,42 +142,49 @@ const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; ve
   }
 };
 
-export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episode, data, vertical }) => {
+export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episode, data, vertical, short }) => {
   const { fps } = useVideoConfig();
   if (!data) return null;
-  const all = sceneTimes(data.config.scenes, data.timing);
-  const picked = vertical ? all.filter((s) => data.config.short.scenes.includes(s.scene.id)) : all;
-  const offset = picked.length ? picked[0].start : 0;
+  const placed = layout(data, vertical, short);
+  const audio = data.audio ? staticFile(`episodes/${episode}/${data.audio}`) : null;
+  // scenes that follow each other in the narration share one audio run; a jump starts a new one
+  const runs: { at: number; start: number; end: number }[] = [];
+  for (const p of placed) {
+    const last = runs[runs.length - 1];
+    if (last && Math.abs(last.end - p.start) < 0.01) last.end = p.start + p.duration;
+    else runs.push({ at: p.at, start: p.start, end: p.start + p.duration });
+  }
+  const f = (sec: number) => Math.round(sec * fps);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#04060f" }}>
-      {picked.map(({ scene, start, duration }, i) => {
-        const from = Math.round((start - offset) * fps);
-        const own = Math.max(1, Math.round(duration * fps));
+      {placed.map(({ scene, at, duration }, i) => {
+        const own = Math.max(1, f(at + duration) - f(at));
         // each scene stays 12 frames longer so the next one fades in on top of it (crossfade, no black dip)
-        const seqLen = own + (i < picked.length - 1 ? CROSSFADE : 0);
+        const seqLen = own + (i < placed.length - 1 ? CROSSFADE : 0);
         return (
-          <Sequence key={scene.id} from={from} durationInFrames={seqLen} name={scene.id}>
+          <Sequence key={scene.id} from={f(at)} durationInFrames={seqLen} name={scene.id}>
             <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
             <Overlay scene={scene} hasAsset={!!data.assets[scene.useAssetOf ?? scene.id]} vertical={vertical} dur={own} />
           </Sequence>
         );
       })}
-      {data.hasAudio ? (
-        <Audio src={staticFile(`episodes/${episode}/narration.wav`)} trimBefore={Math.round(offset * fps)} />
-      ) : null}
-      {vertical && data.captions.length ? <Captions captions={data.captions} offset={offset} vertical={vertical} /> : null}
+      {runs.map((r) => (
+        <Sequence key={r.at} from={f(r.at)} durationInFrames={Math.max(1, f(r.at + r.end - r.start) - f(r.at))} name="narration">
+          {audio ? <Audio src={audio} trimBefore={f(r.start)} /> : null}
+          {vertical && data.captions.length ? (
+            <Captions captions={data.captions.filter((c) => c.start >= r.start - 0.01 && c.start < r.end)} offset={r.start} vertical />
+          ) : null}
+        </Sequence>
+      ))}
       <Brand vertical={vertical} />
     </AbsoluteFill>
   );
 };
 
-/** Total frames for the long video or the Short. */
-export const totalFrames = (data: EpisodeData, vertical: boolean) => {
-  const all = sceneTimes(data.config.scenes, data.timing);
-  const picked = vertical ? all.filter((s) => data.config.short.scenes.includes(s.scene.id)) : all;
-  if (!picked.length) return data.config.fps;
-  const first = picked[0].start;
-  const last = picked[picked.length - 1];
-  return Math.max(1, Math.round((last.start + last.duration - first) * data.config.fps));
+/** Total frames for the long video or one Short. */
+export const totalFrames = (data: EpisodeData, vertical: boolean, short?: string) => {
+  const p = layout(data, vertical, short);
+  const last = p[p.length - 1];
+  return last ? Math.max(1, Math.round((last.at + last.duration) * data.config.fps)) : data.config.fps;
 };
