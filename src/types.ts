@@ -4,6 +4,8 @@ export type SceneBase = {
   narration?: string;
   /** Fallback length in seconds when no timing.json exists yet. */
   seconds: number;
+  /** Reuse the image of another scene (e.g. "s02") instead of searching a new one. */
+  useAssetOf?: string;
 };
 
 export type TitleScene = SceneBase & { type: "title"; text: string; subtitle?: string };

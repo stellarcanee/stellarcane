@@ -5,6 +5,7 @@ import { FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
 import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
 
 const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
+const CROSSFADE = 12;
 
 /** Shows the narration words around the current moment (from Whisper word timestamps). */
 const Captions: React.FC<{ captions: Caption[]; offset: number; vertical: boolean }> = ({ captions, offset, vertical }) => {
@@ -70,7 +71,7 @@ const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; ve
   vertical,
   dur,
 }) => {
-  const asset = data.assets[scene.id];
+  const asset = data.assets[scene.useAssetOf ?? scene.id];
   switch (scene.type) {
     case "title":
       return <TitleView scene={scene} vertical={vertical} dur={dur} />;
@@ -92,12 +93,14 @@ export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episod
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#04060f" }}>
-      {picked.map(({ scene, start, duration }) => {
+      {picked.map(({ scene, start, duration }, i) => {
         const from = Math.round((start - offset) * fps);
-        const dur = Math.max(1, Math.round(duration * fps));
+        const own = Math.max(1, Math.round(duration * fps));
+        // each scene stays 12 frames longer so the next one fades in on top of it (crossfade, no black dip)
+        const seqLen = own + (i < picked.length - 1 ? CROSSFADE : 0);
         return (
-          <Sequence key={scene.id} from={from} durationInFrames={dur} name={scene.id}>
-            <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={dur} />
+          <Sequence key={scene.id} from={from} durationInFrames={seqLen} name={scene.id}>
+            <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
           </Sequence>
         );
       })}
