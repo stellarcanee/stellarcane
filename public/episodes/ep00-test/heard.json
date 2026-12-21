@@ -1,0 +1,114 @@
+[
+ {
+  "scene": "s01",
+  "lang": "en",
+  "score": 1.0,
+  "script": "How big is the Sun, really? Bigger than you think.",
+  "heard": "How big is the sun really? Bigger than you think."
+ },
+ {
+  "scene": "s02",
+  "lang": "en",
+  "score": 0.91,
+  "script": "This is our Sun, seen by NASA's Solar Dynamics Observatory. It looks small in our sky only because it is about one hundred and fifty million kilometers away.",
+  "heard": "This is our sun, seen by NASA's Solar Dynamics Observatory. It looks small in our sky only because it's about 150 million kilometers away."
+ },
+ {
+  "scene": "s03",
+  "lang": "en",
+  "score": 0.85,
+  "script": "Line up Earths across the Sun's face, and you would need about one hundred and nine of them.",
+  "heard": "Line up earths across the sun's face and you would need about 109 of them"
+ },
+ {
+  "scene": "s04",
+  "lang": "en",
+  "score": 0.86,
+  "script": "Fill it up, and roughly one point three million Earths would fit inside.",
+  "heard": "fill it up, and roughly 1 .3 million Earths would fit inside."
+ },
+ {
+  "scene": "s05",
+  "lang": "en",
+  "score": 0.85,
+  "script": "The Sun holds about ninety-nine point eight percent of all the mass in the Solar System. Everything else, including Jupiter, is the leftovers.",
+  "heard": "The sun holds about 99 .8 % of all the mass in the solar system. Everything else, including Jupiter, is the leftovers."
+ },
+ {
+  "scene": "s06",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Even Jupiter, the giant of the planets, is small next to it. Nearly a thousand Jupiters would fit inside the Sun.",
+  "heard": "Even Jupiter, the giant of the planets, is small next to it. Nearly a thousand Jupiters would fit inside the Sun."
+ },
+ {
+  "scene": "s07",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And the sunlight on your face right now left the Sun about eight minutes ago.",
+  "heard": "And the sunlight on your face right now left the sun about eight minutes ago."
+ },
+ {
+  "scene": "s08",
+  "lang": "en",
+  "score": 0.99,
+  "script": "But here's the twist. Compared with other stars, our Sun is pretty ordinary. That's next time, on Stellarcane.",
+  "heard": "But here the twist, compared with other stars, our sun is pretty ordinary. That's next time on Stellacane."
+ },
+ {
+  "scene": "s01",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Wie groß ist die Sonne wirklich? Größer, als du denkst.",
+  "heard": "Wie groß ist die Sonne wirklich, größer als du denkst?"
+ },
+ {
+  "scene": "s02",
+  "lang": "de",
+  "score": 0.94,
+  "script": "Das ist unsere Sonne, aufgenommen vom Solar Dynamics Observatory der NASA. An unserem Himmel wirkt sie nur deshalb so klein, weil sie rund hundertfünfzig Millionen Kilometer entfernt ist.",
+  "heard": "Das ist unsere Sonne, aufgenommen vom Solar Dynamics Observatory de NASA. An unserem Himmel wirkt sie nur deshalb so klein, weil sie rund 150 Millionen Kilometer entfernt ist."
+ },
+ {
+  "scene": "s03",
+  "lang": "de",
+  "score": 0.86,
+  "script": "Reihst du Erden quer über die Sonne auf, brauchst du ungefähr hundertneun Stück.",
+  "heard": "Reißt du Erden quer über die Sonne auf, brauchst du ungefähr 109 Stück."
+ },
+ {
+  "scene": "s04",
+  "lang": "de",
+  "score": 0.85,
+  "script": "Und füllst du sie auf, passen rund eins Komma drei Millionen Erden hinein.",
+  "heard": "und füllst du sie auf. Passend rund 1 ,3 Millionen Erden hinein."
+ },
+ {
+  "scene": "s05",
+  "lang": "de",
+  "score": 0.84,
+  "script": "Die Sonne enthält etwa neunundneunzig Komma acht Prozent der gesamten Masse im Sonnensystem. Alles andere, auch Jupiter, ist nur der Rest.",
+  "heard": "Die Sonne enthält etwa 99 ,8 % der gesamten Masse im Sonnensystem. Alles andere, auch Jupiter, ist nur der Rest."
+ },
+ {
+  "scene": "s06",
+  "lang": "de",
+  "score": 0.93,
+  "script": "Selbst Jupiter, der Riese unter den Planeten, ist neben ihr klein. Fast tausend Jupiter würden in die Sonne passen.",
+  "heard": "Selbst Jupiter, der Riese unter dem Planeten, ist neben ihr klein. Fast 1000 Jupiter würden in die Sonne passen."
+ },
+ {
+  "scene": "s07",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Und das Sonnenlicht, das gerade auf dein Gesicht fällt, hat die Sonne vor etwa acht Minuten verlassen.",
+  "heard": "Und das Sonnenlicht, das gerade auf dein Gesicht fällt, hat die Sonne vor etwa acht Minuten verlassen."
+ },
+ {
+  "scene": "s08",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Doch jetzt kommt die Überraschung. Im Vergleich zu anderen Sternen ist unsere Sonne ziemlich gewöhnlich. Mehr dazu beim nächsten Mal, auf Stellarcane.",
+  "heard": "Doch jetzt kommt die Überraschung. Im Vergleich zu anderen Sternen ist unsere Sonne ziemlich gewöhnlich. Mehr dazu beim nächsten Mal auf Stellerkrane."
+ }
+]
