@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Scene3DView } from "./three/Scene3D";
 import { sceneTimes } from "./load";
 import { FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
 import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
@@ -50,18 +51,70 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
   <div
     style={{
       position: "absolute",
-      left: vertical ? 60 : 48,
+      right: vertical ? 60 : 48,
       top: vertical ? 90 : 36,
       fontFamily: FONT,
       fontWeight: 800,
       letterSpacing: 6,
       fontSize: vertical ? 34 : 24,
-      color: "rgba(255,255,255,0.7)",
+      color: "rgba(255,255,255,0.75)",
     }}
   >
     STELLARCANE
   </div>
 );
+
+/** What the viewer is looking at: real NASA image, or 3D animation (and whether it is to scale). */
+const tagFor = (scene: Scene, hasAsset: boolean): string | null => {
+  if (scene.type === "scene3d") {
+    const toScale = scene.toScale ?? scene.shot !== "orbit";
+    return toScale ? "3D ANIMATION · TRUE SCALE" : "3D ANIMATION · NOT TO SCALE";
+  }
+  if ((scene.type === "image" || scene.type === "fact") && hasAsset) return "REAL IMAGE · NASA";
+  return null;
+};
+
+const Overlay: React.FC<{ scene: Scene; hasAsset: boolean; vertical: boolean; dur: number }> = ({ scene, hasAsset, vertical, dur }) => {
+  const frame = useCurrentFrame();
+  const tag = tagFor(scene, hasAsset);
+  const o = interpolate(frame, [8, 18, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const x = interpolate(frame, [8, 18], [-30, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const gold = "#ffd36b";
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT, color: "white" }}>
+      {tag ? (
+        <div style={{ position: "absolute", right: vertical ? 60 : 48, top: vertical ? 134 : 66, fontSize: vertical ? 22 : 16, letterSpacing: 3, color: gold, opacity: o }}>
+          {tag}
+        </div>
+      ) : null}
+      {scene.card ? (
+        <div
+          style={{
+            position: "absolute",
+            left: vertical ? 60 : 48,
+            top: vertical ? 150 : 40,
+            opacity: o,
+            transform: `translateX(${x}px)`,
+            background: "rgba(8,10,20,0.62)",
+            borderLeft: `${vertical ? 8 : 6}px solid ${gold}`,
+            padding: vertical ? "22px 30px" : "14px 22px",
+            borderRadius: 10,
+            maxWidth: vertical ? 760 : 620,
+          }}
+        >
+          {scene.card.kind ? <div style={{ fontSize: vertical ? 28 : 18, letterSpacing: 4, color: gold, fontWeight: 700 }}>{scene.card.kind}</div> : null}
+          <div style={{ fontSize: vertical ? 60 : 40, fontWeight: 900, letterSpacing: 2 }}>{scene.card.title}</div>
+          {scene.card.text ? <div style={{ fontSize: vertical ? 34 : 24, opacity: 0.9 }}>{scene.card.text}</div> : null}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+const Fade3D: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
+};
 
 const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; vertical: boolean; dur: number }> = ({
   scene,
@@ -80,6 +133,12 @@ const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; ve
       return <FactView scene={scene} asset={asset} episode={episode} vertical={vertical} dur={dur} />;
     case "outro":
       return <OutroView scene={scene} vertical={vertical} dur={dur} />;
+    case "scene3d":
+      return (
+        <Fade3D>
+          <Scene3DView scene={scene} dur={dur} />
+        </Fade3D>
+      );
   }
 };
 
@@ -100,13 +159,14 @@ export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episod
         return (
           <Sequence key={scene.id} from={from} durationInFrames={seqLen} name={scene.id}>
             <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
+            <Overlay scene={scene} hasAsset={!!data.assets[scene.useAssetOf ?? scene.id]} vertical={vertical} dur={own} />
           </Sequence>
         );
       })}
       {data.hasAudio ? (
         <Audio src={staticFile(`episodes/${episode}/narration.wav`)} trimBefore={Math.round(offset * fps)} />
       ) : null}
-      {data.captions.length ? <Captions captions={data.captions} offset={offset} vertical={vertical} /> : null}
+      {vertical && data.captions.length ? <Captions captions={data.captions} offset={offset} vertical={vertical} /> : null}
       <Brand vertical={vertical} />
     </AbsoluteFill>
   );

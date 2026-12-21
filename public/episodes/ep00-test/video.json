@@ -4,6 +4,9 @@
   "series": "Cosmic Scale",
   "episode": 0,
   "fps": 30,
+  "pronounce": {
+    "Stellarcane": "Stellar cane"
+  },
   "scenes": [
     {
       "id": "s01",

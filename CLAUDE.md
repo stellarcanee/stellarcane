@@ -1,9 +1,9 @@
 # Stellarcane – rules for Claude Code
 
-Channel: Stellarcane, English, space and science explainers for curious adults. Faceless: NASA imagery + motion graphics + the owner's cloned voice.
+Channel: Stellarcane, English, space and science explainers for curious adults. Faceless: 3D scenes (Three.js) + real NASA imagery + motion graphics + the owner's cloned voice.
 
 ## One episode = one folder
-`public/episodes/<id>/video.json` is the single source of truth. Scene types: `title`, `image` (needs `query` or `nasaId`), `fact` (`value`, `label`, optional `query`), `outro` (`text`, `next`). Every scene has `narration` and fallback `seconds`. `short.scenes` must be contiguous scene ids (the Short is cut from them).
+`public/episodes/<id>/video.json` is the single source of truth. Scene types: `title`, `image` (needs `query` or `nasaId`), `fact` (`value`, `label`, optional `query`), `outro` (`text`, `next`), `scene3d` (`shot`: `ladder` with `bodies` small→big · `closeup` with `body` · `orbit` with `body`, `orbiter`, `distance`, `turns` · `rings` with `body`, `showRing`, `limit`). Bodies come from `src/three/bodies.ts` (true radii in Earth radii, NASA textures in `public/textures/`) or inline `{name, radius, star, color}`. Any scene may have `card: {title, text, kind}`; kind is `CONFIRMED · NASA`, `ESTIMATE · Author Year` or `ILLUSTRATION`. The top-right tag (REAL IMAGE / 3D ANIMATION · TRUE SCALE / NOT TO SCALE) is automatic; set `toScale: false` when sizes or distances are not real. Every scene has `narration` and fallback `seconds`. Top-level `pronounce` maps a written word to how the voice should say it (captions keep the written form), e.g. `{"Stellarcane": "Stellar cane"}`. `short.scenes` must be contiguous scene ids (the Short is cut from them).
 
 Generated files in the same folder: `assets.json`, `img-*.jpg`, `credits.md` (scripts/fetch-nasa.mjs); `narration.wav`, `timing.json`, `captions.json` (Kaggle notebook).
 
@@ -23,3 +23,9 @@ Generated files in the same folder: `assets.json`, `img-*.jpg`, `credits.md` (sc
 - `npm run studio` – preview
 - `node scripts/fetch-nasa.mjs <id>` – images
 - `npx remotion render Long out/<id>-long.mp4 --props='{"episode":"<id>"}'` (same with `Short`)
+
+## 3D rules
+- Animate only with `useCurrentFrame()`, never `useFrame()` (renders must be deterministic).
+- GitHub runners have no GPU: `remotion.config.ts` sets `swangle`. A 1-minute vertical 3D scene renders in roughly 10 minutes.
+- Do not open two episodes in a row with the same shot; never use the same shot twice in a row in a long video.
+- New shots go in `src/three/Scene3D.tsx` (add to `SHOTS`) and must be documented here and in the channel handbook.

@@ -1,0 +1,20 @@
+{
+  "id": "ep00-3d",
+  "title": "3D scene library test",
+  "series": "Test",
+  "episode": 0,
+  "fps": 30,
+  "scenes": [
+    { "id": "s01", "type": "scene3d", "shot": "ladder", "bodies": ["earth", "jupiter", "sun"], "seconds": 10,
+      "card": { "title": "THE SUN", "text": "About 109 Earths across", "kind": "CONFIRMED · NASA" } },
+    { "id": "s02", "type": "scene3d", "shot": "closeup", "body": "mars", "seconds": 5,
+      "card": { "title": "MARS", "text": "About half Earth's width", "kind": "CONFIRMED · NASA" } },
+    { "id": "s03", "type": "scene3d", "shot": "orbit", "body": "earth", "orbiter": "moon", "distance": 8, "seconds": 6,
+      "card": { "title": "THE MOON", "text": "Real distance: ~60 Earth radii", "kind": "ILLUSTRATION" } },
+    { "id": "s04", "type": "scene3d", "shot": "rings", "body": "earth", "showRing": true, "limit": 2.9, "seconds": 6,
+      "card": { "title": "ROCHE LIMIT", "text": "Inside it, a moon is torn apart", "kind": "ILLUSTRATION" } },
+    { "id": "s05", "type": "scene3d", "shot": "rings", "body": "saturn", "seconds": 6,
+      "card": { "title": "SATURN", "text": "Rings ~2.3× its radius", "kind": "CONFIRMED · NASA" } }
+  ],
+  "short": { "scenes": ["s01", "s02", "s03", "s04", "s05"] }
+}

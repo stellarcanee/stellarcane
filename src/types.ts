@@ -1,3 +1,5 @@
+import type { BodyRef } from "./three/bodies";
+
 export type SceneBase = {
   id: string;
   /** Narration line read by the cloned voice (Kaggle notebook reads this). */
@@ -6,6 +8,8 @@ export type SceneBase = {
   seconds: number;
   /** Reuse the image of another scene (e.g. "s02") instead of searching a new one. */
   useAssetOf?: string;
+  /** Info card top-left. kind: e.g. "CONFIRMED · NASA", "ESTIMATE · Black & Mittal 2015", "ILLUSTRATION". */
+  card?: { title: string; text?: string; kind?: string };
 };
 
 export type TitleScene = SceneBase & { type: "title"; text: string; subtitle?: string };
@@ -20,7 +24,26 @@ export type ImageScene = SceneBase & {
 export type FactScene = SceneBase & { type: "fact"; value: string; label: string; query?: string };
 export type OutroScene = SceneBase & { type: "outro"; text: string; next?: string };
 
-export type Scene = TitleScene | ImageScene | FactScene | OutroScene;
+export type Scene3D = SceneBase & {
+  type: "scene3d";
+  /** ladder = small→big zoom-out · closeup = one body turning · orbit = orbiter on a path · rings = body + rings/limit sphere */
+  shot: "ladder" | "closeup" | "orbit" | "rings";
+  /** ladder: bodies from small to big, e.g. ["earth","jupiter","sun"] or inline {name,radius,star,color} */
+  bodies?: BodyRef[];
+  /** closeup / orbit centre / rings */
+  body?: BodyRef;
+  orbiter?: BodyRef;
+  /** orbit: path radius in centre-body radii (default 6) · turns: fraction of a full orbit shown */
+  distance?: number;
+  turns?: number;
+  /** rings: draw rings even if the body has none · limit: red sphere radius in body radii (e.g. Roche limit) */
+  showRing?: boolean;
+  limit?: number;
+  /** false → top-right tag says NOT TO SCALE (default: true for ladder/closeup, false for orbit) */
+  toScale?: boolean;
+};
+
+export type Scene = TitleScene | ImageScene | FactScene | OutroScene | Scene3D;
 
 export type VideoConfig = {
   id: string;

@@ -11,10 +11,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/fiber": "9.2.0",
     "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "@types/three": "0.178.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.551"
+    "remotion": "4.0.551",
+    "three": "0.178.0"
   },
   "devDependencies": {
     "@types/react": "19.2.2",

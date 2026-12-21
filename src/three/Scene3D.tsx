@@ -1,0 +1,323 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { resolveBody, type BodyDef } from "./bodies";
+import type { Scene3D } from "../types";
+
+const FOV = 40;
+const ease = Easing.bezier(0.65, 0, 0.35, 1);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+// ---------------- shaders ----------------
+const NOISE = /* glsl */ `
+vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return -1.0+2.0*fract(sin(p)*43758.5453);}
+float n3(vec3 p){vec3 i=floor(p);vec3 f=fract(p);vec3 u=f*f*(3.0-2.0*f);
+return mix(mix(mix(dot(h3(i),f),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z);}
+float fbm(vec3 p){float v=0.0;float a=0.5;for(int i=0;i<5;i++){v+=a*n3(p);p*=2.03;a*=0.5;}return v;}`;
+
+const VERT = `varying vec3 vP; varying vec3 vN; varying vec3 vV; varying vec2 vUv;
+void main(){ vP=normalize(position); vUv=uv; vN=normalize(normalMatrix*normal);
+vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`;
+
+const starMaterial = (color: string) =>
+  new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(color) } },
+    vertexShader: VERT,
+    fragmentShader: `uniform float uTime; uniform vec3 uColor; varying vec3 vP; varying vec3 vN; varying vec3 vV; ${NOISE}
+      void main(){
+        float g=fbm(vP*9.0+vec3(0.0,0.0,uTime*0.05)); float c=fbm(vP*30.0+vec3(uTime*0.08));
+        float v=0.55+0.6*g+0.25*c;
+        vec3 col=mix(uColor*vec3(0.85,0.35,0.15), uColor, clamp(v,0.0,1.0));
+        col=mix(col, vec3(1.0,0.96,0.8), smoothstep(0.85,1.15,v));
+        float limb=pow(max(dot(vN,vV),0.0),0.45);
+        gl_FragColor=vec4(col*(0.55+0.6*limb),1.0); }`,
+  });
+
+const haloMaterial = (color: string, power: number, strength: number) =>
+  new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) } },
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+    depthWrite: false,
+    vertexShader: VERT,
+    fragmentShader: `uniform vec3 uColor; varying vec3 vN; varying vec3 vV;
+      void main(){ float i=pow(1.0-abs(dot(vN,vV)),${power.toFixed(1)}); gl_FragColor=vec4(uColor*i*${strength.toFixed(2)},1.0); }`,
+  });
+
+const ringMaterial = () =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    vertexShader: `varying vec3 vL; void main(){ vL=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `varying vec3 vL; uniform float uIn; uniform float uOut;
+      float hh(float x){return fract(sin(x*91.7)*43758.5);}
+      void main(){ float r=(length(vL.xy)-uIn)/(uOut-uIn);
+        float band=0.55+0.45*sin(r*90.0)*sin(r*23.0)+0.2*hh(floor(r*140.0));
+        float gap=smoothstep(0.55,0.57,r)*(1.0-smoothstep(0.6,0.62,r));
+        float a=clamp(band,0.0,1.0)*(1.0-gap*0.9)*smoothstep(0.0,0.04,r)*(1.0-smoothstep(0.96,1.0,r));
+        gl_FragColor=vec4(vec3(0.86,0.78,0.62)*(0.7+0.3*band),a*0.85); }`,
+    uniforms: { uIn: { value: 1 }, uOut: { value: 2 } },
+  });
+
+// ---------------- textures ----------------
+function useTextures(files: string[]) {
+  const key = files.join("|");
+  const [tex, setTex] = useState<Record<string, THREE.Texture> | null>(null);
+  const [handle] = useState(() => delayRender("3d-textures"));
+  useEffect(() => {
+    const loader = new THREE.TextureLoader();
+    Promise.all(files.map((f) => loader.loadAsync(staticFile(`textures/${f}`)))).then((list) => {
+      const out: Record<string, THREE.Texture> = {};
+      list.forEach((t, i) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        out[files[i]] = t;
+      });
+      setTex(out);
+      continueRender(handle);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, handle]);
+  return tex;
+}
+
+// ---------------- building blocks ----------------
+const Stars: React.FC = () => {
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    const n = 3000;
+    const pos = new Float32Array(n * 3);
+    let s = 11;
+    const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++) {
+      const u = r() * 2 - 1;
+      const t = r() * Math.PI * 2;
+      const q = Math.sqrt(1 - u * u);
+      pos.set([q * Math.cos(t) * 9000, u * 9000, q * Math.sin(t) * 9000], i * 3);
+    }
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    return g;
+  }, []);
+  return (
+    <points geometry={geo}>
+      <pointsMaterial size={1.6} sizeAttenuation={false} color="#cfd8ff" />
+    </points>
+  );
+};
+
+const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; position?: [number, number, number]; spin: number }> = ({
+  body,
+  tex,
+  position = [0, 0, 0],
+  spin,
+}) => {
+  const frame = useCurrentFrame();
+  const r = body.radius;
+  const star = useMemo(() => (body.star ? starMaterial(body.color ?? "#ffb347") : null), [body.star, body.color]);
+  const halo = useMemo(
+    () => (body.star ? haloMaterial(body.color ?? "#ffb347", 2.2, 1.4) : body.name === "Earth" ? haloMaterial("#5b9bff", 3, 1.2) : null),
+    [body.star, body.color, body.name],
+  );
+  const ring = useMemo(() => (body.ring ? ringMaterial() : null), [body.ring]);
+  if (ring) {
+    ring.uniforms.uIn.value = r * 1.24;
+    ring.uniforms.uOut.value = r * 2.27;
+  }
+  if (star) star.uniforms.uTime.value = frame / 30;
+  const tilt = ((body.tilt ?? 0) * Math.PI) / 180;
+
+  return (
+    <group position={position}>
+      <group rotation={[0, 0, tilt]}>
+        {star ? (
+          <mesh material={star}>
+            <sphereGeometry args={[r, 128, 128]} />
+          </mesh>
+        ) : (
+          <mesh rotation={[0, frame * spin, 0]}>
+            <sphereGeometry args={[r, 96, 96]} />
+            <meshStandardMaterial map={body.texture ? tex[body.texture] : undefined} color={body.texture ? "white" : body.color} roughness={0.95} />
+          </mesh>
+        )}
+        {ring ? (
+          <mesh material={ring} rotation={[Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[r * 1.24, r * 2.27, 160]} />
+          </mesh>
+        ) : null}
+      </group>
+      {halo ? (
+        <mesh material={halo}>
+          <sphereGeometry args={[r * (body.star ? 1.18 : 1.06), 64, 64]} />
+        </mesh>
+      ) : null}
+    </group>
+  );
+};
+
+/** Places the camera every frame (deterministic: driven by useCurrentFrame, never useFrame). */
+const Cam: React.FC<{ pos: THREE.Vector3; target: THREE.Vector3 }> = ({ pos, target }) => {
+  const { camera } = useThree();
+  camera.position.copy(pos);
+  camera.lookAt(target);
+  (camera as THREE.PerspectiveCamera).near = Math.max(0.01, pos.distanceTo(target) * 0.01);
+  (camera as THREE.PerspectiveCamera).far = 20000;
+  camera.updateProjectionMatrix();
+  return null;
+};
+
+/** Camera distance that makes a body of radius r fill `fill` of the shorter screen side. */
+const frameDist = (r: number, aspect: number, fill = 0.6) =>
+  (2 * r) / fill / (2 * Math.tan((FOV / 2) * (Math.PI / 180)) * Math.min(aspect, 1));
+
+const Marker: React.FC<{ at: THREE.Vector3; camDist: number; opacity: number }> = ({ at, camDist, opacity }) =>
+  opacity > 0 ? (
+    <mesh position={[at.x, at.y, at.z + 0.01]}>
+      <ringGeometry args={[camDist * 0.022, camDist * 0.025, 96]} />
+      <meshBasicMaterial color="#ff3b3b" transparent opacity={opacity} depthTest={false} />
+    </mesh>
+  ) : null;
+
+// ---------------- shots ----------------
+type ShotProps = { scene: Scene3D; dur: number; tex: Record<string, THREE.Texture>; aspect: number };
+
+/** ladder: small → big. Camera pulls back from each body to the next; the first body gets a red marker at the end. */
+const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const bodies = (scene.bodies ?? ["earth", "sun"]).map(resolveBody);
+  const horizontal = aspect > 1;
+  // stack along the long screen side; each body sits next to the previous one with a small gap
+  const centers: number[] = [];
+  bodies.forEach((b, i) => {
+    if (i === 0) centers.push(0);
+    else centers.push(centers[i - 1] + bodies[i - 1].radius * 2.5 + b.radius);
+  });
+  const vec = (c: number) => (horizontal ? new THREE.Vector3(c, 0, 0) : new THREE.Vector3(0, c, 0));
+  const n = bodies.length;
+  const t = interpolate(frame, [0, dur], [0, n - 1], clamp);
+  const j = Math.min(n - 2, Math.floor(t));
+  const e = n > 1 ? ease(Math.min(1, Math.max(0, (t - j - 0.15) / 0.7))) : 0;
+  const dA = frameDist(bodies[j].radius, aspect);
+  const dB = frameDist(bodies[Math.min(n - 1, j + 1)].radius, aspect);
+  const d = Math.exp(Math.log(dA) + (Math.log(dB) - Math.log(dA)) * e) * (1 + 0.04 * (frame / dur));
+  const c = centers[j] + (centers[Math.min(n - 1, j + 1)] - centers[j]) * e;
+  const target = vec(c);
+  const pos = target.clone().add(new THREE.Vector3(horizontal ? 0 : 0, horizontal ? d * 0.06 : -d * 0.06, d));
+  const star = bodies.find((b) => b.star);
+  const starPos = star ? vec(centers[bodies.indexOf(star)]) : null;
+  const marker = n > 2 ? interpolate(t, [n - 1.25, n - 1.05], [0, 1], clamp) : 0;
+
+  return (
+    <>
+      <Cam pos={pos} target={target} />
+      <ambientLight intensity={0.22} />
+      <directionalLight position={starPos ? [starPos.x + 3, starPos.y + 10, 6] : [3, 4, 6]} intensity={2.6} />
+      <Stars />
+      {bodies.map((b, i) => (
+        <Body key={i} body={b} tex={tex} position={vec(centers[i]).toArray() as [number, number, number]} spin={0.006 / Math.max(1, b.radius / 3)} />
+      ))}
+      <Marker at={vec(0)} camDist={d} opacity={marker} />
+    </>
+  );
+};
+
+/** closeup: one body turning, slow dolly in. */
+const Closeup: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const b = resolveBody(scene.body ?? "earth");
+  const d = frameDist(b.radius, aspect, 0.75) * interpolate(frame, [0, dur], [1.15, 0.95]);
+  const a = interpolate(frame, [0, dur], [-0.25, 0.25]);
+  const pos = new THREE.Vector3(Math.sin(a) * d, d * 0.12, Math.cos(a) * d);
+  return (
+    <>
+      <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.12} />
+      <directionalLight position={[-6, 3, 4]} intensity={2.8} />
+      <Stars />
+      <Body body={b} tex={tex} spin={0.004} />
+    </>
+  );
+};
+
+/** orbit: orbiter circles the centre body along a visible path. Not to scale in distance unless `distance` is real. */
+const Orbit: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const center = resolveBody(scene.body ?? "earth");
+  const orbRaw = resolveBody(scene.orbiter ?? "moon");
+  // distances are compressed in this shot, so the orbiter is enlarged to stay visible (tag: NOT TO SCALE)
+  const orb = { ...orbRaw, radius: Math.max(orbRaw.radius, center.radius * 0.45) };
+  const R = center.radius * (scene.distance ?? 6);
+  const d = frameDist(R * 1.15, aspect, 0.95);
+  const ang = interpolate(frame, [0, dur], [0.3, 0.3 + (scene.turns ?? 0.35) * Math.PI * 2]);
+  const pos = new THREE.Vector3(Math.sin(frame / dur) * d * 0.1, d * 0.42, d * 0.92);
+  const path = useMemo(() => {
+    const pts = Array.from({ length: 257 }, (_, i) => {
+      const q = (i / 256) * Math.PI * 2;
+      return new THREE.Vector3(Math.cos(q) * R, 0, Math.sin(q) * R);
+    });
+    return new THREE.BufferGeometry().setFromPoints(pts);
+  }, [R]);
+  return (
+    <>
+      <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.15} />
+      <directionalLight position={[-8, 3, 5]} intensity={2.6} />
+      <Stars />
+      <Body body={center} tex={tex} spin={0.004} />
+      <lineLoop geometry={path}>
+        <lineBasicMaterial color="#ffd36b" transparent opacity={0.9} />
+      </lineLoop>
+      <Body body={orb} tex={tex} spin={0.004} position={[Math.cos(ang) * R, 0, -Math.sin(ang) * R]} />
+    </>
+  );
+};
+
+/** rings: a body (optionally with rings) and an optional red limit sphere, e.g. the Roche limit. */
+const Rings: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const b = { ...resolveBody(scene.body ?? "saturn") };
+  if (scene.showRing) b.ring = true;
+  const limit = scene.limit ? b.radius * scene.limit : 0;
+  const d = frameDist(Math.max(b.radius * 2.3, limit) * 1.05, aspect, 0.9);
+  const a = interpolate(frame, [0, dur], [-0.35, 0.35]);
+  const pos = new THREE.Vector3(Math.sin(a) * d, d * 0.3, Math.cos(a) * d);
+  const limitOpacity = interpolate(frame, [dur * 0.25, dur * 0.45], [0, 1], clamp);
+  return (
+    <>
+      <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.15} />
+      <directionalLight position={[-6, 4, 5]} intensity={2.8} />
+      <Stars />
+      <Body body={b} tex={tex} spin={0.004} />
+      {limit ? (
+        <mesh>
+          <sphereGeometry args={[limit, 48, 24]} />
+          <meshBasicMaterial color="#ff3b3b" wireframe transparent opacity={0.16 * limitOpacity} />
+        </mesh>
+      ) : null}
+    </>
+  );
+};
+
+const SHOTS = { ladder: Ladder, closeup: Closeup, orbit: Orbit, rings: Rings };
+
+export const Scene3DView: React.FC<{ scene: Scene3D; dur: number }> = ({ scene, dur }) => {
+  const { width, height } = useVideoConfig();
+  const used = [scene.body, scene.orbiter, ...(scene.bodies ?? [])]
+    .filter((x) => x !== undefined)
+    .map((x) => resolveBody(x!))
+    .map((b) => b.texture)
+    .filter((x): x is string => !!x);
+  const tex = useTextures([...new Set(used)]);
+  const Shot = SHOTS[scene.shot];
+  if (!Shot) throw new Error(`Unknown shot "${scene.shot}"`);
+  return tex ? (
+    <ThreeCanvas width={width} height={height} camera={{ fov: FOV, near: 0.1, far: 20000 }}>
+      <Shot scene={scene} dur={dur} tex={tex} aspect={width / height} />
+    </ThreeCanvas>
+  ) : null;
+};
