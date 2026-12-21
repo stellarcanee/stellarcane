@@ -7,38 +7,37 @@ import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
 const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
 const CROSSFADE = 12;
 
-/** Shows the narration words around the current moment (from Whisper word timestamps). */
+/** Shows the narration words around the current moment; the current word is highlighted. */
 const Captions: React.FC<{ captions: Caption[]; offset: number; vertical: boolean }> = ({ captions, offset, vertical }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = offset + frame / fps;
   const idx = captions.findIndex((c) => t >= c.start && t < c.end + 0.15);
   if (idx < 0) return null;
-  const chunk = Math.floor(idx / 5) * 5;
-  const words = captions.slice(chunk, chunk + 5);
+  const per = vertical ? 3 : 6; // fewer words on the narrow Short screen
+  const chunk = Math.floor(idx / per) * per;
+  const words = captions.slice(chunk, chunk + per);
   return (
     <div
       style={{
         position: "absolute",
-        left: 0,
-        right: 0,
+        left: vertical ? 60 : 160,
+        right: vertical ? 60 : 160,
         bottom: vertical ? 420 : 56,
-        textAlign: "center",
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        columnGap: vertical ? 18 : 14,
         fontFamily: FONT,
         fontWeight: 800,
         fontSize: vertical ? 64 : 44,
         lineHeight: 1.2,
-        padding: "0 60px",
       }}
     >
       {words.map((w, i) => (
         <span
           key={chunk + i}
-          style={{
-            color: chunk + i === idx ? "#ffd36b" : "#ffffff",
-            textShadow: "0 3px 14px rgba(0,0,0,0.85)",
-            marginRight: 14,
-          }}
+          style={{ color: chunk + i === idx ? "#ffd36b" : "#ffffff", textShadow: "0 3px 14px rgba(0,0,0,0.85)" }}
         >
           {w.text}
         </span>
