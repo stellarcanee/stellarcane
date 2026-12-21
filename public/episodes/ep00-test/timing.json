@@ -1,0 +1,37 @@
+{
+  "total": 55.082,
+  "scenes": {
+    "s01": {
+      "start": 0.0,
+      "duration": 4.064
+    },
+    "s02": {
+      "start": 4.064,
+      "duration": 9.312
+    },
+    "s03": {
+      "start": 13.376,
+      "duration": 6.275
+    },
+    "s04": {
+      "start": 19.651,
+      "duration": 4.611
+    },
+    "s05": {
+      "start": 24.263,
+      "duration": 8.544
+    },
+    "s06": {
+      "start": 32.807,
+      "duration": 7.904
+    },
+    "s07": {
+      "start": 40.711,
+      "duration": 4.953
+    },
+    "s08": {
+      "start": 45.663,
+      "duration": 9.419
+    }
+  }
+}

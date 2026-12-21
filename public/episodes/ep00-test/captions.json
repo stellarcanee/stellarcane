@@ -1,0 +1,732 @@
+[
+ {
+  "text": "How",
+  "start": 0.0,
+  "end": 0.338
+ },
+ {
+  "text": "big",
+  "start": 0.338,
+  "end": 0.676
+ },
+ {
+  "text": "is",
+  "start": 0.676,
+  "end": 1.014
+ },
+ {
+  "text": "the",
+  "start": 1.014,
+  "end": 1.352
+ },
+ {
+  "text": "Sun,",
+  "start": 1.352,
+  "end": 1.69
+ },
+ {
+  "text": "really?",
+  "start": 1.69,
+  "end": 2.028
+ },
+ {
+  "text": "Bigger",
+  "start": 2.028,
+  "end": 2.366
+ },
+ {
+  "text": "than",
+  "start": 2.366,
+  "end": 2.704
+ },
+ {
+  "text": "you",
+  "start": 2.704,
+  "end": 3.042
+ },
+ {
+  "text": "think.",
+  "start": 3.042,
+  "end": 3.38
+ },
+ {
+  "text": "This",
+  "start": 4.04,
+  "end": 4.371
+ },
+ {
+  "text": "is",
+  "start": 4.371,
+  "end": 4.703
+ },
+ {
+  "text": "our",
+  "start": 4.703,
+  "end": 5.034
+ },
+ {
+  "text": "Sun,",
+  "start": 5.034,
+  "end": 5.366
+ },
+ {
+  "text": "seen",
+  "start": 5.366,
+  "end": 5.697
+ },
+ {
+  "text": "by",
+  "start": 5.697,
+  "end": 6.029
+ },
+ {
+  "text": "NASA's",
+  "start": 6.029,
+  "end": 6.36
+ },
+ {
+  "text": "Solar",
+  "start": 6.36,
+  "end": 6.691
+ },
+ {
+  "text": "Dynamics",
+  "start": 6.691,
+  "end": 7.023
+ },
+ {
+  "text": "Observatory.",
+  "start": 7.023,
+  "end": 7.354
+ },
+ {
+  "text": "It",
+  "start": 7.354,
+  "end": 7.686
+ },
+ {
+  "text": "looks",
+  "start": 7.686,
+  "end": 8.017
+ },
+ {
+  "text": "small",
+  "start": 8.017,
+  "end": 8.349
+ },
+ {
+  "text": "in",
+  "start": 8.349,
+  "end": 8.68
+ },
+ {
+  "text": "our",
+  "start": 8.68,
+  "end": 9.011
+ },
+ {
+  "text": "sky",
+  "start": 9.011,
+  "end": 9.343
+ },
+ {
+  "text": "only",
+  "start": 9.343,
+  "end": 9.674
+ },
+ {
+  "text": "because",
+  "start": 9.674,
+  "end": 10.006
+ },
+ {
+  "text": "it",
+  "start": 10.006,
+  "end": 10.337
+ },
+ {
+  "text": "is",
+  "start": 10.337,
+  "end": 10.669
+ },
+ {
+  "text": "about",
+  "start": 10.669,
+  "end": 11.0
+ },
+ {
+  "text": "one",
+  "start": 11.0,
+  "end": 11.17
+ },
+ {
+  "text": "hundred",
+  "start": 11.17,
+  "end": 11.34
+ },
+ {
+  "text": "and",
+  "start": 11.34,
+  "end": 11.51
+ },
+ {
+  "text": "fifty",
+  "start": 11.51,
+  "end": 11.68
+ },
+ {
+  "text": "million",
+  "start": 11.68,
+  "end": 12.093
+ },
+ {
+  "text": "kilometers",
+  "start": 12.093,
+  "end": 12.507
+ },
+ {
+  "text": "away.",
+  "start": 12.507,
+  "end": 12.92
+ },
+ {
+  "text": "Line",
+  "start": 13.44,
+  "end": 13.81
+ },
+ {
+  "text": "up",
+  "start": 13.81,
+  "end": 14.18
+ },
+ {
+  "text": "Earths",
+  "start": 14.18,
+  "end": 14.55
+ },
+ {
+  "text": "across",
+  "start": 14.55,
+  "end": 14.92
+ },
+ {
+  "text": "the",
+  "start": 14.92,
+  "end": 14.93
+ },
+ {
+  "text": "Sun's",
+  "start": 14.92,
+  "end": 15.343
+ },
+ {
+  "text": "face,",
+  "start": 15.343,
+  "end": 15.766
+ },
+ {
+  "text": "and",
+  "start": 15.766,
+  "end": 16.189
+ },
+ {
+  "text": "you",
+  "start": 16.189,
+  "end": 16.611
+ },
+ {
+  "text": "would",
+  "start": 16.611,
+  "end": 17.034
+ },
+ {
+  "text": "need",
+  "start": 17.034,
+  "end": 17.457
+ },
+ {
+  "text": "about",
+  "start": 17.457,
+  "end": 17.88
+ },
+ {
+  "text": "one",
+  "start": 17.88,
+  "end": 18.085
+ },
+ {
+  "text": "hundred",
+  "start": 18.085,
+  "end": 18.29
+ },
+ {
+  "text": "and",
+  "start": 18.29,
+  "end": 18.495
+ },
+ {
+  "text": "nine",
+  "start": 18.495,
+  "end": 18.7
+ },
+ {
+  "text": "of",
+  "start": 18.7,
+  "end": 18.93
+ },
+ {
+  "text": "them.",
+  "start": 18.93,
+  "end": 19.16
+ },
+ {
+  "text": "Fill",
+  "start": 19.82,
+  "end": 20.04
+ },
+ {
+  "text": "it",
+  "start": 20.04,
+  "end": 20.35
+ },
+ {
+  "text": "up,",
+  "start": 20.35,
+  "end": 20.66
+ },
+ {
+  "text": "and",
+  "start": 20.66,
+  "end": 20.97
+ },
+ {
+  "text": "roughly",
+  "start": 20.97,
+  "end": 21.28
+ },
+ {
+  "text": "one",
+  "start": 21.28,
+  "end": 21.62
+ },
+ {
+  "text": "point",
+  "start": 21.62,
+  "end": 21.96
+ },
+ {
+  "text": "three",
+  "start": 21.96,
+  "end": 22.3
+ },
+ {
+  "text": "million",
+  "start": 22.3,
+  "end": 22.556
+ },
+ {
+  "text": "Earths",
+  "start": 22.556,
+  "end": 22.812
+ },
+ {
+  "text": "would",
+  "start": 22.812,
+  "end": 23.068
+ },
+ {
+  "text": "fit",
+  "start": 23.068,
+  "end": 23.324
+ },
+ {
+  "text": "inside.",
+  "start": 23.324,
+  "end": 23.58
+ },
+ {
+  "text": "The",
+  "start": 24.18,
+  "end": 24.525
+ },
+ {
+  "text": "Sun",
+  "start": 24.525,
+  "end": 24.87
+ },
+ {
+  "text": "holds",
+  "start": 24.87,
+  "end": 25.215
+ },
+ {
+  "text": "about",
+  "start": 25.215,
+  "end": 25.56
+ },
+ {
+  "text": "ninety-nine",
+  "start": 25.56,
+  "end": 25.835
+ },
+ {
+  "text": "point",
+  "start": 25.835,
+  "end": 26.11
+ },
+ {
+  "text": "eight",
+  "start": 26.11,
+  "end": 26.385
+ },
+ {
+  "text": "percent",
+  "start": 26.385,
+  "end": 26.66
+ },
+ {
+  "text": "of",
+  "start": 26.92,
+  "end": 27.255
+ },
+ {
+  "text": "all",
+  "start": 27.255,
+  "end": 27.589
+ },
+ {
+  "text": "the",
+  "start": 27.589,
+  "end": 27.924
+ },
+ {
+  "text": "mass",
+  "start": 27.924,
+  "end": 28.259
+ },
+ {
+  "text": "in",
+  "start": 28.259,
+  "end": 28.593
+ },
+ {
+  "text": "the",
+  "start": 28.593,
+  "end": 28.928
+ },
+ {
+  "text": "Solar",
+  "start": 28.928,
+  "end": 29.263
+ },
+ {
+  "text": "System.",
+  "start": 29.263,
+  "end": 29.597
+ },
+ {
+  "text": "Everything",
+  "start": 29.597,
+  "end": 29.932
+ },
+ {
+  "text": "else,",
+  "start": 29.932,
+  "end": 30.267
+ },
+ {
+  "text": "including",
+  "start": 30.267,
+  "end": 30.601
+ },
+ {
+  "text": "Jupiter,",
+  "start": 30.601,
+  "end": 30.936
+ },
+ {
+  "text": "is",
+  "start": 30.936,
+  "end": 31.271
+ },
+ {
+  "text": "the",
+  "start": 31.271,
+  "end": 31.605
+ },
+ {
+  "text": "leftovers.",
+  "start": 31.605,
+  "end": 31.94
+ },
+ {
+  "text": "Even",
+  "start": 32.88,
+  "end": 33.228
+ },
+ {
+  "text": "Jupiter,",
+  "start": 33.228,
+  "end": 33.575
+ },
+ {
+  "text": "the",
+  "start": 33.575,
+  "end": 33.923
+ },
+ {
+  "text": "giant",
+  "start": 33.923,
+  "end": 34.27
+ },
+ {
+  "text": "of",
+  "start": 34.27,
+  "end": 34.618
+ },
+ {
+  "text": "the",
+  "start": 34.618,
+  "end": 34.966
+ },
+ {
+  "text": "planets,",
+  "start": 34.966,
+  "end": 35.313
+ },
+ {
+  "text": "is",
+  "start": 35.313,
+  "end": 35.661
+ },
+ {
+  "text": "small",
+  "start": 35.661,
+  "end": 36.009
+ },
+ {
+  "text": "next",
+  "start": 36.009,
+  "end": 36.356
+ },
+ {
+  "text": "to",
+  "start": 36.356,
+  "end": 36.704
+ },
+ {
+  "text": "it.",
+  "start": 36.704,
+  "end": 37.051
+ },
+ {
+  "text": "Nearly",
+  "start": 37.051,
+  "end": 37.399
+ },
+ {
+  "text": "a",
+  "start": 37.399,
+  "end": 37.747
+ },
+ {
+  "text": "thousand",
+  "start": 37.747,
+  "end": 38.094
+ },
+ {
+  "text": "Jupiters",
+  "start": 38.094,
+  "end": 38.442
+ },
+ {
+  "text": "would",
+  "start": 38.442,
+  "end": 38.79
+ },
+ {
+  "text": "fit",
+  "start": 38.79,
+  "end": 39.137
+ },
+ {
+  "text": "inside",
+  "start": 39.137,
+  "end": 39.485
+ },
+ {
+  "text": "the",
+  "start": 39.485,
+  "end": 39.832
+ },
+ {
+  "text": "Sun.",
+  "start": 39.832,
+  "end": 40.18
+ },
+ {
+  "text": "And",
+  "start": 40.88,
+  "end": 41.08
+ },
+ {
+  "text": "the",
+  "start": 41.08,
+  "end": 41.22
+ },
+ {
+  "text": "sunlight",
+  "start": 41.22,
+  "end": 41.51
+ },
+ {
+  "text": "on",
+  "start": 41.51,
+  "end": 41.8
+ },
+ {
+  "text": "your",
+  "start": 41.8,
+  "end": 42.09
+ },
+ {
+  "text": "face",
+  "start": 42.09,
+  "end": 42.38
+ },
+ {
+  "text": "right",
+  "start": 42.38,
+  "end": 42.67
+ },
+ {
+  "text": "now",
+  "start": 42.67,
+  "end": 42.96
+ },
+ {
+  "text": "left",
+  "start": 42.96,
+  "end": 43.25
+ },
+ {
+  "text": "the",
+  "start": 43.25,
+  "end": 43.54
+ },
+ {
+  "text": "Sun",
+  "start": 43.54,
+  "end": 43.83
+ },
+ {
+  "text": "about",
+  "start": 43.83,
+  "end": 44.12
+ },
+ {
+  "text": "eight",
+  "start": 44.12,
+  "end": 44.56
+ },
+ {
+  "text": "minutes",
+  "start": 44.56,
+  "end": 44.84
+ },
+ {
+  "text": "ago.",
+  "start": 44.84,
+  "end": 45.12
+ },
+ {
+  "text": "But",
+  "start": 45.84,
+  "end": 46.318
+ },
+ {
+  "text": "here's",
+  "start": 46.318,
+  "end": 46.795
+ },
+ {
+  "text": "the",
+  "start": 46.795,
+  "end": 47.273
+ },
+ {
+  "text": "twist.",
+  "start": 47.273,
+  "end": 47.751
+ },
+ {
+  "text": "Compared",
+  "start": 47.751,
+  "end": 48.228
+ },
+ {
+  "text": "with",
+  "start": 48.228,
+  "end": 48.706
+ },
+ {
+  "text": "other",
+  "start": 48.706,
+  "end": 49.184
+ },
+ {
+  "text": "stars,",
+  "start": 49.184,
+  "end": 49.661
+ },
+ {
+  "text": "our",
+  "start": 49.661,
+  "end": 50.139
+ },
+ {
+  "text": "Sun",
+  "start": 50.139,
+  "end": 50.616
+ },
+ {
+  "text": "is",
+  "start": 50.616,
+  "end": 51.094
+ },
+ {
+  "text": "pretty",
+  "start": 51.094,
+  "end": 51.572
+ },
+ {
+  "text": "ordinary.",
+  "start": 51.572,
+  "end": 52.049
+ },
+ {
+  "text": "That's",
+  "start": 52.049,
+  "end": 52.527
+ },
+ {
+  "text": "next",
+  "start": 52.527,
+  "end": 53.005
+ },
+ {
+  "text": "time,",
+  "start": 53.005,
+  "end": 53.482
+ },
+ {
+  "text": "on",
+  "start": 53.482,
+  "end": 53.96
+ },
+ {
+  "text": "Stellarcane.",
+  "start": 53.96,
+  "end": 54.58
+ }
+]
