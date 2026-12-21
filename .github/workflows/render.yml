@@ -1,33 +1,37 @@
-name: "Test 3 - Render video + Short"
+name: "Render"
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Episode folder in public/episodes"
+        description: "Bölüm klasörünün adı (public/episodes içinde)"
         required: true
-        default: "ep00-test"
+      force:
+        description: "Tekrar uyarılarını yok say"
+        type: boolean
+        default: false
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
+    env:
+      EPISODE: ${{ inputs.episode }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Bölüm kontrolü
+        run: node scripts/check-episode.mjs "$EPISODE" ${{ inputs.force && '--force' || '' }}
       - run: sudo apt-get update && sudo apt-get install -y fonts-inter || true
       - run: npm ci
-      - name: Fetch NASA images (skipped if assets.json is committed)
-        run: |
-          if [ ! -f "public/episodes/${{ inputs.episode }}/assets.json" ]; then
-            node scripts/fetch-nasa.mjs "${{ inputs.episode }}"
-          fi
-      - run: echo '{"episode":"${{ inputs.episode }}"}' > props.json
-      - run: npx remotion render Long "out/${{ inputs.episode }}-long.mp4" --props=props.json
-      - run: npx remotion render Short "out/${{ inputs.episode }}-short.mp4" --props=props.json
-      - run: cp "public/episodes/${{ inputs.episode }}/credits.md" out/ || true
+      - name: NASA fotoğrafları
+        run: test -f "public/episodes/$EPISODE/assets.json" || node scripts/fetch-nasa.mjs "$EPISODE"
+      - name: Videolar
+        run: node scripts/render-all.mjs "$EPISODE"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: video-${{ inputs.episode }}
           path: out/
+          if-no-files-found: ignore
