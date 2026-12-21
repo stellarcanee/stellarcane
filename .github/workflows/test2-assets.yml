@@ -1,0 +1,21 @@
+name: "Test 2 - NASA images"
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder in public/episodes"
+        required: true
+        default: "ep00-test"
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-nasa.mjs "${{ inputs.episode }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nasa-images-${{ inputs.episode }}
+          path: public/episodes/${{ inputs.episode }}/
