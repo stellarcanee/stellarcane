@@ -33,11 +33,11 @@
     {
       "id": "s04",
       "type": "fact",
-      "query": "Sun solar flare",
       "value": "1.3 million",
       "label": "Earths would fit inside",
       "narration": "Fill it up, and roughly one point three million Earths would fit inside.",
-      "seconds": 6
+      "seconds": 6,
+      "useAssetOf": "s02"
     },
     {
       "id": "s05",
@@ -72,5 +72,12 @@
       "seconds": 7
     }
   ],
-  "short": { "scenes": ["s01", "s02", "s03", "s04"] }
+  "short": {
+    "scenes": [
+      "s01",
+      "s02",
+      "s03",
+      "s04"
+    ]
+  }
 }
