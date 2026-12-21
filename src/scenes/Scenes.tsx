@@ -4,25 +4,31 @@ import type { AssetEntry, FactScene, ImageScene, OutroScene, TitleScene } from "
 import { Starfield } from "./Starfield";
 
 const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const useFade = (durationInFrames: number) => {
+/**
+ * `dur` = the scene's own length in frames. Its Sequence runs 12 frames longer so the next scene
+ * can crossfade in on top of it.
+ * Background: fades in over the previous scene during the first 12 frames.
+ * Text: appears after that and leaves before the scene ends, so two texts never overlap.
+ */
+const useFades = (dur: number) => {
   const frame = useCurrentFrame();
-  return interpolate(frame, [0, 12, durationInFrames - 12, durationInFrames], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const bg = interpolate(frame, [0, 12], [0, 1], clamp);
+  const text = interpolate(frame, [12, 22], [0, 1], clamp) * interpolate(frame, [dur - 8, dur], [1, 0], clamp);
+  return { bg, text, frame };
 };
 
 /** Slow zoom + drift over a NASA still ("Ken Burns"). Falls back to stars if no asset. */
-const KenBurns: React.FC<{ asset?: AssetEntry; episode: string; seed: string; dim?: number; durationInFrames: number }> = ({
+const KenBurns: React.FC<{ asset?: AssetEntry; episode: string; seed: string; dim?: number; dur: number }> = ({
   asset,
   episode,
   seed,
   dim = 0.35,
-  durationInFrames,
+  dur,
 }) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [0, durationInFrames], [0, 1], { easing: Easing.inOut(Easing.quad) });
+  const p = interpolate(frame, [0, dur + 12], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
   const dir = seed.length % 2 === 0 ? 1 : -1;
   if (!asset) return <Starfield seed={seed} />;
   return (
@@ -37,27 +43,38 @@ const KenBurns: React.FC<{ asset?: AssetEntry; episode: string; seed: string; di
         }}
       />
       <AbsoluteFill
-        style={{ background: `linear-gradient(180deg, rgba(4,6,15,${dim * 0.6}) 0%, rgba(4,6,15,${dim}) 60%, rgba(4,6,15,0.85) 100%)` }}
+        style={{
+          background: `linear-gradient(180deg, rgba(4,6,15,${dim * 0.6}) 0%, rgba(4,6,15,${dim}) 60%, rgba(4,6,15,0.85) 100%)`,
+        }}
       />
     </AbsoluteFill>
   );
 };
 
-const Credit: React.FC<{ asset?: AssetEntry }> = ({ asset }) =>
+const Credit: React.FC<{ asset?: AssetEntry; opacity: number }> = ({ asset, opacity }) =>
   asset ? (
-    <div style={{ position: "absolute", right: 28, bottom: 18, fontFamily: FONT, fontSize: 18, color: "rgba(255,255,255,0.55)" }}>
+    <div
+      style={{
+        position: "absolute",
+        right: 28,
+        bottom: 18,
+        fontFamily: FONT,
+        fontSize: 18,
+        color: "rgba(255,255,255,0.55)",
+        opacity,
+      }}
+    >
       {asset.credit}
     </div>
   ) : null;
 
 export const TitleView: React.FC<{ scene: TitleScene; vertical: boolean; dur: number }> = ({ scene, vertical, dur }) => {
-  const frame = useCurrentFrame();
-  const opacity = useFade(dur);
-  const scale = interpolate(frame, [0, 40], [0.94, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const { bg, text, frame } = useFades(dur);
+  const scale = interpolate(frame, [12, 52], [0.94, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ opacity: bg }}>
       <Starfield seed={scene.id} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: vertical ? 80 : 160, opacity }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: vertical ? 80 : 160, opacity: text }}>
         <div
           style={{
             fontFamily: FONT,
@@ -88,10 +105,10 @@ export const ImageView: React.FC<{ scene: ImageScene; asset?: AssetEntry; episod
   vertical,
   dur,
 }) => {
-  const opacity = useFade(dur);
+  const { bg, text } = useFades(dur);
   return (
-    <AbsoluteFill style={{ opacity }}>
-      <KenBurns asset={asset} episode={episode} seed={scene.id} durationInFrames={dur} />
+    <AbsoluteFill style={{ opacity: bg }}>
+      <KenBurns asset={asset} episode={episode} seed={scene.id} dur={dur} />
       {scene.caption ? (
         <div
           style={{
@@ -105,12 +122,13 @@ export const ImageView: React.FC<{ scene: ImageScene; asset?: AssetEntry; episod
             fontSize: vertical ? 64 : 56,
             color: "#fff",
             textShadow: "0 4px 24px rgba(0,0,0,0.6)",
+            opacity: text,
           }}
         >
           {scene.caption}
         </div>
       ) : null}
-      <Credit asset={asset} />
+      <Credit asset={asset} opacity={text} />
     </AbsoluteFill>
   );
 };
@@ -122,31 +140,42 @@ export const FactView: React.FC<{ scene: FactScene; asset?: AssetEntry; episode:
   vertical,
   dur,
 }) => {
-  const frame = useCurrentFrame();
-  const opacity = useFade(dur);
-  const pop = interpolate(frame, [0, 18], [0.6, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.6)) });
+  const { bg, text, frame } = useFades(dur);
+  const pop = interpolate(frame, [12, 30], [0.6, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  // Long values ("1.3 million") shrink so they stay on one line.
+  const fit = vertical ? 6 : 9;
+  const size = Math.round((vertical ? 220 : 200) * Math.min(1, fit / Math.max(fit, scene.value.length)));
   return (
-    <AbsoluteFill style={{ opacity }}>
-      <KenBurns asset={asset} episode={episode} seed={scene.id} dim={0.6} durationInFrames={dur} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 80 }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: vertical ? 220 : 200, color: "#ffd36b", transform: `scale(${pop})` }}>
+    <AbsoluteFill style={{ opacity: bg }}>
+      <KenBurns asset={asset} episode={episode} seed={scene.id} dim={0.6} dur={dur} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 80, opacity: text }}>
+        <div
+          style={{
+            fontFamily: FONT,
+            fontWeight: 900,
+            fontSize: size,
+            whiteSpace: "nowrap",
+            color: "#ffd36b",
+            transform: `scale(${pop})`,
+          }}
+        >
           {scene.value}
         </div>
         <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: vertical ? 56 : 52, color: "#fff", textAlign: "center", marginTop: 12 }}>
           {scene.label}
         </div>
       </AbsoluteFill>
-      <Credit asset={asset} />
+      <Credit asset={asset} opacity={text} />
     </AbsoluteFill>
   );
 };
 
 export const OutroView: React.FC<{ scene: OutroScene; vertical: boolean; dur: number }> = ({ scene, vertical, dur }) => {
-  const opacity = useFade(dur);
+  const { bg, text } = useFades(dur);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ opacity: bg }}>
       <Starfield seed={scene.id} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 120, opacity }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 120, opacity: text }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: vertical ? 80 : 72, color: "#fff", textAlign: "center" }}>{scene.text}</div>
         {scene.next ? (
           <div style={{ fontFamily: FONT, fontSize: vertical ? 48 : 40, color: "#9fb4ff", marginTop: 30, textAlign: "center" }}>
