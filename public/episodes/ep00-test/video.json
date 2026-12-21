@@ -1,0 +1,77 @@
+{
+  "id": "ep00-test",
+  "title": "How Big Is the Sun, Really?",
+  "series": "Cosmic Scale",
+  "episode": 0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "text": "How big is the Sun, really?",
+      "subtitle": "Cosmic Scale · Episode 0",
+      "narration": "How big is the Sun, really? Bigger than you think.",
+      "seconds": 4
+    },
+    {
+      "id": "s02",
+      "type": "image",
+      "query": "Sun Solar Dynamics Observatory",
+      "caption": "Our Sun",
+      "narration": "This is our Sun, seen by NASA's Solar Dynamics Observatory. It looks small in our sky only because it is about one hundred and fifty million kilometers away.",
+      "seconds": 9
+    },
+    {
+      "id": "s03",
+      "type": "fact",
+      "query": "Earth blue marble",
+      "value": "109×",
+      "label": "wider than Earth",
+      "narration": "Line up Earths across the Sun's face, and you would need about one hundred and nine of them.",
+      "seconds": 7
+    },
+    {
+      "id": "s04",
+      "type": "fact",
+      "query": "Sun solar flare",
+      "value": "1.3 million",
+      "label": "Earths would fit inside",
+      "narration": "Fill it up, and roughly one point three million Earths would fit inside.",
+      "seconds": 6
+    },
+    {
+      "id": "s05",
+      "type": "fact",
+      "query": "solar system planets",
+      "value": "99.8%",
+      "label": "of the Solar System's mass",
+      "narration": "The Sun holds about ninety-nine point eight percent of all the mass in the Solar System. Everything else, including Jupiter, is the leftovers.",
+      "seconds": 9
+    },
+    {
+      "id": "s06",
+      "type": "image",
+      "query": "Jupiter Juno",
+      "caption": "Jupiter",
+      "narration": "Even Jupiter, the giant of the planets, is small next to it. Nearly a thousand Jupiters would fit inside the Sun.",
+      "seconds": 8
+    },
+    {
+      "id": "s07",
+      "type": "image",
+      "query": "sunrise from International Space Station",
+      "caption": "8 minutes",
+      "narration": "And the sunlight on your face right now left the Sun about eight minutes ago.",
+      "seconds": 6
+    },
+    {
+      "id": "s08",
+      "type": "outro",
+      "text": "Stellarcane",
+      "next": "Is the Sun actually a big star?",
+      "narration": "But here's the twist. Compared with other stars, our Sun is pretty ordinary. That's next time, on Stellarcane.",
+      "seconds": 7
+    }
+  ],
+  "short": { "scenes": ["s01", "s02", "s03", "s04"] }
+}
