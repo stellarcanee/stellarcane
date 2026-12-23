@@ -1,0 +1,1809 @@
+{
+  "id": "ep01-sun",
+  "title": "Is the Sun Actually a Big Star?",
+  "series": "Cosmic Scale",
+  "episode": 1,
+  "fps": 30,
+  "pronounce": {
+    "Stellarcane": "Stellar cane",
+    "Betelgeuse": "Beetle juice",
+    "Arcturus": "Ark-tour-us"
+  },
+  "pronounceDe": {
+    "Stellarcane": "Stellar Kane"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "text": "Is the Sun actually a big star?",
+      "subtitle": "Counting the nearby stars · Cosmic Scale · Episode 1",
+      "narration": "Is the Sun actually a big star?",
+      "narrationDe": "Ist die Sonne ein großer Stern?",
+      "seconds": 2.31
+    },
+    {
+      "id": "s02",
+      "type": "image",
+      "query": "Sun Solar Dynamics Observatory",
+      "nasaId": "PIA26681",
+      "caption": "Our Sun",
+      "narration": "This is the star we judge all others by. And it certainly looks enormous.",
+      "narrationDe": "An diesem Stern messen wir alle anderen. Er wirkt riesig.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s03",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "earth",
+        "jupiter",
+        "sun"
+      ],
+      "card": {
+        "title": "THE SUN",
+        "text": "About 109 Earths across",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "About one hundred and nine Earths would fit side by side across its face.",
+      "narrationDe": "Etwa hundertneun Erden passen nebeneinander auf ihre Scheibe.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s04",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "narration": "But that is the Sun next to a planet. The real test is the Sun next to other stars.",
+      "narrationDe": "Aber das ist der Vergleich mit Planeten. Wie steht sie neben Sternen da?",
+      "seconds": 5.6
+    },
+    {
+      "id": "s05",
+      "type": "fact",
+      "value": "Average?",
+      "label": "NASA: “an average sized star”",
+      "useAssetOf": "s02",
+      "narration": "NASA calls the Sun an average sized star. That is true, but it hides a surprise.",
+      "narrationDe": "Die NASA nennt die Sonne mittelgroß. Das stimmt, verbirgt aber etwas.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s06",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "sun",
+      "limit": 1.7,
+      "card": {
+        "title": "THE PLAN",
+        "text": "Big stars, small stars, then a count",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "To find it, we first meet the big stars, then the small ones. And then we count.",
+      "narrationDe": "Erst treffen wir die großen Sterne, dann die kleinen. Und dann zählen wir.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s07",
+      "type": "image",
+      "query": "Milky Way airglow space station",
+      "nasaId": "iss073e0982261",
+      "caption": "Seen from the Space Station",
+      "narration": "Start with the night sky. Almost every point of light here is another sun.",
+      "narrationDe": "Beginnen wir am Nachthimmel. Fast jeder Lichtpunkt ist eine andere Sonne.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s08",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Sirius A",
+        "radius": 187,
+        "star": true,
+        "color": "#cfe0ff"
+      },
+      "card": {
+        "title": "SIRIUS A",
+        "text": "8.6 light-years away",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "The brightest of them is Sirius. It is one of our nearby stars, under nine light-years away.",
+      "narrationDe": "Der hellste ist Sirius. Er ist uns nah, keine neun Lichtjahre entfernt.",
+      "seconds": 6.17
+    },
+    {
+      "id": "s09",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "sun",
+        {
+          "name": "Sirius A",
+          "radius": 187,
+          "star": true,
+          "color": "#cfe0ff"
+        }
+      ],
+      "card": {
+        "title": "SIRIUS A",
+        "text": "About 1.7 Suns across",
+        "kind": "ESTIMATE · Davis 2011"
+      },
+      "narration": "Sirius is about one point seven times as wide as the Sun. Bigger, but not a giant.",
+      "narrationDe": "Sirius ist etwa eins Komma sieben Mal so breit wie die Sonne. Kein Riese.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s10",
+      "type": "fact",
+      "value": "25×",
+      "label": "the Sun's light output, from Sirius A",
+      "narration": "Yet it shines about twenty-five times as brightly. A little more size, a lot more light.",
+      "narrationDe": "Doch er leuchtet rund fünfundzwanzig Mal so stark. Etwas größer, viel heller.",
+      "seconds": 5.92
+    },
+    {
+      "id": "s11",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Arcturus",
+        "radius": 2769,
+        "star": true,
+        "color": "#ff9d4d"
+      },
+      "card": {
+        "title": "ARCTURUS",
+        "text": "About 37 light-years away",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Now an orange star, thirty-seven light-years away. Its name is Arcturus.",
+      "narrationDe": "Nun ein orangefarbener Stern, siebenunddreißig Lichtjahre fern: Arktur.",
+      "seconds": 4.91
+    },
+    {
+      "id": "s12",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "sun",
+        {
+          "name": "Arcturus",
+          "radius": 2769,
+          "star": true,
+          "color": "#ff9d4d"
+        }
+      ],
+      "card": {
+        "title": "ARCTURUS",
+        "text": "About 25 Suns across",
+        "kind": "ESTIMATE · Ramírez 2011"
+      },
+      "narration": "Put the Sun beside it. Arcturus is about twenty-five times as wide.",
+      "narrationDe": "Daneben die Sonne. Arktur ist etwa fünfundzwanzig Mal so breit.",
+      "seconds": 4.59
+    },
+    {
+      "id": "s13",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "sun",
+      "limit": 25.4,
+      "card": {
+        "title": "SUN INSIDE ARCTURUS",
+        "text": "Red outline: Arcturus",
+        "kind": "ESTIMATE · Ramírez 2011"
+      },
+      "narration": "The red outline is the size of Arcturus. The small bright ball inside it is our Sun.",
+      "narrationDe": "Der rote Umriss zeigt Arktur. Die kleine helle Kugel darin ist die Sonne.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s14",
+      "type": "image",
+      "query": "Orion stars Betelgeuse Mars Spirit",
+      "nasaId": "PIA05546",
+      "caption": "Orion, photographed from Mars",
+      "narration": "And then there is Orion. The bright star at its shoulder is Betelgeuse.",
+      "narrationDe": "Und dann Orion. Der helle Stern an der Schulter ist Beteigeuze.",
+      "seconds": 4.84
+    },
+    {
+      "id": "s15",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "sun",
+        {
+          "name": "Arcturus",
+          "radius": 2769,
+          "star": true,
+          "color": "#ff9d4d"
+        },
+        {
+          "name": "Betelgeuse",
+          "radius": 76300,
+          "star": true,
+          "color": "#ff6a3a"
+        }
+      ],
+      "card": {
+        "title": "BETELGEUSE",
+        "text": "About 700 Suns across",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Betelgeuse is about seven hundred times as wide as the Sun. Watch the Sun disappear.",
+      "narrationDe": "Beteigeuze ist rund siebenhundert Mal so breit. Die Sonne verschwindet.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s16",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Betelgeuse",
+        "radius": 76300,
+        "star": true,
+        "color": "#ff6a3a"
+      },
+      "card": {
+        "title": "BETELGEUSE",
+        "text": "Would swallow the orbit of Mars",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Put it where the Sun is, and its surface would lie beyond the orbit of Mars.",
+      "narrationDe": "An der Stelle der Sonne läge ihr Rand jenseits der Bahn vom Mars.",
+      "seconds": 5.16
+    },
+    {
+      "id": "s16b",
+      "type": "fact",
+      "value": "340 million",
+      "label": "Suns would fit inside Betelgeuse",
+      "narration": "And that is only its width. By volume, about three hundred and forty million Suns would fit inside.",
+      "narrationDe": "Und das ist nur die Breite. Hinein passen rund dreihundertvierzig Millionen Sonnen.",
+      "seconds": 6.62
+    },
+    {
+      "id": "s17",
+      "type": "image",
+      "query": "Betelgeuse Herschel",
+      "nasaId": "PIA16680",
+      "caption": "Betelgeuse in infrared",
+      "narration": "This is the real Betelgeuse, surrounded by clouds of material around the star.",
+      "narrationDe": "Das ist die echte Beteigeuze, umgeben von Wolken aus Materie.",
+      "seconds": 5.29
+    },
+    {
+      "id": "s18",
+      "type": "fact",
+      "value": "700 years",
+      "label": "for the light of Betelgeuse to reach us",
+      "narration": "Its light needs about seven hundred years to reach us, and we still see it with ease.",
+      "narrationDe": "Ihr Licht braucht rund siebenhundert Jahre, und doch sehen wir sie leicht.",
+      "seconds": 5.73
+    },
+    {
+      "id": "s19",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "earth",
+        "sun",
+        {
+          "name": "Betelgeuse",
+          "radius": 76300,
+          "star": true,
+          "color": "#ff6a3a"
+        }
+      ],
+      "card": {
+        "title": "EARTH · SUN · BETELGEUSE",
+        "text": "Shown at their true relative sizes",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Next to stars like that, the Sun is a dot. So is it a small star after all?",
+      "narrationDe": "Neben solchen Sternen ist sie ein Punkt. Ist sie also doch klein?",
+      "seconds": 5.1
+    },
+    {
+      "id": "s20",
+      "type": "fact",
+      "value": "Half the story",
+      "label": "Big stars are only one end of the scale",
+      "narration": "That is where many comparisons stop. But they show only one end of the scale.",
+      "narrationDe": "Hier enden viele Vergleiche. Doch sie zeigen nur ein Ende der Skala.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s21",
+      "type": "scene3d",
+      "shot": "orbit",
+      "body": {
+        "name": "Alpha Centauri A",
+        "radius": 133,
+        "star": true,
+        "color": "#ffd27a"
+      },
+      "orbiter": {
+        "name": "Alpha Centauri B",
+        "radius": 94,
+        "star": true,
+        "color": "#ffac5e"
+      },
+      "distance": 5,
+      "turns": 0.3,
+      "card": {
+        "title": "ALPHA CENTAURI",
+        "text": "Two Sun-like stars, circling each other",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "So let's go the other way. We start next door, with Alpha Centauri.",
+      "narrationDe": "Also andersherum. Wir beginnen nebenan, bei Alpha Centauri.",
+      "seconds": 4.59
+    },
+    {
+      "id": "s22",
+      "type": "image",
+      "query": "Alpha Centauri Hubble",
+      "nasaId": "GSFC_20171208_Archive_e000214",
+      "caption": "Alpha Centauri A and B",
+      "narration": "Here are its two bright stars, photographed by the Hubble Space Telescope.",
+      "narrationDe": "Hier sind die zwei hellen Sterne, aufgenommen von Hubble.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s23",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Alpha Centauri B",
+          "radius": 94,
+          "star": true,
+          "color": "#ffac5e"
+        },
+        "sun",
+        {
+          "name": "Alpha Centauri A",
+          "radius": 133,
+          "star": true,
+          "color": "#ffd27a"
+        }
+      ],
+      "card": {
+        "title": "NEARBY NEIGHBORS",
+        "text": "0.86 · 1 · 1.22 Suns across",
+        "kind": "ESTIMATE · Kervella 2017"
+      },
+      "narration": "One is a little wider than the Sun. The other is a little narrower.",
+      "narrationDe": "Einer ist etwas breiter als die Sonne, der andere schmaler.",
+      "seconds": 4.59
+    },
+    {
+      "id": "s24",
+      "type": "scene3d",
+      "shot": "orbit",
+      "body": {
+        "name": "Alpha Centauri A",
+        "radius": 133,
+        "star": true,
+        "color": "#ffd27a"
+      },
+      "orbiter": {
+        "name": "Proxima Centauri",
+        "radius": 15.6,
+        "star": true,
+        "color": "#ff5a36"
+      },
+      "distance": 8,
+      "turns": 0.25,
+      "card": {
+        "title": "PROXIMA CENTAURI",
+        "text": "The third star of the system",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "But the system has a third star, far out from the other two. It is Proxima Centauri.",
+      "narrationDe": "Doch es gibt einen dritten Stern, weit draußen: Proxima Centauri.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s25",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Proxima Centauri",
+        "radius": 15.6,
+        "star": true,
+        "color": "#ff5a36"
+      },
+      "card": {
+        "title": "PROXIMA CENTAURI",
+        "text": "Just over 4 light-years away",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Proxima is the closest star to the Sun, just over four light-years from here.",
+      "narrationDe": "Proxima ist der sonnennächste Stern, gut vier Lichtjahre von hier.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s26",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "jupiter",
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun"
+      ],
+      "card": {
+        "title": "PROXIMA CENTAURI",
+        "text": "About 1/7 of the Sun's width",
+        "kind": "ESTIMATE · ESO 2002"
+      },
+      "narration": "It is only about one seventh as wide as the Sun. It is a red dwarf.",
+      "narrationDe": "Er ist rund ein Siebtel so breit wie die Sonne: ein Roter Zwerg.",
+      "seconds": 4.59
+    },
+    {
+      "id": "s27",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": {
+        "name": "Proxima Centauri",
+        "radius": 15.6,
+        "star": true,
+        "color": "#ff5a36"
+      },
+      "limit": 7,
+      "card": {
+        "title": "PROXIMA INSIDE THE SUN",
+        "text": "Red outline: the Sun",
+        "kind": "ESTIMATE · ESO 2002"
+      },
+      "narration": "This red outline is the size of the Sun. Proxima is the little star in the middle.",
+      "narrationDe": "Der rote Umriss ist so groß wie die Sonne. In der Mitte sitzt Proxima.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s27b",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "card": {
+        "title": "300+ PROXIMAS",
+        "text": "would fit inside the Sun",
+        "kind": "ESTIMATE · ESO 2002"
+      },
+      "narration": "By volume, more than three hundred stars like Proxima would fit inside our Sun.",
+      "narrationDe": "In die Sonne würden mehr als dreihundert Sterne wie Proxima passen.",
+      "seconds": 5.35
+    },
+    {
+      "id": "s28",
+      "type": "fact",
+      "value": "Invisible",
+      "label": "The closest star, to the naked eye",
+      "narration": "Now go outside and look for it. You won't find it. The closest star is invisible to your eye.",
+      "narrationDe": "Suche ihn am Himmel. Du findest ihn nicht: Für das Auge ist er unsichtbar.",
+      "seconds": 6.24
+    },
+    {
+      "id": "s29",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Red dwarf",
+        "radius": 20,
+        "star": true,
+        "color": "#ff4f30"
+      },
+      "card": {
+        "title": "RED DWARFS",
+        "text": "Too faint for the unaided eye",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Red dwarfs are small, cool and faint. Not one of them can be seen with the naked eye.",
+      "narrationDe": "Rote Zwerge sind klein, kühl und schwach. Mit bloßem Auge sieht man keinen.",
+      "seconds": 5.73
+    },
+    {
+      "id": "s30",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "earth",
+        {
+          "name": "EBLM J0555-57Ab",
+          "radius": 9.4,
+          "star": true,
+          "color": "#ff4a2e"
+        },
+        "sun"
+      ],
+      "card": {
+        "title": "EBLM J0555-57Ab",
+        "text": "About the size of Saturn",
+        "kind": "ESTIMATE · von Boetticher 2017"
+      },
+      "narration": "But stars get smaller still. This one is about as wide as Saturn, a planet.",
+      "narrationDe": "Es geht noch kleiner. Dieser hier ist etwa so breit wie Saturn.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s31",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "saturn",
+      "card": {
+        "title": "SATURN",
+        "text": "About as wide as that tiny star",
+        "kind": "ESTIMATE · von Boetticher 2017"
+      },
+      "narration": "Here is Saturn itself. Take away the rings, and you have the width of a star.",
+      "narrationDe": "Hier ist Saturn. Ohne die Ringe hast du die Breite eines Sterns.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s32",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "EBLM J0555-57Ab",
+        "radius": 9.4,
+        "star": true,
+        "color": "#ff4a2e"
+      },
+      "card": {
+        "title": "EBLM J0555-57Ab",
+        "text": "One of the smallest stars ever measured",
+        "kind": "ESTIMATE · von Boetticher 2017"
+      },
+      "narration": "This is one of the smallest stars ever measured, about six hundred light-years from here.",
+      "narrationDe": "Das ist einer der kleinsten je gemessenen Sterne, rund sechshundert Lichtjahre fern.",
+      "seconds": 5.98
+    },
+    {
+      "id": "s33",
+      "type": "fact",
+      "value": "85×",
+      "label": "the mass of Jupiter",
+      "narration": "But it is no planet. It packs in about eighty-five times the mass of Jupiter.",
+      "narrationDe": "Doch er ist kein Planet. Er hat rund fünfundachtzig Jupitermassen.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s34",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": {
+        "name": "EBLM J0555-57Ab",
+        "radius": 9.4,
+        "star": true,
+        "color": "#ff4a2e"
+      },
+      "limit": 11.6,
+      "card": {
+        "title": "BARELY A STAR",
+        "text": "Red outline: the Sun",
+        "kind": "ESTIMATE · von Boetticher 2017"
+      },
+      "narration": "That mass matters. A star must squeeze its core hard enough to fuse hydrogen.",
+      "narrationDe": "Die Masse zählt. Ein Stern muss im Kern Wasserstoff verschmelzen.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s35",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Brown dwarf",
+        "radius": 10,
+        "star": true,
+        "color": "#a8432c"
+      },
+      "card": {
+        "title": "BROWN DWARF",
+        "text": "Too light to keep fusing hydrogen",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Much lighter than this, and it would not be a star at all. It would be a brown dwarf.",
+      "narrationDe": "Viel leichter, und er wäre kein Stern mehr, sondern ein Brauner Zwerg.",
+      "seconds": 5.73
+    },
+    {
+      "id": "s36",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Sirius B",
+          "radius": 0.94,
+          "star": true,
+          "color": "#dfeaff"
+        },
+        "earth",
+        {
+          "name": "EBLM J0555-57Ab",
+          "radius": 9.4,
+          "star": true,
+          "color": "#ff4a2e"
+        }
+      ],
+      "card": {
+        "title": "SIRIUS B",
+        "text": "About 12,000 km across",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Burned-out stars can be smaller still. Sirius B is slightly smaller than our Earth.",
+      "narrationDe": "Ausgebrannte Sterne sind noch kleiner. Sirius B ist kleiner als die Erde.",
+      "seconds": 5.6
+    },
+    {
+      "id": "s37",
+      "type": "fact",
+      "value": "White dwarf",
+      "label": "what is left when a star like the Sun has burned out",
+      "narration": "But that is a leftover core, called a white dwarf. We are looking for living stars.",
+      "narrationDe": "Doch das ist ein Restkern, ein Weißer Zwerg. Wir suchen lebende Sterne.",
+      "seconds": 5.6
+    },
+    {
+      "id": "s38",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "EBLM J0555-57Ab",
+          "radius": 9.4,
+          "star": true,
+          "color": "#ff4a2e"
+        },
+        "sun",
+        {
+          "name": "Betelgeuse",
+          "radius": 76300,
+          "star": true,
+          "color": "#ff6a3a"
+        }
+      ],
+      "card": {
+        "title": "THE RANGE OF STARS",
+        "text": "Shown at their true relative sizes",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "So here is the whole range: from the width of Saturn to hundreds of Suns.",
+      "narrationDe": "Das ist die ganze Spanne: von Saturnbreite bis zu Hunderten Sonnen.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s39",
+      "type": "fact",
+      "value": "In between",
+      "label": "Smaller stars exist, and larger ones too",
+      "useAssetOf": "s02",
+      "narration": "On that scale, the Sun sits somewhere in between. This is why “average” is a fair word.",
+      "narrationDe": "Dort liegt die Sonne irgendwo dazwischen. Darum passt das Wort mittelgroß.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s40",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "narration": "But a range tells you only what is possible. It does not tell you what is common.",
+      "narrationDe": "Doch eine Spanne zeigt nur, was möglich ist. Nicht, was häufig ist.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s41",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun",
+        {
+          "name": "Betelgeuse",
+          "radius": 76300,
+          "star": true,
+          "color": "#ff6a3a"
+        }
+      ],
+      "card": {
+        "title": "RARE IS NOT COMMON",
+        "text": "One giant is not a crowd",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Think of a street. If one house is a skyscraper, that says little about the others.",
+      "narrationDe": "Denk an eine Straße. Ein Hochhaus sagt wenig über die anderen Häuser.",
+      "seconds": 5.6
+    },
+    {
+      "id": "s42",
+      "type": "fact",
+      "value": "Let's count",
+      "label": "the nearby stars",
+      "narration": "So let's stop comparing the stars one by one. Let's go and count the neighborhood.",
+      "narrationDe": "Also vergleichen wir nicht länger einzeln. Wir zählen die Nachbarschaft.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s43",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0,
+      "reveal": true,
+      "card": {
+        "title": "OUR NEIGHBORHOOD",
+        "text": "About 33 light-years in every direction",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Draw a sphere around the Sun, about thirty-three light-years in every direction.",
+      "narrationDe": "Zieh eine Kugel um die Sonne, rund dreiunddreißig Lichtjahre weit.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s44",
+      "type": "image",
+      "query": "globular cluster Hubble stars",
+      "nasaId": "GSFC_20171208_Archive_e000256",
+      "caption": "A distant star cluster, for illustration",
+      "narration": "In twenty twenty-one, astronomers listed everything they knew inside that sphere.",
+      "narrationDe": "Zweitausendeinundzwanzig listeten Forscher alles Bekannte darin auf.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s45",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.12,
+      "card": {
+        "title": "317 NEARBY STARS",
+        "text": "Types A to M · positions illustrative",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "We kept the stars of types A to M. That makes three hundred and seventeen nearby stars.",
+      "narrationDe": "Wir nahmen die Typen A bis M. Das sind dreihundertsiebzehn nahe Sterne.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s46",
+      "type": "scene3d",
+      "shot": "orbit",
+      "body": {
+        "name": "Sirius A",
+        "radius": 187,
+        "star": true,
+        "color": "#cfe0ff"
+      },
+      "orbiter": {
+        "name": "Sirius B",
+        "radius": 0.94,
+        "star": true,
+        "color": "#dfeaff"
+      },
+      "distance": 5,
+      "turns": 0.3,
+      "card": {
+        "title": "NOT COUNTED",
+        "text": "White dwarfs, such as Sirius B",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "We left out burned-out stars, called white dwarfs, and nearly all brown dwarfs.",
+      "narrationDe": "Ausgebrannte Weiße Zwerge und fast alle Braunen ließen wir weg.",
+      "seconds": 5.35
+    },
+    {
+      "id": "s47",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.3,
+      "highlight": [
+        0
+      ],
+      "card": {
+        "title": "TYPES A AND F",
+        "text": "12 of 317 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Now sort them. Only twelve are of the hot, bright types that are wider than the Sun.",
+      "narrationDe": "Nun sortieren wir. Nur zwölf gehören zu den heißen, größeren Typen.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s48",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "sun",
+        {
+          "name": "Alpha Centauri A",
+          "radius": 133,
+          "star": true,
+          "color": "#ffd27a"
+        }
+      ],
+      "card": {
+        "title": "TYPE G",
+        "text": "18 of 317 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Eighteen are type G, like the Sun. Some are a bit wider, some are a bit narrower.",
+      "narrationDe": "Achtzehn sind vom Typ G wie die Sonne, mal breiter, mal schmaler.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s49",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Alpha Centauri B",
+        "radius": 94,
+        "star": true,
+        "color": "#ffac5e"
+      },
+      "card": {
+        "title": "TYPE K",
+        "text": "38 of 317 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Thirty-eight are orange stars of type K. Almost all of those are smaller than the Sun.",
+      "narrationDe": "Achtunddreißig sind orange, vom Typ K. Fast alle sind kleiner als die Sonne.",
+      "seconds": 5.79
+    },
+    {
+      "id": "s50",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.42,
+      "highlight": [
+        3
+      ],
+      "card": {
+        "title": "249 OF 317",
+        "text": "are type M",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "And the rest? Two hundred and forty-nine are type M. Nearly all of them are red dwarfs.",
+      "narrationDe": "Und der Rest? Zweihundertneunundvierzig vom Typ M, fast nur Rote Zwerge.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s51",
+      "type": "scene3d",
+      "shot": "lineup",
+      "bodies": [
+        {
+          "name": "Red dwarf",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 28,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 45,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Alpha Centauri B",
+          "radius": 94,
+          "star": true,
+          "color": "#ffac5e"
+        },
+        "sun"
+      ],
+      "card": {
+        "title": "SMALLER THAN THE SUN",
+        "text": "About 286 of 317 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Add up the smaller ones: about two hundred and eighty-six out of three hundred and seventeen.",
+      "narrationDe": "Zusammen sind rund zweihundertsechsundachtzig von dreihundertsiebzehn kleiner.",
+      "seconds": 6.24
+    },
+    {
+      "id": "s52",
+      "type": "fact",
+      "value": "9 in 10",
+      "label": "nearby stars are smaller than the Sun · our estimate from Reylé 2021",
+      "narration": "That makes our Sun bigger than about nine in ten of the nearby stars.",
+      "narrationDe": "Die Sonne ist also größer als etwa neun von zehn nahen Sternen.",
+      "seconds": 4.72
+    },
+    {
+      "id": "s53",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "card": {
+        "title": "THE SUN",
+        "text": "Bigger than about 9 in 10 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "It is not a giant. But in its own neighborhood, the Sun is one of the big ones.",
+      "narrationDe": "Sie ist kein Riese. Aber in ihrer Nachbarschaft gehört sie zu den Großen.",
+      "seconds": 5.35
+    },
+    {
+      "id": "s53b",
+      "type": "scene3d",
+      "shot": "lineup",
+      "bodies": [
+        "sun",
+        {
+          "name": "Red dwarf",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 24,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 38,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 13,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 20,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Alpha Centauri B",
+          "radius": 94,
+          "star": true,
+          "color": "#ffac5e"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 28,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 17,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 50,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Larger star",
+          "radius": 150,
+          "star": true,
+          "color": "#f4f1ff"
+        }
+      ],
+      "card": {
+        "title": "THE SUN AND TEN NEIGHBORS",
+        "text": "About nine in ten are smaller",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Picture ten of these neighbors next to it. About nine of them would be smaller than the Sun.",
+      "narrationDe": "Stell dir zehn dieser Nachbarn vor. Etwa neun wären kleiner als die Sonne.",
+      "seconds": 6.05
+    },
+    {
+      "id": "s54",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.58,
+      "card": {
+        "title": "GIANT STARS NEARBY",
+        "text": "None within about 33 light-years",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "And the true giants? Within that whole sphere, the astronomers found not a single one.",
+      "narrationDe": "Und echte Riesen? In dieser ganzen Kugel fanden die Forscher keinen.",
+      "seconds": 5.79
+    },
+    {
+      "id": "s54b",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Arcturus",
+        "radius": 2769,
+        "star": true,
+        "color": "#ff9d4d"
+      },
+      "card": {
+        "title": "ARCTURUS",
+        "text": "Just outside, at 37 light-years",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Arcturus only just misses it. At thirty-seven light-years, it sits right outside our sphere.",
+      "narrationDe": "Arktur verfehlt sie knapp. Mit siebenunddreißig Lichtjahren liegt er außerhalb.",
+      "seconds": 6.17
+    },
+    {
+      "id": "s55",
+      "type": "fact",
+      "value": "≈",
+      "label": "sorted by star type, so this is an estimate",
+      "narration": "One honest note. We sorted these stars by type. We did not measure every single one.",
+      "narrationDe": "Ehrlich gesagt: Wir haben nach Typ sortiert, nicht jeden Stern vermessen.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s56",
+      "type": "scene3d",
+      "shot": "orbit",
+      "body": {
+        "name": "Alpha Centauri B",
+        "radius": 94,
+        "star": true,
+        "color": "#ffac5e"
+      },
+      "orbiter": {
+        "name": "Proxima Centauri",
+        "radius": 15.6,
+        "star": true,
+        "color": "#ff5a36"
+      },
+      "distance": 5,
+      "turns": 0.3,
+      "card": {
+        "title": "STILL UNSORTED",
+        "text": "41 companions without a known type",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Forty-one faint companions had no type yet. Most are probably type M, so small as well.",
+      "narrationDe": "Einundvierzig Begleiter hatten keinen Typ. Die meisten sind wohl auch klein.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s57",
+      "type": "fact",
+      "value": "Two questions",
+      "label": "How wide is the range? How many are there?",
+      "useAssetOf": "s02",
+      "narration": "So is NASA wrong to call it average? No. Those are answers to two different questions.",
+      "narrationDe": "Irrt die NASA also? Nein. Das sind Antworten auf zwei verschiedene Fragen.",
+      "seconds": 5.79
+    },
+    {
+      "id": "s58",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun",
+        {
+          "name": "Arcturus",
+          "radius": 2769,
+          "star": true,
+          "color": "#ff9d4d"
+        }
+      ],
+      "card": {
+        "title": "QUESTION ONE: THE RANGE",
+        "text": "The Sun is in between",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Look at the range of sizes, and the Sun is in between. There are smaller and larger stars.",
+      "narrationDe": "Bei der Spanne der Größen liegt sie dazwischen. Es gibt kleinere und größere.",
+      "seconds": 6.05
+    },
+    {
+      "id": "s59",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.7,
+      "reveal": true,
+      "card": {
+        "title": "QUESTION TWO: THE COUNT",
+        "text": "Bigger than about 9 in 10 nearby stars",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "Count the nearby stars one by one, and the Sun ends up close to the top.",
+      "narrationDe": "Zählt man die nahen Sterne einzeln, landet sie weit oben.",
+      "seconds": 4.91
+    },
+    {
+      "id": "s60",
+      "type": "image",
+      "query": "Milky Way airglow space station",
+      "nasaId": "iss073e0982679",
+      "caption": "The sky we can see",
+      "narration": "So why does that feel wrong? Because the night sky does not show us a fair sample.",
+      "narrationDe": "Warum wirkt das falsch? Weil der Nachthimmel keine faire Auswahl zeigt.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s61",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Betelgeuse",
+        "radius": 76300,
+        "star": true,
+        "color": "#ff6a3a"
+      },
+      "card": {
+        "title": "BETELGEUSE",
+        "text": "About 700 light-years away",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "A giant such as Betelgeuse shines across hundreds of light-years, straight to your eye.",
+      "narrationDe": "Ein Riese wie Beteigeuze strahlt über Hunderte Lichtjahre bis zu dir.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s62",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.8,
+      "highlight": [
+        0,
+        1
+      ],
+      "card": {
+        "title": "WHAT THE SKY HIDES",
+        "text": "The red dwarfs are there, but too faint to see",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "A red dwarf next door stays dark. We see the rare giants and miss the crowd.",
+      "narrationDe": "Ein naher Roter Zwerg bleibt dunkel. Wir sehen Riesen, nicht die Menge.",
+      "seconds": 5.16
+    },
+    {
+      "id": "s63",
+      "type": "fact",
+      "value": "≈ 75%",
+      "label": "of the Milky Way's stars are red dwarfs",
+      "narration": "And it is a crowd. Red dwarfs make up around three quarters of the stars in our galaxy.",
+      "narrationDe": "Und was für eine. Rund drei Viertel der Sterne der Galaxis sind Rote Zwerge.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s64",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun",
+        {
+          "name": "Sirius A",
+          "radius": 187,
+          "star": true,
+          "color": "#cfe0ff"
+        }
+      ],
+      "card": {
+        "title": "BORN SMALL",
+        "text": "Small stars form far more often",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Why so many? For one thing, small stars are born in much greater numbers than big ones.",
+      "narrationDe": "Warum so viele? Kleine Sterne entstehen in viel größerer Zahl als große.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s65",
+      "type": "fact",
+      "value": "14 trillion",
+      "label": "years: the longest red dwarf lifetimes",
+      "narration": "For another, they last. A red dwarf can live for up to about fourteen trillion years.",
+      "narrationDe": "Und sie halten durch: bis zu etwa vierzehn Billionen Jahre.",
+      "seconds": 5.73
+    },
+    {
+      "id": "s66",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Proxima Centauri",
+        "radius": 15.6,
+        "star": true,
+        "color": "#ff5a36"
+      },
+      "card": {
+        "title": "RED DWARFS",
+        "text": "Outlive the current age of the universe",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "That is far longer than the universe has existed. So the crowd just keeps growing.",
+      "narrationDe": "Das ist weit länger, als es das Universum gibt. So wächst die Menge weiter.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s66b",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun"
+      ],
+      "card": {
+        "title": "THE SUN",
+        "text": "About halfway through its life",
+        "kind": "ESTIMATE · Sun lifetime models"
+      },
+      "narration": "The Sun cannot keep up with that. It is already about halfway through its life.",
+      "narrationDe": "Die Sonne hält da nicht mit. Etwa die Hälfte ihres Lebens ist vorbei.",
+      "seconds": 5.35
+    },
+    {
+      "id": "s67",
+      "type": "scene3d",
+      "shot": "crowd",
+      "groups": [
+        {
+          "count": 12,
+          "color": "#cfe0ff",
+          "size": 1.7
+        },
+        {
+          "count": 18,
+          "color": "#ffe08a",
+          "size": 1.35
+        },
+        {
+          "count": 38,
+          "color": "#ffac5e",
+          "size": 1.1
+        },
+        {
+          "count": 249,
+          "color": "#ff4f30",
+          "size": 0.85
+        }
+      ],
+      "turns": 0.92,
+      "highlight": [
+        3
+      ],
+      "card": {
+        "title": "THE ORDINARY STAR",
+        "text": "A red dwarf",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "The ordinary star is not the Sun. The ordinary star is small, red and invisible to us.",
+      "narrationDe": "Gewöhnlich ist nicht die Sonne. Gewöhnlich ist klein, rot und unsichtbar.",
+      "seconds": 5.79
+    },
+    {
+      "id": "s68",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Arcturus",
+        "radius": 2769,
+        "star": true,
+        "color": "#ff9d4d"
+      },
+      "card": {
+        "title": "ARCTURUS",
+        "text": "About 25 Suns across",
+        "kind": "ESTIMATE · Ramírez 2011"
+      },
+      "narration": "There is one more twist. Remember Arcturus, the giant that is twenty-five Suns wide?",
+      "narrationDe": "Noch eine Wendung. Erinnerst du dich an Arktur, den breiten Riesen?",
+      "seconds": 5.67
+    },
+    {
+      "id": "s69",
+      "type": "fact",
+      "value": "1.1×",
+      "label": "the Sun's mass, in the giant star Arcturus",
+      "narration": "Put it on a scale, and it has only about one point one times the mass of the Sun.",
+      "narrationDe": "Auf der Waage hat er nur rund eins Komma eins Sonnenmassen.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s70",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "sun",
+      "limit": 25.4,
+      "card": {
+        "title": "SAME MASS, NEW SIZE",
+        "text": "Red outline: Arcturus",
+        "kind": "ESTIMATE · Ramírez 2011"
+      },
+      "narration": "Nearly the same amount of star, but spread out through a far bigger ball.",
+      "narrationDe": "Fast gleich viel Stern, aber auf viel mehr Raum verteilt.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s71",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "earth",
+        "sun",
+        {
+          "name": "Arcturus",
+          "radius": 2769,
+          "star": true,
+          "color": "#ff9d4d"
+        }
+      ],
+      "card": {
+        "title": "ARCTURUS",
+        "text": "About 7 billion years old",
+        "kind": "ESTIMATE · Ramírez 2011"
+      },
+      "narration": "What makes it so big is age. Arcturus is about seven billion years old, and it has swollen.",
+      "narrationDe": "Groß macht ihn das Alter. Er ist rund sieben Milliarden Jahre alt.",
+      "seconds": 6.11
+    },
+    {
+      "id": "s72",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "card": {
+        "title": "THE SUN TODAY",
+        "text": "About 4.5 billion years old",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "Our Sun is younger, at about four and a half billion years. But it is on the same road.",
+      "narrationDe": "Unsere Sonne ist jünger, viereinhalb Milliarden Jahre. Ihr Weg ist gleich.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s73",
+      "type": "fact",
+      "value": "7.6 billion",
+      "label": "years until the Sun is at its largest · estimate, Schröder & Smith 2008",
+      "narration": "In about seven point six billion years, it will be at its largest, as a red giant.",
+      "narrationDe": "In rund sieben Komma sechs Milliarden Jahren ist sie am größten.",
+      "seconds": 5.54
+    },
+    {
+      "id": "s74",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        "sun",
+        {
+          "name": "Arcturus",
+          "radius": 2769,
+          "star": true,
+          "color": "#ff9d4d"
+        },
+        {
+          "name": "Future Sun",
+          "radius": 27904,
+          "star": true,
+          "color": "#ff7038"
+        }
+      ],
+      "card": {
+        "title": "THE FUTURE SUN",
+        "text": "About 256 times today's width",
+        "kind": "ESTIMATE · Schröder & Smith 2008"
+      },
+      "narration": "Models say the Sun could grow to about two hundred and fifty-six times its width today.",
+      "narrationDe": "Modelle sagen: Die Sonne wird etwa zweihundertsechsundfünfzig Mal so breit.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s75",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "sun",
+      "limit": 14,
+      "card": {
+        "title": "EARTH'S FUTURE",
+        "text": "Red outline: the future Sun, not to scale",
+        "kind": "ESTIMATE · Schröder & Smith 2008"
+      },
+      "narration": "Mercury and Venus will be swallowed. In these models, Earth is swallowed as well.",
+      "narrationDe": "Merkur und Venus werden verschluckt. In den Modellen auch die Erde.",
+      "seconds": 5.48,
+      "toScale": false
+    },
+    {
+      "id": "s75b",
+      "type": "fact",
+      "value": "7.6 billion years",
+      "label": "from now, by the same models",
+      "narration": "There is no need to worry, though. That is further in the future than the Sun is old today.",
+      "narrationDe": "Keine Sorge. Bis dahin vergeht mehr Zeit, als die Sonne heute alt ist.",
+      "seconds": 6.11
+    },
+    {
+      "id": "s76",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": {
+        "name": "Future Sun",
+        "radius": 27904,
+        "star": true,
+        "color": "#ff7038"
+      },
+      "card": {
+        "title": "THE FUTURE SUN",
+        "text": "A red giant",
+        "kind": "ESTIMATE · Schröder & Smith 2008"
+      },
+      "narration": "So big is not only a kind of star. For stars like ours, big is also a stage of life.",
+      "narrationDe": "Groß ist also nicht nur eine Sternart. Es ist auch ein Lebensabschnitt.",
+      "seconds": 5.67
+    },
+    {
+      "id": "s76b",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": "sun",
+      "limit": 2.6,
+      "toScale": false,
+      "card": {
+        "title": "AFTER THE GIANT",
+        "text": "The outer layers drift away",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "And after the giant comes the opposite. The Sun will lose its outer layers.",
+      "narrationDe": "Und nach dem Riesen kommt das Gegenteil. Die Sonne verliert ihre Hülle.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s76c",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Sirius B",
+          "radius": 0.94,
+          "star": true,
+          "color": "#dfeaff"
+        },
+        "earth"
+      ],
+      "card": {
+        "title": "WHITE DWARF",
+        "text": "About as wide as the Earth",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "What remains is a white dwarf, like Sirius B: a whole star, about as wide as the Earth.",
+      "narrationDe": "Übrig bleibt ein Weißer Zwerg wie Sirius B, etwa so breit wie die Erde.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s76d",
+      "type": "fact",
+      "value": "One star, three sizes",
+      "label": "medium · giant · tiny",
+      "narration": "So one and the same star can be medium, then giant, then tiny. It depends on when you look.",
+      "narrationDe": "Ein und derselbe Stern ist also erst mittelgroß, dann riesig, dann winzig.",
+      "seconds": 6.11
+    },
+    {
+      "id": "s77",
+      "type": "image",
+      "query": "Sun Solar Dynamics Observatory",
+      "nasaId": "PIA26681",
+      "caption": "Our Sun, again",
+      "narration": "Now look at this ordinary-looking Sun again. It never was the ordinary one.",
+      "narrationDe": "Nun sieh dir diese Sonne noch einmal an. Gewöhnlich war sie nie.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s78",
+      "type": "scene3d",
+      "shot": "ladder",
+      "bodies": [
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        },
+        "sun",
+        {
+          "name": "Betelgeuse",
+          "radius": 76300,
+          "star": true,
+          "color": "#ff6a3a"
+        }
+      ],
+      "card": {
+        "title": "THE SUN",
+        "text": "Small beside giants, big beside its neighbors",
+        "kind": "ESTIMATE · Reylé 2021"
+      },
+      "narration": "It is a dot beside the giants, and big beside most of the nearby stars.",
+      "narrationDe": "Klein neben Riesen, groß neben den meisten nahen Sternen.",
+      "seconds": 4.84
+    },
+    {
+      "id": "s79",
+      "type": "scene3d",
+      "shot": "closeup",
+      "body": "sun",
+      "narration": "So the Sun is not ordinary. We just can't see the ordinary stars.",
+      "narrationDe": "Die Sonne ist nicht gewöhnlich. Die gewöhnlichen sind unsichtbar.",
+      "seconds": 4.46
+    },
+    {
+      "id": "s80",
+      "type": "scene3d",
+      "shot": "rings",
+      "body": {
+        "name": "Arcturus",
+        "radius": 2769,
+        "star": true,
+        "color": "#ff9d4d"
+      },
+      "limit": 27.6,
+      "card": {
+        "title": "HOW BIG CAN A STAR BE?",
+        "text": "Red outline: Betelgeuse",
+        "kind": "CONFIRMED · NASA"
+      },
+      "narration": "But one question is still open. Betelgeuse is huge, but is it the largest of them all?",
+      "narrationDe": "Eine Frage bleibt offen: Ist Beteigeuze der größte von allen Sternen?",
+      "seconds": 5.79
+    },
+    {
+      "id": "s81",
+      "type": "outro",
+      "text": "Stellarcane",
+      "next": "The Largest Star We Know",
+      "narration": "What is the largest star we know? We will meet it next time, on Stellarcane.",
+      "narrationDe": "Welcher ist der größte bekannte Stern? Nächstes Mal, auf Stellarcane.",
+      "seconds": 5.16
+    }
+  ],
+  "shorts": [
+    {
+      "id": "a",
+      "title": "The Sun Is Bigger Than 9 in 10 Nearby Stars",
+      "scenes": [
+        "s05",
+        "s43",
+        "s44",
+        "s45",
+        "s47",
+        "s50",
+        "s51",
+        "s52",
+        "s54",
+        "s60",
+        "s62",
+        "s79"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "One of the Smallest Stars Ever Measured",
+      "scenes": [
+        "s32",
+        "s31",
+        "s33",
+        "s34",
+        "s35",
+        "s38",
+        "s25",
+        "s26",
+        "s28",
+        "s27",
+        "s52",
+        "s79"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "The Sun Will Become a Giant Like This Star",
+      "scenes": [
+        "s74",
+        "s11",
+        "s12",
+        "s69",
+        "s70",
+        "s71",
+        "s72",
+        "s73",
+        "s75",
+        "s76"
+      ]
+    }
+  ]
+}

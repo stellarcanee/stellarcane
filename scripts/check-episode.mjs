@@ -39,7 +39,7 @@ for (const sh of shorts) {
 }
 const catalog = [...readFileSync("src/three/bodies.ts", "utf8").matchAll(/^ {2}(\w+): \{ name:/gm)].map((m) => m[1]);
 const TYPES = ["title", "image", "fact", "outro", "scene3d"];
-const SHOTS = ["ladder", "closeup", "orbit", "rings"];
+const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd"];
 for (const s of ep.scenes ?? []) {
   if (!TYPES.includes(s.type)) errors.push(`${s.id}: bilinmeyen sahne türü "${s.type}"`);
   if (!(s.seconds > 0)) errors.push(`${s.id}: "seconds" eksik.`);
@@ -116,7 +116,8 @@ if (existsSync(timingFile)) {
     if (sec > 180) errors.push(`Short ${sh.id} ${Math.round(sec)} sn. YouTube Shorts sınırı 180 sn.`);
     else if (sec > 90) warnings.push(`Short ${sh.id} ${Math.round(sec)} sn; hedef 45–90 sn.`);
   }
-} else if (!isTest(id)) errors.push("timing.json yok. Önce Kaggle'da sesi üret ve dosyaları bu klasöre yükle.");
+} else if (process.argv.includes("--before-voice")) console.log("(ses henüz yok: yalnızca metin ve sahneler denetlendi)");
+else if (!isTest(id)) errors.push("timing.json yok. Önce Kaggle'da sesi üret ve dosyaları bu klasöre yükle.");
 
 for (const w of warnings) console.log(`! ${w}`);
 for (const s of similar) console.log(`${force ? "!" : "✗"} TEKRAR: ${s}`);

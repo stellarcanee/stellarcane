@@ -29,7 +29,7 @@ export type OutroScene = SceneBase & { type: "outro"; text: string; next?: strin
 export type Scene3D = SceneBase & {
   type: "scene3d";
   /** ladder = small→big zoom-out · closeup = one body turning · orbit = orbiter on a path · rings = body + rings/limit sphere */
-  shot: "ladder" | "closeup" | "orbit" | "rings";
+  shot: "ladder" | "closeup" | "orbit" | "rings" | "lineup" | "crowd";
   /** ladder: bodies from small to big, e.g. ["earth","jupiter","sun"] or inline {name,radius,star,color} */
   bodies?: BodyRef[];
   /** closeup / orbit centre / rings */
@@ -41,6 +41,10 @@ export type Scene3D = SceneBase & {
   /** rings: draw rings even if the body has none · limit: red sphere radius in body radii (e.g. Roche limit) */
   showRing?: boolean;
   limit?: number;
+  /** crowd: one dot per star, by group (up to a few thousand) · highlight: indexes of the groups to light up · reveal: dots appear one by one */
+  groups?: { count: number; color: string; size?: number; label?: string }[];
+  highlight?: number[];
+  reveal?: boolean;
   /** false → top-right tag says NOT TO SCALE (default: true for ladder/closeup, false for orbit) */
   toScale?: boolean;
 };

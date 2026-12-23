@@ -74,7 +74,7 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
 /** What the viewer is looking at: real NASA image, or 3D animation (and whether it is to scale). */
 const tagFor = (scene: Scene, hasAsset: boolean): string | null => {
   if (scene.type === "scene3d") {
-    const toScale = scene.toScale ?? scene.shot !== "orbit";
+    const toScale = scene.toScale ?? (scene.shot !== "orbit" && scene.shot !== "crowd");
     return toScale ? "3D ANIMATION · TRUE SCALE" : "3D ANIMATION · NOT TO SCALE";
   }
   if ((scene.type === "image" || scene.type === "fact") && hasAsset) return "REAL IMAGE · NASA";

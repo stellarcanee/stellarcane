@@ -51,6 +51,19 @@ const haloMaterial = (color: string, ratio: number, power: number, strength: num
       void main(){ float i=pow(clamp(abs(dot(vN,vV))/${Math.sqrt(1 - 1 / (ratio * ratio)).toFixed(4)},0.0,1.0),${power.toFixed(1)}); gl_FragColor=vec4(uColor*i*uGlow*${strength.toFixed(2)},1.0); }`,
   });
 
+/** Transparent sphere whose edge glows: used for "this outline is the size of ..." */
+const shellMaterial = (color: string) =>
+  new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    vertexShader: VERT,
+    fragmentShader: `uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV;
+      void main(){ float f=1.0-abs(dot(vN,vV)); float a=0.07+0.95*pow(f,5.0); gl_FragColor=vec4(uColor,a*uOpacity);
+      #include <colorspace_fragment>
+      }`,
+  });
+
 const ringMaterial = () =>
   new THREE.ShaderMaterial({
     transparent: true,
@@ -212,7 +225,7 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   });
   const vec = (c: number) => (horizontal ? new THREE.Vector3(c, 0, 0) : new THREE.Vector3(0, c, 0));
   const n = bodies.length;
-  const t = interpolate(frame, [0, dur], [0, n - 1], clamp);
+  const t = interpolate(frame, [0, dur * 0.85], [0, n - 1], clamp); // arrive early, then hold
   const j = Math.min(n - 2, Math.floor(t));
   const e = n > 1 ? ease(Math.min(1, Math.max(0, (t - j - 0.15) / 0.7))) : 0;
   const dA = frameDist(bodies[j].radius, aspect);
@@ -226,7 +239,7 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   const pos = target.clone().add(new THREE.Vector3(horizontal ? 0 : 0, horizontal ? d * 0.06 : -d * 0.06, d));
   const star = bodies.find((b) => b.star);
   const starPos = star ? vec(centers[bodies.indexOf(star)]) : null;
-  const marker = n > 2 ? interpolate(t, [n - 1.25, n - 1.05], [0, 1], clamp) : 0;
+  const marker = n > 2 ? interpolate(t, [n - 1.2, n - 1.02], [0, 1], clamp) : 0;
 
   return (
     <>
@@ -302,7 +315,8 @@ const Rings: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   const d = frameDist(Math.max(b.radius * 2.3, limit) * 1.05, aspect, 0.9);
   const a = interpolate(frame, [0, dur], [-0.35, 0.35]);
   const pos = new THREE.Vector3(Math.sin(a) * d, d * 0.3, Math.cos(a) * d);
-  const limitOpacity = interpolate(frame, [dur * 0.25, dur * 0.45], [0, 1], clamp);
+  const shell = useMemo(() => shellMaterial("#ff3b3b"), []);
+  shell.uniforms.uOpacity.value = interpolate(frame, [dur * 0.08, dur * 0.3], [0, 1], clamp);
   return (
     <>
       <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
@@ -311,16 +325,134 @@ const Rings: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
       <Stars />
       <Body body={b} tex={tex} spin={0.004} />
       {limit ? (
-        <mesh>
-          <sphereGeometry args={[limit, 48, 24]} />
-          <meshBasicMaterial color="#ff3b3b" wireframe transparent opacity={0.16 * limitOpacity} />
+        <mesh material={shell}>
+          <sphereGeometry args={[limit, 96, 64]} />
         </mesh>
       ) : null}
     </>
   );
 };
 
-const SHOTS = { ladder: Ladder, closeup: Closeup, orbit: Orbit, rings: Rings };
+/** lineup: all bodies side by side at true scale, small stars popping in one after another. */
+const Lineup: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const bodies = (scene.bodies ?? ["earth", "sun"]).map(resolveBody);
+  const n = bodies.length;
+  const wide = aspect > 1;
+  const long = n > 5 ? Math.ceil(n / 2) : n;
+  const lanes = Math.ceil(n / long);
+  // along the long screen side every body gets room for its own size; lanes are as thick as the largest body
+  const thick = Math.max(...bodies.map((b) => b.radius)) * 2.35;
+  const rows = Array.from({ length: lanes }, (_, l) => bodies.slice(l * long, (l + 1) * long));
+  const gap = thick * 0.16;
+  const len = (row: BodyDef[]) => row.reduce((a, b) => a + b.radius * 2 + gap, -gap);
+  const L = Math.max(...rows.map(len));
+  const tan = Math.tan((FOV / 2) * (Math.PI / 180));
+  const halfV = wide ? (thick * lanes) / 2 : L / 2;
+  const halfH = wide ? L / 2 : (thick * lanes) / 2;
+  const d = (Math.max(halfV / (wide ? 0.62 : 0.5), halfH / (0.86 * aspect)) / tan) * interpolate(frame, [0, dur], [1.06, 1]);
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(0, 0, d)} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.22} />
+      <directionalLight position={[-6, 4, 6]} intensity={2.6} />
+      <Stars />
+      {rows.flatMap((row, l) => {
+        let at = -len(row) / 2;
+        return row.map((b, i) => {
+          const c = at + b.radius;
+          at += b.radius * 2 + gap;
+          const across = ((lanes - 1) / 2 - l) * thick;
+          const k = l * long + i;
+          const pop = interpolate(frame, [4 + (k * dur * 0.45) / n, 14 + (k * dur * 0.45) / n], [0.001, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+          return (
+            <group key={k} position={wide ? [c, across, 0] : [across, -c, 0]} scale={pop}>
+              <Body body={b} tex={tex} spin={0.006} glow={0.8} />
+            </group>
+          );
+        });
+      })}
+    </>
+  );
+};
+
+/** crowd: every counted star as one dot in a sphere around the Sun. `highlight` lights up some groups and dims the rest. */
+const Crowd: React.FC<ShotProps> = ({ scene, dur, aspect }) => {
+  const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  const ratio = useThree((st) => st.gl.getPixelRatio());
+  const groups = scene.groups ?? [];
+  const key = JSON.stringify(groups);
+  const { geo, mat } = useMemo(() => {
+    const total = groups.reduce((a, g) => a + g.count, 0);
+    const pos = new Float32Array(total * 3);
+    const col = new Float32Array(total * 3);
+    const size = new Float32Array(total);
+    const grp = new Float32Array(total);
+    const ord = new Float32Array(total);
+    let seed = 20210330 % 2147483647;
+    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let i = 0;
+    groups.forEach((g, gi) => {
+      const c = new THREE.Color(g.color);
+      for (let k = 0; k < g.count; k++, i++) {
+        const u = r() * 2 - 1;
+        const t = r() * Math.PI * 2;
+        const q = Math.sqrt(1 - u * u);
+        const rad = 0.12 + 0.88 * Math.cbrt(r());
+        pos.set([q * Math.cos(t) * rad, u * rad, q * Math.sin(t) * rad], i * 3);
+        col.set([c.r, c.g, c.b], i * 3);
+        size[i] = g.size ?? 1;
+        grp[i] = gi;
+        ord[i] = r();
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    geo.setAttribute("aOn", new THREE.BufferAttribute(grp.map((g) => (!scene.highlight || scene.highlight.includes(g) ? 1 : 0)), 1));
+    geo.setAttribute("aOrd", new THREE.BufferAttribute(ord, 1));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uPx: { value: 1 }, uFocus: { value: 0 }, uShow: { value: 1 } },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `attribute vec3 aColor; attribute float aSize; attribute float aOn; attribute float aOrd;
+        uniform float uPx; uniform float uFocus; uniform float uShow; varying vec3 vC; varying float vA;
+        void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); float on=mix(1.0,aOn,uFocus);
+          vC=mix(aColor*0.35,aColor,on); vA=mix(0.22,1.0,on)*smoothstep(aOrd,aOrd+0.04,uShow*1.05);
+          gl_PointSize=uPx*aSize*mix(1.0,mix(0.75,1.35,aOn),uFocus)/-mv.z; gl_Position=projectionMatrix*mv; }`,
+      fragmentShader: `varying vec3 vC; varying float vA; void main(){ float d=length(gl_PointCoord-0.5)*2.0;
+          float core=1.0-smoothstep(0.34,0.44,d); float halo=pow(max(0.0,1.0-d),2.0)*0.55;
+          gl_FragColor=vec4(mix(vC,vec3(1.0),core*0.06),clamp(core+halo,0.0,1.0)*vA);
+          #include <colorspace_fragment>
+        }`,
+    });
+    return { geo, mat };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, JSON.stringify(scene.highlight)]);
+  const shell = useMemo(() => shellMaterial("#6f8cff"), []);
+  shell.uniforms.uOpacity.value = 0.55;
+  mat.uniforms.uPx.value = height * ratio * 0.085 * (aspect > 1 ? 1 : 0.8);
+  mat.uniforms.uFocus.value = scene.highlight ? interpolate(frame, [dur * 0.1, dur * 0.3], [0, 1], clamp) : 0;
+  mat.uniforms.uShow.value = scene.reveal ? interpolate(frame, [6, dur * 0.7], [0, 1], clamp) : 1;
+  const d = frameDist(1, aspect, aspect > 1 ? 0.84 : 0.92) * interpolate(frame, [0, dur], [1.04, 0.96]);
+  // the angle continues from scene to scene (seeded by `turns`), so repeated crowd shots are not the same picture
+  const a = (scene.turns ?? 0) * Math.PI * 2 + (frame / 30) * 0.16;
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(Math.sin(a) * d, d * 0.22, Math.cos(a) * d)} target={new THREE.Vector3(0, 0, 0)} />
+      <Stars />
+      <mesh material={shell}>
+        <sphereGeometry args={[1.03, 96, 64]} />
+      </mesh>
+      <Body body={{ name: "Sun", radius: 0.045, star: true, color: "#ffc45e" }} tex={{}} spin={0} />
+      <points geometry={geo} material={mat} frustumCulled={false} />
+    </>
+  );
+};
+
+const SHOTS = { lineup: Lineup, crowd: Crowd,  ladder: Ladder, closeup: Closeup, orbit: Orbit, rings: Rings };
 
 export const Scene3DView: React.FC<{ scene: Scene3D; dur: number }> = ({ scene, dur }) => {
   const { width, height } = useVideoConfig();
@@ -332,10 +464,38 @@ export const Scene3DView: React.FC<{ scene: Scene3D; dur: number }> = ({ scene, 
   const tex = useTextures([...new Set(used)]);
   const Shot = SHOTS[scene.shot];
   if (!Shot) throw new Error(`Unknown shot "${scene.shot}"`);
+  const frame = useCurrentFrame();
+  const vertical = height > width;
+  const names = scene.shot === "ladder" ? (scene.bodies ?? []).map((b) => resolveBody(b).name) : [];
+  const t = interpolate(frame, [0, dur * 0.85], [0, Math.max(0, names.length - 1)], clamp);
+  const label = (
+    <div style={{ position: "absolute", left: 0, right: 0, top: vertical ? 560 : 925, textAlign: "center", fontFamily: "Inter, Arial, sans-serif" }}>
+      {names.map((name, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            width: "100%",
+            opacity: interpolate(t, [i - 0.45, i - 0.3, i + 0.3, i + 0.45], [i === 0 ? 1 : 0, 1, 1, i === names.length - 1 ? 1 : 0], clamp),
+            color: "white",
+            fontWeight: 800,
+            fontSize: vertical ? 44 : 40,
+            letterSpacing: 4,
+            textShadow: "0 2px 14px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9)",
+          }}
+        >
+          {name.toUpperCase()}
+        </div>
+      ))}
+    </div>
+  );
   return tex ? (
+    <>
     <ThreeCanvas width={width} height={height} camera={{ fov: FOV, near: 0.1, far: 20000 }}>
       <color attach="background" args={["#04060f"]} />
       <Shot scene={scene} dur={dur} tex={tex} aspect={width / height} />
     </ThreeCanvas>
+    {label}
+    </>
   ) : null;
 };

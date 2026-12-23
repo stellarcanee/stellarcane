@@ -21,7 +21,9 @@ const getJson = async (url) => {
 const pickItem = async (scene) => {
   if (scene.nasaId) {
     const r = await getJson(`${API}/search?nasa_id=${encodeURIComponent(scene.nasaId)}`);
-    return r.collection.items[0];
+    if (r.collection.items[0]) return r.collection.items[0];
+    console.warn(`! ${scene.id}: ${scene.nasaId} not found, searching instead`);
+    if (!scene.query) return undefined;
   }
   const r = await getJson(`${API}/search?q=${encodeURIComponent(scene.query)}&media_type=image&page_size=40`);
   return r.collection.items.find((it) => {
