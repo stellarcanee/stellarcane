@@ -16,8 +16,15 @@ const Captions: React.FC<{ captions: Caption[]; offset: number; vertical: boolea
   const idx = captions.findIndex((c) => t >= c.start && t < c.end + 0.15);
   if (idx < 0) return null;
   const per = vertical ? 3 : 6; // fewer words on the narrow Short screen
-  const chunk = Math.floor(idx / per) * per;
-  const words = captions.slice(chunk, chunk + per);
+  // groups of `per` words that never run across the end of a sentence
+  let chunk = 0;
+  let end = 0;
+  while (end <= idx) {
+    chunk = end;
+    end += 1;
+    while (end < captions.length && end - chunk < per && !/[.!?…]$/.test(captions[end - 1].text)) end += 1;
+  }
+  const words = captions.slice(chunk, end);
   return (
     <div
       style={{
@@ -92,7 +99,7 @@ const Overlay: React.FC<{ scene: Scene; hasAsset: boolean; vertical: boolean; du
           style={{
             position: "absolute",
             left: vertical ? 60 : 48,
-            top: vertical ? 150 : 40,
+            top: vertical ? 200 : 40,
             opacity: o,
             transform: `translateX(${x}px)`,
             background: "rgba(8,10,20,0.62)",
