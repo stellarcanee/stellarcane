@@ -1,365 +1,365 @@
 {
-  "total": 532.276,
+  "total": 529.222,
   "scenes": {
     "s01": {
       "start": 0.0,
-      "duration": 2.699
+      "duration": 2.713
     },
     "s02": {
-      "start": 2.699,
-      "duration": 6.005
+      "start": 2.713,
+      "duration": 5.465
     },
     "s03": {
-      "start": 8.704,
-      "duration": 6.667
+      "start": 8.177,
+      "duration": 6.681
     },
     "s04": {
-      "start": 15.37,
-      "duration": 6.219
+      "start": 14.858,
+      "duration": 6.233
     },
     "s05": {
-      "start": 21.589,
+      "start": 21.091,
       "duration": 5.92
     },
     "s06": {
-      "start": 27.509,
-      "duration": 5.451
+      "start": 27.011,
+      "duration": 5.429
     },
     "s07": {
-      "start": 32.96,
-      "duration": 5.408
+      "start": 32.44,
+      "duration": 5.422
     },
     "s08": {
-      "start": 38.368,
-      "duration": 6.574
+      "start": 37.862,
+      "duration": 6.595
     },
     "s09": {
-      "start": 44.942,
-      "duration": 6.389
+      "start": 44.457,
+      "duration": 6.382
     },
     "s10": {
-      "start": 51.331,
+      "start": 50.839,
       "duration": 5.593
     },
-    "s11": {
-      "start": 56.924,
-      "duration": 8.366
-    },
-    "s12": {
-      "start": 65.29,
-      "duration": 6.112
-    },
-    "s13": {
-      "start": 71.402,
-      "duration": 7.747
-    },
     "s14": {
-      "start": 79.149,
-      "duration": 5.003
-    },
-    "s15": {
-      "start": 84.152,
-      "duration": 6.389
+      "start": 56.432,
+      "duration": 4.981
     },
     "s16": {
-      "start": 90.541,
-      "duration": 6.56
-    },
-    "s16b": {
-      "start": 97.101,
-      "duration": 6.005
+      "start": 61.413,
+      "duration": 6.574
     },
     "s17": {
-      "start": 103.106,
-      "duration": 7.179
+      "start": 67.987,
+      "duration": 7.193
     },
     "s18": {
-      "start": 110.285,
+      "start": 75.18,
       "duration": 5.571
     },
     "s19": {
-      "start": 115.856,
-      "duration": 4.693
+      "start": 80.751,
+      "duration": 4.725
     },
     "s20": {
-      "start": 120.55,
-      "duration": 6.024
+      "start": 85.477,
+      "duration": 6.147
     },
     "s21": {
-      "start": 126.574,
+      "start": 91.624,
       "duration": 4.597
     },
     "s22": {
-      "start": 131.171,
+      "start": 96.221,
       "duration": 4.782
     },
     "s23": {
-      "start": 135.953,
-      "duration": 5.067
+      "start": 101.003,
+      "duration": 5.109
     },
     "s24": {
-      "start": 141.02,
-      "duration": 6.539
+      "start": 106.113,
+      "duration": 6.531
     },
     "s25": {
-      "start": 147.558,
-      "duration": 4.533
-    },
-    "s26": {
-      "start": 152.092,
-      "duration": 5.017
-    },
-    "s27": {
-      "start": 157.108,
-      "duration": 5.152
+      "start": 112.644,
+      "duration": 4.569
     },
     "s27b": {
-      "start": 162.26,
+      "start": 117.213,
       "duration": 6.147
     },
     "s28": {
-      "start": 168.408,
-      "duration": 5.387
+      "start": 123.36,
+      "duration": 5.401
     },
     "s29": {
-      "start": 173.794,
-      "duration": 6.518
+      "start": 128.761,
+      "duration": 6.297
     },
     "s30": {
-      "start": 180.313,
-      "duration": 5.51
+      "start": 135.057,
+      "duration": 5.635
     },
     "s31": {
-      "start": 185.823,
-      "duration": 5.045
+      "start": 140.693,
+      "duration": 5.081
     },
     "s32": {
-      "start": 190.868,
-      "duration": 5.288
+      "start": 145.773,
+      "duration": 5.273
     },
     "s33": {
-      "start": 196.156,
-      "duration": 5.088
+      "start": 151.046,
+      "duration": 5.123
     },
     "s34": {
-      "start": 201.244,
-      "duration": 6.085
+      "start": 156.169,
+      "duration": 6.211
     },
     "s35": {
-      "start": 207.329,
-      "duration": 7.307
-    },
-    "s36": {
-      "start": 214.636,
-      "duration": 6.261
+      "start": 162.381,
+      "duration": 7.321
     },
     "s37": {
-      "start": 220.897,
-      "duration": 5.867
+      "start": 169.701,
+      "duration": 5.913
     },
     "s38": {
-      "start": 226.764,
-      "duration": 4.739
+      "start": 175.614,
+      "duration": 4.761
     },
     "s39": {
-      "start": 231.503,
+      "start": 180.375,
       "duration": 6.147
     },
     "s40": {
-      "start": 237.65,
-      "duration": 5.195
+      "start": 186.522,
+      "duration": 5.323
     },
     "s41": {
-      "start": 242.845,
-      "duration": 5.856
+      "start": 191.845,
+      "duration": 5.87
     },
     "s42": {
-      "start": 248.701,
-      "duration": 4.747
+      "start": 197.715,
+      "duration": 4.761
     },
     "s43": {
-      "start": 253.448,
-      "duration": 6.496
+      "start": 202.475,
+      "duration": 6.489
     },
     "s44": {
-      "start": 259.944,
+      "start": 208.964,
       "duration": 4.405
     },
     "s45": {
-      "start": 264.349,
-      "duration": 6.688
+      "start": 213.369,
+      "duration": 6.702
     },
     "s46": {
-      "start": 271.037,
+      "start": 220.071,
       "duration": 4.995
     },
     "s47": {
-      "start": 276.032,
-      "duration": 5.557
+      "start": 225.067,
+      "duration": 5.571
     },
     "s48": {
-      "start": 281.59,
-      "duration": 5.792
+      "start": 230.638,
+      "duration": 5.806
     },
     "s49": {
-      "start": 287.382,
+      "start": 236.444,
       "duration": 6.83
     },
     "s50": {
-      "start": 294.212,
-      "duration": 5.536
+      "start": 243.274,
+      "duration": 5.529
     },
     "s51": {
-      "start": 299.748,
-      "duration": 5.557
+      "start": 248.803,
+      "duration": 5.571
     },
     "s52": {
-      "start": 305.305,
-      "duration": 5.707
+      "start": 254.374,
+      "duration": 5.699
     },
     "s53": {
-      "start": 311.012,
-      "duration": 6.197
+      "start": 260.073,
+      "duration": 6.19
     },
     "s53b": {
-      "start": 317.209,
-      "duration": 5.25
+      "start": 266.263,
+      "duration": 4.782
     },
     "s54": {
-      "start": 322.459,
-      "duration": 6.67
-    },
-    "s54b": {
-      "start": 329.129,
-      "duration": 6.325
+      "start": 271.045,
+      "duration": 6.809
     },
     "s55": {
-      "start": 335.454,
-      "duration": 6.784
+      "start": 277.854,
+      "duration": 6.915
     },
     "s56": {
-      "start": 342.238,
-      "duration": 6.24
+      "start": 284.769,
+      "duration": 6.275
     },
     "s57": {
-      "start": 348.478,
-      "duration": 6.453
+      "start": 291.045,
+      "duration": 6.467
     },
     "s58": {
-      "start": 354.932,
-      "duration": 6.795
+      "start": 297.512,
+      "duration": 6.83
     },
     "s59": {
-      "start": 361.726,
-      "duration": 5.664
+      "start": 304.342,
+      "duration": 5.657
     },
     "s60": {
-      "start": 367.39,
-      "duration": 5.817
-    },
-    "s61": {
-      "start": 373.207,
-      "duration": 6.197
+      "start": 309.999,
+      "duration": 5.486
     },
     "s62": {
-      "start": 379.404,
-      "duration": 6.411
+      "start": 315.485,
+      "duration": 6.446
     },
     "s63": {
-      "start": 385.815,
-      "duration": 7.072
+      "start": 321.931,
+      "duration": 7.107
     },
     "s64": {
-      "start": 392.887,
-      "duration": 5.92
+      "start": 329.038,
+      "duration": 5.934
     },
     "s65": {
-      "start": 398.807,
+      "start": 334.972,
       "duration": 6.425
     },
     "s66": {
-      "start": 405.232,
+      "start": 341.397,
       "duration": 6.069
     },
     "s66b": {
-      "start": 411.301,
-      "duration": 4.427
+      "start": 347.466,
+      "duration": 4.419
     },
     "s67": {
-      "start": 415.728,
-      "duration": 5.216
-    },
-    "s68": {
-      "start": 420.944,
-      "duration": 6.184
+      "start": 351.885,
+      "duration": 5.23
     },
     "s69": {
-      "start": 427.128,
-      "duration": 6.069
+      "start": 357.115,
+      "duration": 6.083
     },
     "s70": {
-      "start": 433.197,
-      "duration": 5.31
-    },
-    "s71": {
-      "start": 438.507,
-      "duration": 7.136
+      "start": 363.199,
+      "duration": 5.443
     },
     "s72": {
-      "start": 445.643,
-      "duration": 7.008
+      "start": 368.642,
+      "duration": 7.022
     },
     "s73": {
-      "start": 452.651,
-      "duration": 6.069
-    },
-    "s74": {
-      "start": 458.72,
-      "duration": 6.496
+      "start": 375.664,
+      "duration": 6.083
     },
     "s75": {
-      "start": 465.216,
-      "duration": 6.453
+      "start": 381.747,
+      "duration": 6.489
     },
     "s75b": {
-      "start": 471.67,
+      "start": 388.236,
       "duration": 4.704
     },
     "s76": {
-      "start": 476.374,
-      "duration": 6.048
+      "start": 392.94,
+      "duration": 6.062
     },
     "s76b": {
-      "start": 482.422,
-      "duration": 6.941
+      "start": 399.002,
+      "duration": 6.147
     },
     "s76c": {
-      "start": 489.363,
-      "duration": 7.541
-    },
-    "s76d": {
-      "start": 496.904,
-      "duration": 6.048
+      "start": 405.149,
+      "duration": 7.555
     },
     "s77": {
-      "start": 502.952,
-      "duration": 7.157
+      "start": 412.705,
+      "duration": 7.179
     },
     "s78": {
-      "start": 510.11,
-      "duration": 5.109
+      "start": 419.883,
+      "duration": 5.123
     },
     "s79": {
-      "start": 515.219,
-      "duration": 5.483
-    },
-    "s80": {
-      "start": 520.702,
-      "duration": 6.291
+      "start": 425.007,
+      "duration": 4.867
     },
     "s81": {
-      "start": 526.993,
-      "duration": 5.283
+      "start": 429.874,
+      "duration": 5.273
+    },
+    "s11": {
+      "start": 435.147,
+      "duration": 6.581
+    },
+    "s13": {
+      "start": 441.728,
+      "duration": 6.112
+    },
+    "s16b": {
+      "start": 447.84,
+      "duration": 6.432
+    },
+    "s27": {
+      "start": 454.272,
+      "duration": 5.323
+    },
+    "s36": {
+      "start": 459.595,
+      "duration": 8.448
+    },
+    "s68": {
+      "start": 468.043,
+      "duration": 5.493
+    },
+    "s71": {
+      "start": 473.536,
+      "duration": 5.963
+    },
+    "s74": {
+      "start": 479.499,
+      "duration": 6.489
+    },
+    "s76d": {
+      "start": 485.987,
+      "duration": 7.499
+    },
+    "s12": {
+      "start": 493.486,
+      "duration": 4.619
+    },
+    "s15": {
+      "start": 498.105,
+      "duration": 5.493
+    },
+    "s26": {
+      "start": 503.598,
+      "duration": 4.491
+    },
+    "s54b": {
+      "start": 508.089,
+      "duration": 7.584
+    },
+    "s61": {
+      "start": 515.673,
+      "duration": 7.179
+    },
+    "s80": {
+      "start": 522.851,
+      "duration": 6.371
     }
   }
 }
