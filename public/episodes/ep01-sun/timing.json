@@ -1,0 +1,365 @@
+{
+  "total": 532.276,
+  "scenes": {
+    "s01": {
+      "start": 0.0,
+      "duration": 2.699
+    },
+    "s02": {
+      "start": 2.699,
+      "duration": 6.005
+    },
+    "s03": {
+      "start": 8.704,
+      "duration": 6.667
+    },
+    "s04": {
+      "start": 15.37,
+      "duration": 6.219
+    },
+    "s05": {
+      "start": 21.589,
+      "duration": 5.92
+    },
+    "s06": {
+      "start": 27.509,
+      "duration": 5.451
+    },
+    "s07": {
+      "start": 32.96,
+      "duration": 5.408
+    },
+    "s08": {
+      "start": 38.368,
+      "duration": 6.574
+    },
+    "s09": {
+      "start": 44.942,
+      "duration": 6.389
+    },
+    "s10": {
+      "start": 51.331,
+      "duration": 5.593
+    },
+    "s11": {
+      "start": 56.924,
+      "duration": 8.366
+    },
+    "s12": {
+      "start": 65.29,
+      "duration": 6.112
+    },
+    "s13": {
+      "start": 71.402,
+      "duration": 7.747
+    },
+    "s14": {
+      "start": 79.149,
+      "duration": 5.003
+    },
+    "s15": {
+      "start": 84.152,
+      "duration": 6.389
+    },
+    "s16": {
+      "start": 90.541,
+      "duration": 6.56
+    },
+    "s16b": {
+      "start": 97.101,
+      "duration": 6.005
+    },
+    "s17": {
+      "start": 103.106,
+      "duration": 7.179
+    },
+    "s18": {
+      "start": 110.285,
+      "duration": 5.571
+    },
+    "s19": {
+      "start": 115.856,
+      "duration": 4.693
+    },
+    "s20": {
+      "start": 120.55,
+      "duration": 6.024
+    },
+    "s21": {
+      "start": 126.574,
+      "duration": 4.597
+    },
+    "s22": {
+      "start": 131.171,
+      "duration": 4.782
+    },
+    "s23": {
+      "start": 135.953,
+      "duration": 5.067
+    },
+    "s24": {
+      "start": 141.02,
+      "duration": 6.539
+    },
+    "s25": {
+      "start": 147.558,
+      "duration": 4.533
+    },
+    "s26": {
+      "start": 152.092,
+      "duration": 5.017
+    },
+    "s27": {
+      "start": 157.108,
+      "duration": 5.152
+    },
+    "s27b": {
+      "start": 162.26,
+      "duration": 6.147
+    },
+    "s28": {
+      "start": 168.408,
+      "duration": 5.387
+    },
+    "s29": {
+      "start": 173.794,
+      "duration": 6.518
+    },
+    "s30": {
+      "start": 180.313,
+      "duration": 5.51
+    },
+    "s31": {
+      "start": 185.823,
+      "duration": 5.045
+    },
+    "s32": {
+      "start": 190.868,
+      "duration": 5.288
+    },
+    "s33": {
+      "start": 196.156,
+      "duration": 5.088
+    },
+    "s34": {
+      "start": 201.244,
+      "duration": 6.085
+    },
+    "s35": {
+      "start": 207.329,
+      "duration": 7.307
+    },
+    "s36": {
+      "start": 214.636,
+      "duration": 6.261
+    },
+    "s37": {
+      "start": 220.897,
+      "duration": 5.867
+    },
+    "s38": {
+      "start": 226.764,
+      "duration": 4.739
+    },
+    "s39": {
+      "start": 231.503,
+      "duration": 6.147
+    },
+    "s40": {
+      "start": 237.65,
+      "duration": 5.195
+    },
+    "s41": {
+      "start": 242.845,
+      "duration": 5.856
+    },
+    "s42": {
+      "start": 248.701,
+      "duration": 4.747
+    },
+    "s43": {
+      "start": 253.448,
+      "duration": 6.496
+    },
+    "s44": {
+      "start": 259.944,
+      "duration": 4.405
+    },
+    "s45": {
+      "start": 264.349,
+      "duration": 6.688
+    },
+    "s46": {
+      "start": 271.037,
+      "duration": 4.995
+    },
+    "s47": {
+      "start": 276.032,
+      "duration": 5.557
+    },
+    "s48": {
+      "start": 281.59,
+      "duration": 5.792
+    },
+    "s49": {
+      "start": 287.382,
+      "duration": 6.83
+    },
+    "s50": {
+      "start": 294.212,
+      "duration": 5.536
+    },
+    "s51": {
+      "start": 299.748,
+      "duration": 5.557
+    },
+    "s52": {
+      "start": 305.305,
+      "duration": 5.707
+    },
+    "s53": {
+      "start": 311.012,
+      "duration": 6.197
+    },
+    "s53b": {
+      "start": 317.209,
+      "duration": 5.25
+    },
+    "s54": {
+      "start": 322.459,
+      "duration": 6.67
+    },
+    "s54b": {
+      "start": 329.129,
+      "duration": 6.325
+    },
+    "s55": {
+      "start": 335.454,
+      "duration": 6.784
+    },
+    "s56": {
+      "start": 342.238,
+      "duration": 6.24
+    },
+    "s57": {
+      "start": 348.478,
+      "duration": 6.453
+    },
+    "s58": {
+      "start": 354.932,
+      "duration": 6.795
+    },
+    "s59": {
+      "start": 361.726,
+      "duration": 5.664
+    },
+    "s60": {
+      "start": 367.39,
+      "duration": 5.817
+    },
+    "s61": {
+      "start": 373.207,
+      "duration": 6.197
+    },
+    "s62": {
+      "start": 379.404,
+      "duration": 6.411
+    },
+    "s63": {
+      "start": 385.815,
+      "duration": 7.072
+    },
+    "s64": {
+      "start": 392.887,
+      "duration": 5.92
+    },
+    "s65": {
+      "start": 398.807,
+      "duration": 6.425
+    },
+    "s66": {
+      "start": 405.232,
+      "duration": 6.069
+    },
+    "s66b": {
+      "start": 411.301,
+      "duration": 4.427
+    },
+    "s67": {
+      "start": 415.728,
+      "duration": 5.216
+    },
+    "s68": {
+      "start": 420.944,
+      "duration": 6.184
+    },
+    "s69": {
+      "start": 427.128,
+      "duration": 6.069
+    },
+    "s70": {
+      "start": 433.197,
+      "duration": 5.31
+    },
+    "s71": {
+      "start": 438.507,
+      "duration": 7.136
+    },
+    "s72": {
+      "start": 445.643,
+      "duration": 7.008
+    },
+    "s73": {
+      "start": 452.651,
+      "duration": 6.069
+    },
+    "s74": {
+      "start": 458.72,
+      "duration": 6.496
+    },
+    "s75": {
+      "start": 465.216,
+      "duration": 6.453
+    },
+    "s75b": {
+      "start": 471.67,
+      "duration": 4.704
+    },
+    "s76": {
+      "start": 476.374,
+      "duration": 6.048
+    },
+    "s76b": {
+      "start": 482.422,
+      "duration": 6.941
+    },
+    "s76c": {
+      "start": 489.363,
+      "duration": 7.541
+    },
+    "s76d": {
+      "start": 496.904,
+      "duration": 6.048
+    },
+    "s77": {
+      "start": 502.952,
+      "duration": 7.157
+    },
+    "s78": {
+      "start": 510.11,
+      "duration": 5.109
+    },
+    "s79": {
+      "start": 515.219,
+      "duration": 5.483
+    },
+    "s80": {
+      "start": 520.702,
+      "duration": 6.291
+    },
+    "s81": {
+      "start": 526.993,
+      "duration": 5.283
+    }
+  }
+}

@@ -5,12 +5,33 @@
   "episode": 1,
   "fps": 30,
   "pronounce": {
-    "Stellarcane": "Stellar cane",
-    "Betelgeuse": "Beetle juice",
-    "Arcturus": "Ark-tour-us"
+    "Stellarcane": [
+      "Stellar cane"
+    ],
+    "Betelgeuse": [
+      "Beetlejuice",
+      "Beetle juice"
+    ],
+    "Arcturus": [
+      "Arcturus",
+      "Arktoorus",
+      "Arc-turus",
+      "Ark Toorus"
+    ]
   },
   "pronounceDe": {
-    "Stellarcane": "Stellar Kane"
+    "Stellarcane": [
+      "Stellar Kane"
+    ],
+    "Beteigeuze": [
+      "Beteigeuze",
+      "Betei-goize",
+      "Beteigoize"
+    ],
+    "Arktur": [
+      "Arktur",
+      "Ark-tur"
+    ]
   },
   "scenes": [
     {
@@ -254,7 +275,7 @@
         "kind": "ILLUSTRATION"
       },
       "narration": "Put it where the Sun is, and its surface would lie beyond the orbit of Mars.",
-      "narrationDe": "An der Stelle der Sonne läge ihr Rand jenseits der Bahn vom Mars.",
+      "narrationDe": "An der Stelle der Sonne läge ihr Rand jenseits der Marsbahn.",
       "seconds": 5.16
     },
     {
@@ -448,7 +469,7 @@
         "kind": "ESTIMATE · ESO 2002"
       },
       "narration": "It is only about one seventh as wide as the Sun. It is a red dwarf.",
-      "narrationDe": "Er ist rund ein Siebtel so breit wie die Sonne: ein Roter Zwerg.",
+      "narrationDe": "Er ist etwa sieben Mal schmaler als die Sonne: ein Roter Zwerg.",
       "seconds": 4.59
     },
     {
