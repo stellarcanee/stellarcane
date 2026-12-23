@@ -1,3 +1,4 @@
+import { GraphicView } from "./Graphic";
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { AssetEntry, FactScene, ImageScene, OutroScene, TitleScene } from "../types";
@@ -144,7 +145,7 @@ export const FactView: React.FC<{ scene: FactScene; asset?: AssetEntry; episode:
   const pop = interpolate(frame, [12, 30], [0.6, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
   // Long values ("1.3 million") shrink so they stay on one line.
   const fit = vertical ? 6 : 9;
-  const size = Math.round((vertical ? 220 : 200) * Math.min(1, fit / Math.max(fit, scene.value.length)));
+  const size = Math.round((vertical ? 220 : scene.graphic ? 150 : 200) * Math.min(1, fit / Math.max(fit, scene.value.length)));
   return (
     <AbsoluteFill style={{ opacity: bg }}>
       <KenBurns asset={asset} episode={episode} seed={scene.id} dim={0.6} dur={dur} />
@@ -161,9 +162,10 @@ export const FactView: React.FC<{ scene: FactScene; asset?: AssetEntry; episode:
         >
           {scene.value}
         </div>
-        <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: vertical ? 56 : 52, color: "#fff", textAlign: "center", marginTop: 12 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: vertical ? 56 : scene.graphic ? 42 : 52, color: "#fff", textAlign: "center", marginTop: 12 }}>
           {scene.label}
         </div>
+        {scene.graphic ? <GraphicView g={scene.graphic} vertical={vertical} dur={dur} /> : null}
       </AbsoluteFill>
       <Credit asset={asset} opacity={text} />
     </AbsoluteFill>

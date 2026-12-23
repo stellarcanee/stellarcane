@@ -6,6 +6,8 @@ export type SceneBase = {
   narration?: string;
   /** German translation of the line, for the second audio track. */
   narrationDe?: string;
+  /** Turkish meaning, shown to the channel owner in the preview gallery only. */
+  narrationTr?: string;
   /** Fallback length in seconds when no timing.json exists yet. */
   seconds: number;
   /** Reuse the image of another scene (e.g. "s02") instead of searching a new one. */
@@ -23,13 +25,32 @@ export type ImageScene = SceneBase & {
   nasaId?: string;
   caption?: string;
 };
-export type FactScene = SceneBase & { type: "fact"; value: string; label: string; query?: string };
+export type FactScene = SceneBase & { type: "fact"; value: string; label: string; query?: string; graphic?: Graphic };
+/** Small animated chart under the number of a fact scene. */
+export type Graphic =
+  | { kind: "tally"; total: number; on: number }
+  | { kind: "dots"; total: number; on: number }
+  | { kind: "timeline"; end: string; marks: { at: number; label: string }[]; fill?: number }
+  | { kind: "balance"; left: string; right: string; tilt: number }
+  | { kind: "bars"; items: { label: string; value: number }[]; unit?: string }
+  | { kind: "travel"; from: string; to: string }
+  | { kind: "sizes"; items: { label: string; r: number; color: string }[] };
+/** Night sky over a dark landscape. target.found=false → the search circle finds nothing. */
+export type SkyScene = SceneBase & { type: "sky"; target: { label: string; found: boolean; color?: string } };
 export type OutroScene = SceneBase & { type: "outro"; text: string; next?: string };
 
 export type Scene3D = SceneBase & {
   type: "scene3d";
   /** ladder = small→big zoom-out · closeup = one body turning · orbit = orbiter on a path · rings = body + rings/limit sphere */
-  shot: "ladder" | "closeup" | "orbit" | "rings" | "lineup" | "crowd";
+  shot: "ladder" | "closeup" | "orbit" | "rings" | "lineup" | "crowd" | "engulf" | "fill";
+  /** closeup camera */
+  view?: "front" | "limb" | "side" | "surface" | "approach";
+  flip?: boolean;
+  /** engulf: start radius (Earth radii) · fill: number, size (0–1) and colour of the small bodies */
+  from?: number;
+  count?: number;
+  dot?: number;
+  dotColor?: string;
   /** ladder: bodies from small to big, e.g. ["earth","jupiter","sun"] or inline {name,radius,star,color} */
   bodies?: BodyRef[];
   /** closeup / orbit centre / rings */
@@ -49,7 +70,7 @@ export type Scene3D = SceneBase & {
   toScale?: boolean;
 };
 
-export type Scene = TitleScene | ImageScene | FactScene | OutroScene | Scene3D;
+export type Scene = TitleScene | ImageScene | FactScene | OutroScene | Scene3D | SkyScene;
 
 export type VideoConfig = {
   id: string;

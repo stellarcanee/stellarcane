@@ -15,8 +15,10 @@ const remotion = (...args) =>
   execFileSync("npx", ["remotion", ...args, ...(browser ? [`--browser-executable=${browser}`] : [])], { stdio: "inherit" });
 
 mkdirSync("out", { recursive: true });
-rmSync("build", { recursive: true, force: true });
-execFileSync("npx", ["remotion", "bundle", "--out-dir=build"], { stdio: "inherit" }); // bundle once, render many
+if (!process.env.CI || !existsSync("build")) {
+  rmSync("build", { recursive: true, force: true });
+  execFileSync("npx", ["remotion", "bundle", "--out-dir=build"], { stdio: "inherit" }); // bundle once, render many
+}
 
 const render = (comp, name, props) => {
   const started = Date.now();

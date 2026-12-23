@@ -38,8 +38,8 @@ for (const sh of shorts) {
   if (new Set(sh.scenes).size !== sh.scenes?.length) errors.push(`Short ${sh.id}: aynı sahne iki kez yazılmış.`);
 }
 const catalog = [...readFileSync("src/three/bodies.ts", "utf8").matchAll(/^ {2}(\w+): \{ name:/gm)].map((m) => m[1]);
-const TYPES = ["title", "image", "fact", "outro", "scene3d"];
-const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd"];
+const TYPES = ["title", "image", "fact", "outro", "scene3d", "sky"];
+const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd", "engulf", "fill"];
 for (const s of ep.scenes ?? []) {
   if (!TYPES.includes(s.type)) errors.push(`${s.id}: bilinmeyen sahne türü "${s.type}"`);
   if (!(s.seconds > 0)) errors.push(`${s.id}: "seconds" eksik.`);
@@ -57,7 +57,7 @@ for (const s of ep.scenes ?? []) {
 if (!isTest(id) && !existsSync(path.join(ROOT, id, "sources.md"))) errors.push("sources.md yok. Kaynaksız bölüm yayınlanmaz.");
 
 // ---------- 2) variety inside the episode ----------
-const sig = (s) => (s.type === "scene3d" ? `3d:${s.shot}` : s.type);
+const sig = (s) => (s.type === "scene3d" ? `3d:${s.shot}${s.view ? `-${s.view}` : ""}` : s.graphic ? `fact-${s.graphic.kind}` : s.type);
 const subject = (s) =>
   [sig(s), s.body, s.orbiter, ...(s.bodies ?? []), s.query, s.nasaId]
     .filter(Boolean)
@@ -67,6 +67,13 @@ const subject = (s) =>
   const prev = ep.scenes[i - 1];
   if (!isTest(id) && prev && s.type === "scene3d" && sig(prev) === sig(s)) similar.push(`${prev.id} ve ${s.id} art arda aynı 3D çekim (${s.shot}).`);
 });
+
+// the same picture must not carry the whole video
+if (!isTest(id) && ep.format !== "short") {
+  const count = {};
+  for (const s of ep.scenes) count[sig(s)] = (count[sig(s)] ?? 0) + 1;
+  for (const [k, n] of Object.entries(count)) if (n / ep.scenes.length > 0.15) similar.push(`Görüntülerin %${Math.round((n / ep.scenes.length) * 100)}'i aynı türde (${k}). En fazla %15 olmalı.`);
+}
 
 // ---------- 3) compared with earlier episodes ----------
 const lcs = (a, b) => {

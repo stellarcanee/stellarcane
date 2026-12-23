@@ -41,7 +41,8 @@
       "subtitle": "Counting the nearby stars · Cosmic Scale · Episode 1",
       "narration": "Is the Sun actually a big star?",
       "narrationDe": "Ist die Sonne ein großer Stern?",
-      "seconds": 2.31
+      "seconds": 2.31,
+      "narrationTr": "Güneş gerçekten büyük bir yıldız mı?"
     },
     {
       "id": "s02",
@@ -51,7 +52,8 @@
       "caption": "Our Sun",
       "narration": "This is the star we judge all others by. And it certainly looks enormous.",
       "narrationDe": "An diesem Stern messen wir alle anderen. Er wirkt riesig.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "narrationTr": "Diğer bütün yıldızları bu yıldıza göre ölçüyoruz. Gerçekten de devasa görünüyor."
     },
     {
       "id": "s03",
@@ -69,7 +71,8 @@
       },
       "narration": "About one hundred and nine Earths would fit side by side across its face.",
       "narrationDe": "Etwa hundertneun Erden passen nebeneinander auf ihre Scheibe.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "narrationTr": "Yüzünün bir ucundan diğerine yan yana yaklaşık yüz dokuz Dünya sığar."
     },
     {
       "id": "s04",
@@ -78,7 +81,9 @@
       "body": "sun",
       "narration": "But that is the Sun next to a planet. The real test is the Sun next to other stars.",
       "narrationDe": "Aber das ist der Vergleich mit Planeten. Wie steht sie neben Sternen da?",
-      "seconds": 5.6
+      "seconds": 5.6,
+      "view": "limb",
+      "narrationTr": "Ama bu, Güneş'in bir gezegenin yanındaki hâli. Asıl sınav, diğer yıldızların yanındaki hâli."
     },
     {
       "id": "s05",
@@ -88,22 +93,38 @@
       "useAssetOf": "s02",
       "narration": "NASA calls the Sun an average sized star. That is true, but it hides a surprise.",
       "narrationDe": "Die NASA nennt die Sonne mittelgroß. Das stimmt, verbirgt aber etwas.",
-      "seconds": 5.41
+      "seconds": 5.41,
+      "narrationTr": "NASA, Güneş'e ortalama boyda bir yıldız diyor. Bu doğru, ama bir sürprizi gizliyor."
     },
     {
       "id": "s06",
-      "type": "scene3d",
-      "shot": "rings",
-      "body": "sun",
-      "limit": 1.7,
-      "card": {
-        "title": "THE PLAN",
-        "text": "Big stars, small stars, then a count",
-        "kind": "ILLUSTRATION"
+      "type": "fact",
+      "value": "The plan",
+      "label": "big stars, small stars, then a count",
+      "graphic": {
+        "kind": "sizes",
+        "items": [
+          {
+            "label": "1. Big",
+            "r": 120,
+            "color": "#ff6a3a"
+          },
+          {
+            "label": "2. Small",
+            "r": 26,
+            "color": "#ff4f30"
+          },
+          {
+            "label": "3. Count",
+            "r": 60,
+            "color": "#ffc45e"
+          }
+        ]
       },
       "narration": "To find it, we first meet the big stars, then the small ones. And then we count.",
       "narrationDe": "Erst treffen wir die großen Sterne, dann die kleinen. Und dann zählen wir.",
-      "seconds": 5.41
+      "seconds": 5.41,
+      "narrationTr": "Onu bulmak için önce büyük yıldızlarla, sonra küçüklerle tanışacağız. Sonra da sayacağız."
     },
     {
       "id": "s07",
@@ -113,7 +134,8 @@
       "caption": "Seen from the Space Station",
       "narration": "Start with the night sky. Almost every point of light here is another sun.",
       "narrationDe": "Beginnen wir am Nachthimmel. Fast jeder Lichtpunkt ist eine andere Sonne.",
-      "seconds": 5.03
+      "seconds": 5.03,
+      "narrationTr": "Gece gökyüzünden başlayalım. Buradaki hemen her ışık noktası başka bir güneş."
     },
     {
       "id": "s08",
@@ -132,7 +154,9 @@
       },
       "narration": "The brightest of them is Sirius. It is one of our nearby stars, under nine light-years away.",
       "narrationDe": "Der hellste ist Sirius. Er ist uns nah, keine neun Lichtjahre entfernt.",
-      "seconds": 6.17
+      "seconds": 6.17,
+      "view": "approach",
+      "narrationTr": "En parlakları Sirius. Yakındaki yıldızlardan biri, dokuz ışık yılından daha yakın."
     },
     {
       "id": "s09",
@@ -154,7 +178,8 @@
       },
       "narration": "Sirius is about one point seven times as wide as the Sun. Bigger, but not a giant.",
       "narrationDe": "Sirius ist etwa eins Komma sieben Mal so breit wie die Sonne. Kein Riese.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "narrationTr": "Sirius, Güneş'in yaklaşık bir virgül yedi katı genişlikte. Daha büyük, ama dev değil."
     },
     {
       "id": "s10",
@@ -163,7 +188,21 @@
       "label": "the Sun's light output, from Sirius A",
       "narration": "Yet it shines about twenty-five times as brightly. A little more size, a lot more light.",
       "narrationDe": "Doch er leuchtet rund fünfundzwanzig Mal so stark. Etwas größer, viel heller.",
-      "seconds": 5.92
+      "seconds": 5.92,
+      "graphic": {
+        "kind": "bars",
+        "items": [
+          {
+            "label": "Sun",
+            "value": 1
+          },
+          {
+            "label": "Sirius A",
+            "value": 25
+          }
+        ]
+      },
+      "narrationTr": "Yine de yaklaşık yirmi beş kat daha parlak. Biraz daha fazla boy, çok daha fazla ışık."
     },
     {
       "id": "s11",
@@ -182,7 +221,9 @@
       },
       "narration": "Now an orange star, thirty-seven light-years away. Its name is Arcturus.",
       "narrationDe": "Nun ein orangefarbener Stern, siebenunddreißig Lichtjahre fern: Arktur.",
-      "seconds": 4.91
+      "seconds": 4.91,
+      "view": "side",
+      "narrationTr": "Şimdi otuz yedi ışık yılı uzakta turuncu bir yıldız. Adı Arcturus."
     },
     {
       "id": "s12",
@@ -204,7 +245,8 @@
       },
       "narration": "Put the Sun beside it. Arcturus is about twenty-five times as wide.",
       "narrationDe": "Daneben die Sonne. Arktur ist etwa fünfundzwanzig Mal so breit.",
-      "seconds": 4.59
+      "seconds": 4.59,
+      "narrationTr": "Güneş'i yanına koy. Arcturus yaklaşık yirmi beş kat daha geniş."
     },
     {
       "id": "s13",
@@ -219,7 +261,8 @@
       },
       "narration": "The red outline is the size of Arcturus. The small bright ball inside it is our Sun.",
       "narrationDe": "Der rote Umriss zeigt Arktur. Die kleine helle Kugel darin ist die Sonne.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "narrationTr": "Kırmızı çerçeve Arcturus'un boyu. İçindeki küçük parlak top bizim Güneşimiz."
     },
     {
       "id": "s14",
@@ -229,7 +272,8 @@
       "caption": "Orion, photographed from Mars",
       "narration": "And then there is Orion. The bright star at its shoulder is Betelgeuse.",
       "narrationDe": "Und dann Orion. Der helle Stern an der Schulter ist Beteigeuze.",
-      "seconds": 4.84
+      "seconds": 4.84,
+      "narrationTr": "Bir de Orion var. Omzundaki parlak yıldız Betelgeuse."
     },
     {
       "id": "s15",
@@ -257,12 +301,13 @@
       },
       "narration": "Betelgeuse is about seven hundred times as wide as the Sun. Watch the Sun disappear.",
       "narrationDe": "Beteigeuze ist rund siebenhundert Mal so breit. Die Sonne verschwindet.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "narrationTr": "Betelgeuse, Güneş'in yaklaşık yedi yüz katı genişlikte. Güneş'in kayboluşunu izle."
     },
     {
       "id": "s16",
       "type": "scene3d",
-      "shot": "closeup",
+      "shot": "engulf",
       "body": {
         "name": "Betelgeuse",
         "radius": 76300,
@@ -270,22 +315,37 @@
         "color": "#ff6a3a"
       },
       "card": {
-        "title": "BETELGEUSE",
-        "text": "Would swallow the orbit of Mars",
-        "kind": "ILLUSTRATION"
+        "title": "BETELGEUSE IN PLACE OF THE SUN",
+        "text": "Orbits and star to scale, planets enlarged",
+        "kind": "CONFIRMED · NASA"
       },
       "narration": "Put it where the Sun is, and its surface would lie beyond the orbit of Mars.",
       "narrationDe": "An der Stelle der Sonne läge ihr Rand jenseits der Marsbahn.",
-      "seconds": 5.16
+      "seconds": 5.16,
+      "narrationTr": "Onu Güneş'in yerine koy, yüzeyi Mars'ın yörüngesinin ötesine uzanır."
     },
     {
       "id": "s16b",
-      "type": "fact",
-      "value": "340 million",
-      "label": "Suns would fit inside Betelgeuse",
+      "type": "scene3d",
+      "shot": "fill",
+      "body": {
+        "name": "Betelgeuse",
+        "radius": 76300,
+        "star": true,
+        "color": "#ff6a3a"
+      },
+      "count": 2000,
+      "dot": 0.034,
+      "dotColor": "#ffc45e",
+      "card": {
+        "title": "340 MILLION SUNS",
+        "text": "Each dot stands for about 170,000 Suns",
+        "kind": "ILLUSTRATION"
+      },
       "narration": "And that is only its width. By volume, about three hundred and forty million Suns would fit inside.",
       "narrationDe": "Und das ist nur die Breite. Hinein passen rund dreihundertvierzig Millionen Sonnen.",
-      "seconds": 6.62
+      "seconds": 6.62,
+      "narrationTr": "Bu yalnızca genişliği. Hacim olarak içine yaklaşık üç yüz kırk milyon Güneş sığar."
     },
     {
       "id": "s17",
@@ -295,7 +355,8 @@
       "caption": "Betelgeuse in infrared",
       "narration": "This is the real Betelgeuse, surrounded by clouds of material around the star.",
       "narrationDe": "Das ist die echte Beteigeuze, umgeben von Wolken aus Materie.",
-      "seconds": 5.29
+      "seconds": 5.29,
+      "narrationTr": "Bu gerçek Betelgeuse. Çevresini madde bulutları sarıyor."
     },
     {
       "id": "s18",
@@ -304,30 +365,34 @@
       "label": "for the light of Betelgeuse to reach us",
       "narration": "Its light needs about seven hundred years to reach us, and we still see it with ease.",
       "narrationDe": "Ihr Licht braucht rund siebenhundert Jahre, und doch sehen wir sie leicht.",
-      "seconds": 5.73
+      "seconds": 5.73,
+      "graphic": {
+        "kind": "travel",
+        "from": "Betelgeuse",
+        "to": "Earth"
+      },
+      "narrationTr": "Işığının bize ulaşması yaklaşık yedi yüz yıl sürüyor, yine de onu kolayca görüyoruz."
     },
     {
       "id": "s19",
       "type": "scene3d",
-      "shot": "ladder",
-      "bodies": [
-        "earth",
-        "sun",
-        {
-          "name": "Betelgeuse",
-          "radius": 76300,
-          "star": true,
-          "color": "#ff6a3a"
-        }
-      ],
+      "shot": "closeup",
       "card": {
-        "title": "EARTH · SUN · BETELGEUSE",
-        "text": "Shown at their true relative sizes",
+        "title": "BETELGEUSE",
+        "text": "Beside it, the Sun is only a dot",
         "kind": "CONFIRMED · NASA"
       },
       "narration": "Next to stars like that, the Sun is a dot. So is it a small star after all?",
       "narrationDe": "Neben solchen Sternen ist sie ein Punkt. Ist sie also doch klein?",
-      "seconds": 5.1
+      "seconds": 5.1,
+      "view": "surface",
+      "body": {
+        "name": "Betelgeuse",
+        "radius": 76300,
+        "star": true,
+        "color": "#ff6a3a"
+      },
+      "narrationTr": "Böyle yıldızların yanında Güneş bir nokta. O zaman aslında küçük bir yıldız mı?"
     },
     {
       "id": "s20",
@@ -336,7 +401,8 @@
       "label": "Big stars are only one end of the scale",
       "narration": "That is where many comparisons stop. But they show only one end of the scale.",
       "narrationDe": "Hier enden viele Vergleiche. Doch sie zeigen nur ein Ende der Skala.",
-      "seconds": 5.22
+      "seconds": 5.22,
+      "narrationTr": "Birçok karşılaştırma burada durur. Ama ölçeğin yalnızca bir ucunu gösterirler."
     },
     {
       "id": "s21",
@@ -363,7 +429,8 @@
       },
       "narration": "So let's go the other way. We start next door, with Alpha Centauri.",
       "narrationDe": "Also andersherum. Wir beginnen nebenan, bei Alpha Centauri.",
-      "seconds": 4.59
+      "seconds": 4.59,
+      "narrationTr": "Şimdi öbür yöne gidelim. Hemen yandan, Alpha Centauri'den başlıyoruz."
     },
     {
       "id": "s22",
@@ -373,12 +440,13 @@
       "caption": "Alpha Centauri A and B",
       "narration": "Here are its two bright stars, photographed by the Hubble Space Telescope.",
       "narrationDe": "Hier sind die zwei hellen Sterne, aufgenommen von Hubble.",
-      "seconds": 5.03
+      "seconds": 5.03,
+      "narrationTr": "İşte iki parlak yıldızı, Hubble Uzay Teleskobu'nun fotoğrafında."
     },
     {
       "id": "s23",
       "type": "scene3d",
-      "shot": "ladder",
+      "shot": "lineup",
       "bodies": [
         {
           "name": "Alpha Centauri B",
@@ -401,7 +469,8 @@
       },
       "narration": "One is a little wider than the Sun. The other is a little narrower.",
       "narrationDe": "Einer ist etwas breiter als die Sonne, der andere schmaler.",
-      "seconds": 4.59
+      "seconds": 4.59,
+      "narrationTr": "Biri Güneş'ten biraz daha geniş. Diğeri biraz daha dar."
     },
     {
       "id": "s24",
@@ -428,7 +497,8 @@
       },
       "narration": "But the system has a third star, far out from the other two. It is Proxima Centauri.",
       "narrationDe": "Doch es gibt einen dritten Stern, weit draußen: Proxima Centauri.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "narrationTr": "Ama sistemin üçüncü bir yıldızı var, diğer ikisinden çok uzakta: Proxima Centauri."
     },
     {
       "id": "s25",
@@ -447,7 +517,9 @@
       },
       "narration": "Proxima is the closest star to the Sun, just over four light-years from here.",
       "narrationDe": "Proxima ist der sonnennächste Stern, gut vier Lichtjahre von hier.",
-      "seconds": 5.22
+      "seconds": 5.22,
+      "view": "approach",
+      "narrationTr": "Proxima, Güneş'e en yakın yıldız. Buradan dört ışık yılından biraz daha uzakta."
     },
     {
       "id": "s26",
@@ -470,7 +542,8 @@
       },
       "narration": "It is only about one seventh as wide as the Sun. It is a red dwarf.",
       "narrationDe": "Er ist etwa sieben Mal schmaler als die Sonne: ein Roter Zwerg.",
-      "seconds": 4.59
+      "seconds": 4.59,
+      "narrationTr": "Genişliği Güneş'in yalnızca yedide biri kadar. O bir kırmızı cüce."
     },
     {
       "id": "s27",
@@ -490,30 +563,38 @@
       },
       "narration": "This red outline is the size of the Sun. Proxima is the little star in the middle.",
       "narrationDe": "Der rote Umriss ist so groß wie die Sonne. In der Mitte sitzt Proxima.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "narrationTr": "Bu kırmızı çerçeve Güneş'in boyu. Proxima ortadaki küçük yıldız."
     },
     {
       "id": "s27b",
       "type": "scene3d",
-      "shot": "closeup",
+      "shot": "fill",
       "body": "sun",
+      "count": 343,
+      "dot": 0.075,
+      "dotColor": "#ff5a36",
       "card": {
-        "title": "300+ PROXIMAS",
-        "text": "would fit inside the Sun",
+        "title": "343 PROXIMAS",
+        "text": "would fit inside the Sun, by volume",
         "kind": "ESTIMATE · ESO 2002"
       },
       "narration": "By volume, more than three hundred stars like Proxima would fit inside our Sun.",
       "narrationDe": "In die Sonne würden mehr als dreihundert Sterne wie Proxima passen.",
-      "seconds": 5.35
+      "seconds": 5.35,
+      "narrationTr": "Hacim olarak Güneş'in içine Proxima gibi üç yüzden fazla yıldız sığar."
     },
     {
       "id": "s28",
-      "type": "fact",
-      "value": "Invisible",
-      "label": "The closest star, to the naked eye",
+      "type": "sky",
+      "target": {
+        "label": "PROXIMA IS HERE. YOU SEE NOTHING.",
+        "found": false
+      },
       "narration": "Now go outside and look for it. You won't find it. The closest star is invisible to your eye.",
       "narrationDe": "Suche ihn am Himmel. Du findest ihn nicht: Für das Auge ist er unsichtbar.",
-      "seconds": 6.24
+      "seconds": 6.24,
+      "narrationTr": "Şimdi dışarı çık ve onu ara. Bulamazsın. En yakın yıldız gözüne görünmez."
     },
     {
       "id": "s29",
@@ -532,7 +613,10 @@
       },
       "narration": "Red dwarfs are small, cool and faint. Not one of them can be seen with the naked eye.",
       "narrationDe": "Rote Zwerge sind klein, kühl und schwach. Mit bloßem Auge sieht man keinen.",
-      "seconds": 5.73
+      "seconds": 5.73,
+      "view": "side",
+      "flip": true,
+      "narrationTr": "Kırmızı cüceler küçük, serin ve sönüktür. Hiçbiri çıplak gözle görülemez."
     },
     {
       "id": "s30",
@@ -555,7 +639,8 @@
       },
       "narration": "But stars get smaller still. This one is about as wide as Saturn, a planet.",
       "narrationDe": "Es geht noch kleiner. Dieser hier ist etwa so breit wie Saturn.",
-      "seconds": 5.1
+      "seconds": 5.1,
+      "narrationTr": "Ama yıldızlar daha da küçülür. Bu, yaklaşık bir gezegen olan Satürn kadar geniş."
     },
     {
       "id": "s31",
@@ -569,10 +654,63 @@
       },
       "narration": "Here is Saturn itself. Take away the rings, and you have the width of a star.",
       "narrationDe": "Hier ist Saturn. Ohne die Ringe hast du die Breite eines Sterns.",
-      "seconds": 5.22
+      "seconds": 5.22,
+      "narrationTr": "İşte Satürn'ün kendisi. Halkaları çıkar, geriye bir yıldızın genişliği kalır."
     },
     {
       "id": "s32",
+      "type": "scene3d",
+      "shot": "lineup",
+      "card": {
+        "title": "EBLM J0555-57Ab",
+        "text": "One of the smallest stars ever measured",
+        "kind": "ESTIMATE · von Boetticher 2017"
+      },
+      "narration": "This is one of the smallest stars ever measured, about six hundred light-years from here.",
+      "narrationDe": "Das ist einer der kleinsten je gemessenen Sterne, rund sechshundert Lichtjahre fern.",
+      "seconds": 5.98,
+      "bodies": [
+        {
+          "name": "EBLM J0555-57Ab",
+          "radius": 9.4,
+          "star": true,
+          "color": "#ff4a2e"
+        },
+        "jupiter",
+        {
+          "name": "Proxima Centauri",
+          "radius": 15.6,
+          "star": true,
+          "color": "#ff5a36"
+        }
+      ],
+      "narrationTr": "Bu, şimdiye kadar ölçülmüş en küçük yıldızlardan biri. Buradan yaklaşık altı yüz ışık yılı uzakta."
+    },
+    {
+      "id": "s33",
+      "type": "fact",
+      "value": "85×",
+      "label": "the mass of Jupiter",
+      "narration": "But it is no planet. It packs in about eighty-five times the mass of Jupiter.",
+      "narrationDe": "Doch er ist kein Planet. Er hat rund fünfundachtzig Jupitermassen.",
+      "seconds": 5.22,
+      "graphic": {
+        "kind": "bars",
+        "items": [
+          {
+            "label": "Jupiter",
+            "value": 1
+          },
+          {
+            "label": "This star",
+            "value": 85
+          }
+        ]
+      },
+      "narrationTr": "Ama gezegen değil. İçinde Jüpiter'in yaklaşık seksen beş katı kütle var."
+    },
+    {
+      "id": "s34",
       "type": "scene3d",
       "shot": "closeup",
       "body": {
@@ -582,42 +720,15 @@
         "color": "#ff4a2e"
       },
       "card": {
-        "title": "EBLM J0555-57Ab",
-        "text": "One of the smallest stars ever measured",
-        "kind": "ESTIMATE · von Boetticher 2017"
-      },
-      "narration": "This is one of the smallest stars ever measured, about six hundred light-years from here.",
-      "narrationDe": "Das ist einer der kleinsten je gemessenen Sterne, rund sechshundert Lichtjahre fern.",
-      "seconds": 5.98
-    },
-    {
-      "id": "s33",
-      "type": "fact",
-      "value": "85×",
-      "label": "the mass of Jupiter",
-      "narration": "But it is no planet. It packs in about eighty-five times the mass of Jupiter.",
-      "narrationDe": "Doch er ist kein Planet. Er hat rund fünfundachtzig Jupitermassen.",
-      "seconds": 5.22
-    },
-    {
-      "id": "s34",
-      "type": "scene3d",
-      "shot": "rings",
-      "body": {
-        "name": "EBLM J0555-57Ab",
-        "radius": 9.4,
-        "star": true,
-        "color": "#ff4a2e"
-      },
-      "limit": 11.6,
-      "card": {
         "title": "BARELY A STAR",
-        "text": "Red outline: the Sun",
+        "text": "Its core can only just fuse hydrogen",
         "kind": "ESTIMATE · von Boetticher 2017"
       },
       "narration": "That mass matters. A star must squeeze its core hard enough to fuse hydrogen.",
       "narrationDe": "Die Masse zählt. Ein Stern muss im Kern Wasserstoff verschmelzen.",
-      "seconds": 5.22
+      "seconds": 5.22,
+      "view": "surface",
+      "narrationTr": "Bu kütle önemli. Yıldız, hidrojeni birleştirecek kadar çekirdeğini sıkıştırmalı."
     },
     {
       "id": "s35",
@@ -636,7 +747,9 @@
       },
       "narration": "Much lighter than this, and it would not be a star at all. It would be a brown dwarf.",
       "narrationDe": "Viel leichter, und er wäre kein Stern mehr, sondern ein Brauner Zwerg.",
-      "seconds": 5.73
+      "seconds": 5.73,
+      "view": "side",
+      "narrationTr": "Bundan çok daha hafif olsaydı yıldız olamazdı. Kahverengi cüce olurdu."
     },
     {
       "id": "s36",
@@ -664,7 +777,8 @@
       },
       "narration": "Burned-out stars can be smaller still. Sirius B is slightly smaller than our Earth.",
       "narrationDe": "Ausgebrannte Sterne sind noch kleiner. Sirius B ist kleiner als die Erde.",
-      "seconds": 5.6
+      "seconds": 5.6,
+      "narrationTr": "Sönmüş yıldızlar daha da küçük olabilir. Sirius B, Dünyamızdan biraz küçük."
     },
     {
       "id": "s37",
@@ -673,7 +787,8 @@
       "label": "what is left when a star like the Sun has burned out",
       "narration": "But that is a leftover core, called a white dwarf. We are looking for living stars.",
       "narrationDe": "Doch das ist ein Restkern, ein Weißer Zwerg. Wir suchen lebende Sterne.",
-      "seconds": 5.6
+      "seconds": 5.6,
+      "narrationTr": "Ama o, beyaz cüce denen artık bir çekirdek. Biz yaşayan yıldızları arıyoruz."
     },
     {
       "id": "s38",
@@ -701,7 +816,8 @@
       },
       "narration": "So here is the whole range: from the width of Saturn to hundreds of Suns.",
       "narrationDe": "Das ist die ganze Spanne: von Saturnbreite bis zu Hunderten Sonnen.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "narrationTr": "İşte bütün aralık: Satürn genişliğinden yüzlerce Güneş'e kadar."
     },
     {
       "id": "s39",
@@ -711,7 +827,8 @@
       "useAssetOf": "s02",
       "narration": "On that scale, the Sun sits somewhere in between. This is why “average” is a fair word.",
       "narrationDe": "Dort liegt die Sonne irgendwo dazwischen. Darum passt das Wort mittelgroß.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Bu ölçekte Güneş arada bir yerde. \"Ortalama\" bu yüzden yerinde bir kelime."
     },
     {
       "id": "s40",
@@ -720,35 +837,55 @@
       "body": "sun",
       "narration": "But a range tells you only what is possible. It does not tell you what is common.",
       "narrationDe": "Doch eine Spanne zeigt nur, was möglich ist. Nicht, was häufig ist.",
-      "seconds": 5.48
+      "seconds": 5.48,
+      "view": "surface",
+      "narrationTr": "Ama aralık yalnızca neyin mümkün olduğunu söyler. Neyin yaygın olduğunu söylemez."
     },
     {
       "id": "s41",
       "type": "scene3d",
-      "shot": "ladder",
+      "shot": "lineup",
       "bodies": [
         {
-          "name": "Proxima Centauri",
-          "radius": 15.6,
+          "name": "Red dwarf",
+          "radius": 26,
           "star": true,
-          "color": "#ff5a36"
+          "color": "#ff4f30"
         },
-        "sun",
         {
-          "name": "Betelgeuse",
-          "radius": 76300,
+          "name": "Red dwarf",
+          "radius": 18,
           "star": true,
-          "color": "#ff6a3a"
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 34,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 22,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Giant",
+          "radius": 420,
+          "star": true,
+          "color": "#ff7a3d"
         }
       ],
       "card": {
-        "title": "RARE IS NOT COMMON",
-        "text": "One giant is not a crowd",
+        "title": "ONE GIANT IS NOT A CROWD",
+        "text": "Rare is not the same as common",
         "kind": "ILLUSTRATION"
       },
       "narration": "Think of a street. If one house is a skyscraper, that says little about the others.",
       "narrationDe": "Denk an eine Straße. Ein Hochhaus sagt wenig über die anderen Häuser.",
-      "seconds": 5.6
+      "seconds": 5.6,
+      "narrationTr": "Bir sokak düşün. Bir ev gökdelense, bu diğerleri hakkında pek bir şey söylemez."
     },
     {
       "id": "s42",
@@ -757,7 +894,8 @@
       "label": "the nearby stars",
       "narration": "So let's stop comparing the stars one by one. Let's go and count the neighborhood.",
       "narrationDe": "Also vergleichen wir nicht länger einzeln. Wir zählen die Nachbarschaft.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "narrationTr": "O hâlde yıldızları tek tek karşılaştırmayı bırakalım. Gidip mahalleyi sayalım."
     },
     {
       "id": "s43",
@@ -794,7 +932,8 @@
       },
       "narration": "Draw a sphere around the Sun, about thirty-three light-years in every direction.",
       "narrationDe": "Zieh eine Kugel um die Sonne, rund dreiunddreißig Lichtjahre weit.",
-      "seconds": 5.41
+      "seconds": 5.41,
+      "narrationTr": "Güneş'in çevresine her yönde yaklaşık otuz üç ışık yılı uzanan bir küre çiz."
     },
     {
       "id": "s44",
@@ -804,7 +943,8 @@
       "caption": "A distant star cluster, for illustration",
       "narration": "In twenty twenty-one, astronomers listed everything they knew inside that sphere.",
       "narrationDe": "Zweitausendeinundzwanzig listeten Forscher alles Bekannte darin auf.",
-      "seconds": 5.48
+      "seconds": 5.48,
+      "narrationTr": "2021'de gök bilimciler bu kürenin içinde bildikleri her şeyi listeledi."
     },
     {
       "id": "s45",
@@ -840,7 +980,8 @@
       },
       "narration": "We kept the stars of types A to M. That makes three hundred and seventeen nearby stars.",
       "narrationDe": "Wir nahmen die Typen A bis M. Das sind dreihundertsiebzehn nahe Sterne.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "A'dan M'ye kadar olan türleri aldık. Bu, yakındaki üç yüz on yedi yıldız ediyor."
     },
     {
       "id": "s46",
@@ -867,7 +1008,8 @@
       },
       "narration": "We left out burned-out stars, called white dwarfs, and nearly all brown dwarfs.",
       "narrationDe": "Ausgebrannte Weiße Zwerge und fast alle Braunen ließen wir weg.",
-      "seconds": 5.35
+      "seconds": 5.35,
+      "narrationTr": "Beyaz cüce denen sönmüş yıldızları ve kahverengi cücelerin neredeyse tamamını dışarıda bıraktık."
     },
     {
       "id": "s47",
@@ -906,14 +1048,27 @@
       },
       "narration": "Now sort them. Only twelve are of the hot, bright types that are wider than the Sun.",
       "narrationDe": "Nun sortieren wir. Nur zwölf gehören zu den heißen, größeren Typen.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "narrationTr": "Şimdi sıralayalım. Yalnızca on ikisi Güneş'ten geniş, sıcak ve parlak türlerden."
     },
     {
       "id": "s48",
       "type": "scene3d",
-      "shot": "ladder",
+      "shot": "lineup",
       "bodies": [
+        {
+          "name": "Sun-like star",
+          "radius": 98,
+          "star": true,
+          "color": "#ffd27a"
+        },
         "sun",
+        {
+          "name": "Sun-like star",
+          "radius": 116,
+          "star": true,
+          "color": "#ffd27a"
+        },
         {
           "name": "Alpha Centauri A",
           "radius": 133,
@@ -928,7 +1083,8 @@
       },
       "narration": "Eighteen are type G, like the Sun. Some are a bit wider, some are a bit narrower.",
       "narrationDe": "Achtzehn sind vom Typ G wie die Sonne, mal breiter, mal schmaler.",
-      "seconds": 5.48
+      "seconds": 5.48,
+      "narrationTr": "On sekizi Güneş gibi G türü. Bazıları biraz daha geniş, bazıları biraz daha dar."
     },
     {
       "id": "s49",
@@ -947,7 +1103,10 @@
       },
       "narration": "Thirty-eight are orange stars of type K. Almost all of those are smaller than the Sun.",
       "narrationDe": "Achtunddreißig sind orange, vom Typ K. Fast alle sind kleiner als die Sonne.",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "view": "limb",
+      "flip": true,
+      "narrationTr": "Otuz sekizi K türü turuncu yıldız. Neredeyse hepsi Güneş'ten küçük."
     },
     {
       "id": "s50",
@@ -986,7 +1145,8 @@
       },
       "narration": "And the rest? Two hundred and forty-nine are type M. Nearly all of them are red dwarfs.",
       "narrationDe": "Und der Rest? Zweihundertneunundvierzig vom Typ M, fast nur Rote Zwerge.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Peki kalanlar? İki yüz kırk dokuzu M türü. Neredeyse hepsi kırmızı cüce."
     },
     {
       "id": "s51",
@@ -1026,7 +1186,8 @@
       },
       "narration": "Add up the smaller ones: about two hundred and eighty-six out of three hundred and seventeen.",
       "narrationDe": "Zusammen sind rund zweihundertsechsundachtzig von dreihundertsiebzehn kleiner.",
-      "seconds": 6.24
+      "seconds": 6.24,
+      "narrationTr": "Küçükleri topla: üç yüz on yedi yıldızın yaklaşık iki yüz seksen altısı."
     },
     {
       "id": "s52",
@@ -1035,7 +1196,13 @@
       "label": "nearby stars are smaller than the Sun · our estimate from Reylé 2021",
       "narration": "That makes our Sun bigger than about nine in ten of the nearby stars.",
       "narrationDe": "Die Sonne ist also größer als etwa neun von zehn nahen Sternen.",
-      "seconds": 4.72
+      "seconds": 4.72,
+      "graphic": {
+        "kind": "tally",
+        "total": 10,
+        "on": 9
+      },
+      "narrationTr": "Bu, Güneşimizi yakındaki yıldızların yaklaşık onda dokuzundan büyük yapıyor."
     },
     {
       "id": "s53",
@@ -1049,7 +1216,10 @@
       },
       "narration": "It is not a giant. But in its own neighborhood, the Sun is one of the big ones.",
       "narrationDe": "Sie ist kein Riese. Aber in ihrer Nachbarschaft gehört sie zu den Großen.",
-      "seconds": 5.35
+      "seconds": 5.35,
+      "view": "limb",
+      "flip": true,
+      "narrationTr": "Dev değil. Ama kendi mahallesinde Güneş büyüklerden biri."
     },
     {
       "id": "s53b",
@@ -1125,7 +1295,8 @@
       },
       "narration": "Picture ten of these neighbors next to it. About nine of them would be smaller than the Sun.",
       "narrationDe": "Stell dir zehn dieser Nachbarn vor. Etwa neun wären kleiner als die Sonne.",
-      "seconds": 6.05
+      "seconds": 6.05,
+      "narrationTr": "Bu komşulardan onunu yanına koyduğunu hayal et. Yaklaşık dokuzu Güneş'ten küçük olurdu."
     },
     {
       "id": "s54",
@@ -1161,7 +1332,8 @@
       },
       "narration": "And the true giants? Within that whole sphere, the astronomers found not a single one.",
       "narrationDe": "Und echte Riesen? In dieser ganzen Kugel fanden die Forscher keinen.",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "narrationTr": "Peki gerçek devler? Gök bilimciler bütün o kürede bir tane bile bulamadı."
     },
     {
       "id": "s54b",
@@ -1180,7 +1352,9 @@
       },
       "narration": "Arcturus only just misses it. At thirty-seven light-years, it sits right outside our sphere.",
       "narrationDe": "Arktur verfehlt sie knapp. Mit siebenunddreißig Lichtjahren liegt er außerhalb.",
-      "seconds": 6.17
+      "seconds": 6.17,
+      "view": "limb",
+      "narrationTr": "Arcturus kıl payı dışarıda kalıyor. Otuz yedi ışık yılıyla küremizin hemen dışında."
     },
     {
       "id": "s55",
@@ -1189,7 +1363,8 @@
       "label": "sorted by star type, so this is an estimate",
       "narration": "One honest note. We sorted these stars by type. We did not measure every single one.",
       "narrationDe": "Ehrlich gesagt: Wir haben nach Typ sortiert, nicht jeden Stern vermessen.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "narrationTr": "Dürüst bir not: Bu yıldızları türüne göre sıraladık. Her birini tek tek ölçmedik."
     },
     {
       "id": "s56",
@@ -1216,7 +1391,8 @@
       },
       "narration": "Forty-one faint companions had no type yet. Most are probably type M, so small as well.",
       "narrationDe": "Einundvierzig Begleiter hatten keinen Typ. Die meisten sind wohl auch klein.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Kırk bir sönük eş yıldızın türü henüz yoktu. Çoğu büyük olasılıkla M türü, yani onlar da küçük."
     },
     {
       "id": "s57",
@@ -1226,7 +1402,8 @@
       "useAssetOf": "s02",
       "narration": "So is NASA wrong to call it average? No. Those are answers to two different questions.",
       "narrationDe": "Irrt die NASA also? Nein. Das sind Antworten auf zwei verschiedene Fragen.",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "narrationTr": "Yani NASA ona ortalama derken yanılıyor mu? Hayır. Bunlar iki farklı sorunun cevabı."
     },
     {
       "id": "s58",
@@ -1254,7 +1431,8 @@
       },
       "narration": "Look at the range of sizes, and the Sun is in between. There are smaller and larger stars.",
       "narrationDe": "Bei der Spanne der Größen liegt sie dazwischen. Es gibt kleinere und größere.",
-      "seconds": 6.05
+      "seconds": 6.05,
+      "narrationTr": "Boy aralığına bakarsan Güneş aradadır. Daha küçük ve daha büyük yıldızlar var."
     },
     {
       "id": "s59",
@@ -1291,7 +1469,8 @@
       },
       "narration": "Count the nearby stars one by one, and the Sun ends up close to the top.",
       "narrationDe": "Zählt man die nahen Sterne einzeln, landet sie weit oben.",
-      "seconds": 4.91
+      "seconds": 4.91,
+      "narrationTr": "Yakındaki yıldızları tek tek sayarsan Güneş üst sıralara yakın çıkar."
     },
     {
       "id": "s60",
@@ -1301,26 +1480,21 @@
       "caption": "The sky we can see",
       "narration": "So why does that feel wrong? Because the night sky does not show us a fair sample.",
       "narrationDe": "Warum wirkt das falsch? Weil der Nachthimmel keine faire Auswahl zeigt.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "narrationTr": "Peki bu neden yanlış geliyor? Çünkü gece gökyüzü bize adil bir örnek göstermiyor."
     },
     {
       "id": "s61",
-      "type": "scene3d",
-      "shot": "closeup",
-      "body": {
-        "name": "Betelgeuse",
-        "radius": 76300,
-        "star": true,
-        "color": "#ff6a3a"
-      },
-      "card": {
-        "title": "BETELGEUSE",
-        "text": "About 700 light-years away",
-        "kind": "CONFIRMED · NASA"
+      "type": "sky",
+      "target": {
+        "label": "BETELGEUSE",
+        "found": true,
+        "color": "#ff8a4a"
       },
       "narration": "A giant such as Betelgeuse shines across hundreds of light-years, straight to your eye.",
       "narrationDe": "Ein Riese wie Beteigeuze strahlt über Hunderte Lichtjahre bis zu dir.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Betelgeuse gibi bir dev, yüzlerce ışık yılı öteden doğrudan gözüne ışıldar."
     },
     {
       "id": "s62",
@@ -1360,7 +1534,8 @@
       },
       "narration": "A red dwarf next door stays dark. We see the rare giants and miss the crowd.",
       "narrationDe": "Ein naher Roter Zwerg bleibt dunkel. Wir sehen Riesen, nicht die Menge.",
-      "seconds": 5.16
+      "seconds": 5.16,
+      "narrationTr": "Yandaki kırmızı cüce karanlık kalır. Nadir devleri görür, kalabalığı kaçırırız."
     },
     {
       "id": "s63",
@@ -1369,18 +1544,66 @@
       "label": "of the Milky Way's stars are red dwarfs",
       "narration": "And it is a crowd. Red dwarfs make up around three quarters of the stars in our galaxy.",
       "narrationDe": "Und was für eine. Rund drei Viertel der Sterne der Galaxis sind Rote Zwerge.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "graphic": {
+        "kind": "dots",
+        "total": 100,
+        "on": 75
+      },
+      "narrationTr": "Üstelik gerçekten kalabalık. Galaksimizdeki yıldızların yaklaşık dörtte üçü kırmızı cüce."
     },
     {
       "id": "s64",
       "type": "scene3d",
-      "shot": "ladder",
+      "shot": "lineup",
       "bodies": [
         {
-          "name": "Proxima Centauri",
-          "radius": 15.6,
+          "name": "Red dwarf",
+          "radius": 16,
           "star": true,
-          "color": "#ff5a36"
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 24,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 30,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 18,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 40,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 21,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Red dwarf",
+          "radius": 14,
+          "star": true,
+          "color": "#ff4f30"
+        },
+        {
+          "name": "Orange star",
+          "radius": 80,
+          "star": true,
+          "color": "#ffac5e"
         },
         "sun",
         {
@@ -1397,7 +1620,8 @@
       },
       "narration": "Why so many? For one thing, small stars are born in much greater numbers than big ones.",
       "narrationDe": "Warum so viele? Kleine Sterne entstehen in viel größerer Zahl als große.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Neden bu kadar çok? Bir kere, küçük yıldızlar büyüklerden çok daha fazla sayıda doğar."
     },
     {
       "id": "s65",
@@ -1406,7 +1630,18 @@
       "label": "years: the longest red dwarf lifetimes",
       "narration": "For another, they last. A red dwarf can live for up to about fourteen trillion years.",
       "narrationDe": "Und sie halten durch: bis zu etwa vierzehn Billionen Jahre.",
-      "seconds": 5.73
+      "seconds": 5.73,
+      "graphic": {
+        "kind": "timeline",
+        "end": "14 trillion years",
+        "marks": [
+          {
+            "at": 0.012,
+            "label": "The universe today"
+          }
+        ]
+      },
+      "narrationTr": "Ayrıca uzun yaşarlar. Bir kırmızı cüce yaklaşık on dört trilyon yıla kadar yaşayabilir."
     },
     {
       "id": "s66",
@@ -1425,29 +1660,34 @@
       },
       "narration": "That is far longer than the universe has existed. So the crowd just keeps growing.",
       "narrationDe": "Das ist weit länger, als es das Universum gibt. So wächst die Menge weiter.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "view": "surface",
+      "narrationTr": "Bu, evrenin var olduğu süreden çok daha uzun. Yani kalabalık büyümeye devam ediyor."
     },
     {
       "id": "s66b",
-      "type": "scene3d",
-      "shot": "ladder",
-      "bodies": [
-        {
-          "name": "Proxima Centauri",
-          "radius": 15.6,
-          "star": true,
-          "color": "#ff5a36"
-        },
-        "sun"
-      ],
-      "card": {
-        "title": "THE SUN",
-        "text": "About halfway through its life",
-        "kind": "ESTIMATE · Sun lifetime models"
+      "type": "fact",
+      "value": "Halfway",
+      "label": "the Sun's life so far, by lifetime models",
+      "graphic": {
+        "kind": "timeline",
+        "end": "the Sun runs out",
+        "fill": 0.5,
+        "marks": [
+          {
+            "at": 0,
+            "label": "Birth"
+          },
+          {
+            "at": 0.5,
+            "label": "Today"
+          }
+        ]
       },
       "narration": "The Sun cannot keep up with that. It is already about halfway through its life.",
       "narrationDe": "Die Sonne hält da nicht mit. Etwa die Hälfte ihres Lebens ist vorbei.",
-      "seconds": 5.35
+      "seconds": 5.35,
+      "narrationTr": "Güneş buna yetişemez. Ömrünün yaklaşık yarısını şimdiden tamamladı."
     },
     {
       "id": "s67",
@@ -1486,7 +1726,8 @@
       },
       "narration": "The ordinary star is not the Sun. The ordinary star is small, red and invisible to us.",
       "narrationDe": "Gewöhnlich ist nicht die Sonne. Gewöhnlich ist klein, rot und unsichtbar.",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "narrationTr": "Sıradan yıldız Güneş değil. Sıradan yıldız küçük, kırmızı ve bize görünmez."
     },
     {
       "id": "s68",
@@ -1505,7 +1746,10 @@
       },
       "narration": "There is one more twist. Remember Arcturus, the giant that is twenty-five Suns wide?",
       "narrationDe": "Noch eine Wendung. Erinnerst du dich an Arktur, den breiten Riesen?",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "view": "side",
+      "flip": true,
+      "narrationTr": "Bir sürpriz daha var. Yirmi beş Güneş genişliğindeki dev Arcturus'u hatırlıyor musun?"
     },
     {
       "id": "s69",
@@ -1514,7 +1758,14 @@
       "label": "the Sun's mass, in the giant star Arcturus",
       "narration": "Put it on a scale, and it has only about one point one times the mass of the Sun.",
       "narrationDe": "Auf der Waage hat er nur rund eins Komma eins Sonnenmassen.",
-      "seconds": 5.48
+      "seconds": 5.48,
+      "graphic": {
+        "kind": "balance",
+        "left": "Sun",
+        "right": "Arcturus",
+        "tilt": 4
+      },
+      "narrationTr": "Tartıya koyduğunda kütlesi Güneş'in yalnızca bir virgül bir katı kadar."
     },
     {
       "id": "s70",
@@ -1529,7 +1780,8 @@
       },
       "narration": "Nearly the same amount of star, but spread out through a far bigger ball.",
       "narrationDe": "Fast gleich viel Stern, aber auf viel mehr Raum verteilt.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "narrationTr": "Neredeyse aynı miktarda yıldız, ama çok daha büyük bir topa yayılmış."
     },
     {
       "id": "s71",
@@ -1552,7 +1804,8 @@
       },
       "narration": "What makes it so big is age. Arcturus is about seven billion years old, and it has swollen.",
       "narrationDe": "Groß macht ihn das Alter. Er ist rund sieben Milliarden Jahre alt.",
-      "seconds": 6.11
+      "seconds": 6.11,
+      "narrationTr": "Onu bu kadar büyük yapan yaşı. Arcturus yaklaşık yedi milyar yaşında ve şişmiş."
     },
     {
       "id": "s72",
@@ -1566,7 +1819,9 @@
       },
       "narration": "Our Sun is younger, at about four and a half billion years. But it is on the same road.",
       "narrationDe": "Unsere Sonne ist jünger, viereinhalb Milliarden Jahre. Ihr Weg ist gleich.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "view": "side",
+      "narrationTr": "Güneşimiz daha genç, yaklaşık dört buçuk milyar yaşında. Ama aynı yolda."
     },
     {
       "id": "s73",
@@ -1575,7 +1830,22 @@
       "label": "years until the Sun is at its largest · estimate, Schröder & Smith 2008",
       "narration": "In about seven point six billion years, it will be at its largest, as a red giant.",
       "narrationDe": "In rund sieben Komma sechs Milliarden Jahren ist sie am größten.",
-      "seconds": 5.54
+      "seconds": 5.54,
+      "graphic": {
+        "kind": "timeline",
+        "end": "",
+        "marks": [
+          {
+            "at": 0,
+            "label": "Today"
+          },
+          {
+            "at": 1,
+            "label": "Red giant"
+          }
+        ]
+      },
+      "narrationTr": "Yaklaşık yedi virgül altı milyar yıl sonra, kırmızı dev olarak en büyük hâline ulaşacak."
     },
     {
       "id": "s74",
@@ -1603,32 +1873,53 @@
       },
       "narration": "Models say the Sun could grow to about two hundred and fifty-six times its width today.",
       "narrationDe": "Modelle sagen: Die Sonne wird etwa zweihundertsechsundfünfzig Mal so breit.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Modellere göre Güneş, bugünkü genişliğinin yaklaşık iki yüz elli altı katına çıkabilir."
     },
     {
       "id": "s75",
       "type": "scene3d",
-      "shot": "rings",
-      "body": "sun",
-      "limit": 14,
+      "shot": "engulf",
+      "body": {
+        "name": "Future Sun",
+        "radius": 27904,
+        "star": true,
+        "color": "#ff6a30"
+      },
+      "from": 420,
       "card": {
         "title": "EARTH'S FUTURE",
-        "text": "Red outline: the future Sun, not to scale",
+        "text": "Orbits and star to scale, planets enlarged",
         "kind": "ESTIMATE · Schröder & Smith 2008"
       },
       "narration": "Mercury and Venus will be swallowed. In these models, Earth is swallowed as well.",
       "narrationDe": "Merkur und Venus werden verschluckt. In den Modellen auch die Erde.",
       "seconds": 5.48,
-      "toScale": false
+      "narrationTr": "Merkür ve Venüs yutulacak. Bu modellerde Dünya da yutuluyor."
     },
     {
       "id": "s75b",
       "type": "fact",
-      "value": "7.6 billion years",
-      "label": "from now, by the same models",
+      "value": "No hurry",
+      "label": "that day is further away than the Sun is old",
+      "graphic": {
+        "kind": "bars",
+        "unit": " billion years",
+        "items": [
+          {
+            "label": "Sun's age",
+            "value": 4.5
+          },
+          {
+            "label": "Until then",
+            "value": 7.6
+          }
+        ]
+      },
       "narration": "There is no need to worry, though. That is further in the future than the Sun is old today.",
       "narrationDe": "Keine Sorge. Bis dahin vergeht mehr Zeit, als die Sonne heute alt ist.",
-      "seconds": 6.11
+      "seconds": 6.11,
+      "narrationTr": "Endişelenmeye gerek yok. O güne, Güneş'in bugünkü yaşından daha uzun bir süre var."
     },
     {
       "id": "s76",
@@ -1647,7 +1938,10 @@
       },
       "narration": "So big is not only a kind of star. For stars like ours, big is also a stage of life.",
       "narrationDe": "Groß ist also nicht nur eine Sternart. Es ist auch ein Lebensabschnitt.",
-      "seconds": 5.67
+      "seconds": 5.67,
+      "view": "surface",
+      "flip": true,
+      "narrationTr": "Yani büyük olmak yalnızca bir yıldız türü değil. Bizimki gibi yıldızlar için bir yaşam evresi de."
     },
     {
       "id": "s76b",
@@ -1663,12 +1957,13 @@
       },
       "narration": "And after the giant comes the opposite. The Sun will lose its outer layers.",
       "narrationDe": "Und nach dem Riesen kommt das Gegenteil. Die Sonne verliert ihre Hülle.",
-      "seconds": 5.1
+      "seconds": 5.1,
+      "narrationTr": "Devin ardından tam tersi gelir. Güneş dış katmanlarını kaybeder."
     },
     {
       "id": "s76c",
       "type": "scene3d",
-      "shot": "ladder",
+      "shot": "lineup",
       "bodies": [
         {
           "name": "Sirius B",
@@ -1685,7 +1980,8 @@
       },
       "narration": "What remains is a white dwarf, like Sirius B: a whole star, about as wide as the Earth.",
       "narrationDe": "Übrig bleibt ein Weißer Zwerg wie Sirius B, etwa so breit wie die Erde.",
-      "seconds": 5.86
+      "seconds": 5.86,
+      "narrationTr": "Geriye Sirius B gibi bir beyaz cüce kalır: yaklaşık Dünya genişliğinde koca bir yıldız."
     },
     {
       "id": "s76d",
@@ -1694,7 +1990,28 @@
       "label": "medium · giant · tiny",
       "narration": "So one and the same star can be medium, then giant, then tiny. It depends on when you look.",
       "narrationDe": "Ein und derselbe Stern ist also erst mittelgroß, dann riesig, dann winzig.",
-      "seconds": 6.11
+      "seconds": 6.11,
+      "graphic": {
+        "kind": "sizes",
+        "items": [
+          {
+            "label": "Today",
+            "r": 40,
+            "color": "#ffc45e"
+          },
+          {
+            "label": "Red giant",
+            "r": 135,
+            "color": "#ff6a30"
+          },
+          {
+            "label": "White dwarf",
+            "r": 9,
+            "color": "#e6eeff"
+          }
+        ]
+      },
+      "narrationTr": "Yani aynı yıldız önce orta boy, sonra dev, sonra minicik olabilir. Ne zaman baktığına bağlı."
     },
     {
       "id": "s77",
@@ -1704,7 +2021,8 @@
       "caption": "Our Sun, again",
       "narration": "Now look at this ordinary-looking Sun again. It never was the ordinary one.",
       "narrationDe": "Nun sieh dir diese Sonne noch einmal an. Gewöhnlich war sie nie.",
-      "seconds": 5.1
+      "seconds": 5.1,
+      "narrationTr": "Şimdi bu sıradan görünen Güneş'e tekrar bak. O hiçbir zaman sıradan olan değildi."
     },
     {
       "id": "s78",
@@ -1719,10 +2037,10 @@
         },
         "sun",
         {
-          "name": "Betelgeuse",
-          "radius": 76300,
+          "name": "Arcturus",
+          "radius": 2769,
           "star": true,
-          "color": "#ff6a3a"
+          "color": "#ff9d4d"
         }
       ],
       "card": {
@@ -1732,7 +2050,8 @@
       },
       "narration": "It is a dot beside the giants, and big beside most of the nearby stars.",
       "narrationDe": "Klein neben Riesen, groß neben den meisten nahen Sternen.",
-      "seconds": 4.84
+      "seconds": 4.84,
+      "narrationTr": "Devlerin yanında bir nokta, yakındaki yıldızların çoğunun yanında ise büyük."
     },
     {
       "id": "s79",
@@ -1741,27 +2060,26 @@
       "body": "sun",
       "narration": "So the Sun is not ordinary. We just can't see the ordinary stars.",
       "narrationDe": "Die Sonne ist nicht gewöhnlich. Die gewöhnlichen sind unsichtbar.",
-      "seconds": 4.46
+      "seconds": 4.46,
+      "view": "limb",
+      "narrationTr": "Yani Güneş sıradan değil. Sadece sıradan yıldızları göremiyoruz."
     },
     {
       "id": "s80",
       "type": "scene3d",
       "shot": "rings",
-      "body": {
-        "name": "Arcturus",
-        "radius": 2769,
-        "star": true,
-        "color": "#ff9d4d"
-      },
-      "limit": 27.6,
+      "body": "sun",
       "card": {
         "title": "HOW BIG CAN A STAR BE?",
-        "text": "Red outline: Betelgeuse",
-        "kind": "CONFIRMED · NASA"
+        "text": "Red outline: Betelgeuse, not to scale",
+        "kind": "ILLUSTRATION"
       },
       "narration": "But one question is still open. Betelgeuse is huge, but is it the largest of them all?",
       "narrationDe": "Eine Frage bleibt offen: Ist Beteigeuze der größte von allen Sternen?",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "limit": 30,
+      "toScale": false,
+      "narrationTr": "Ama bir soru hâlâ açık. Betelgeuse devasa, peki hepsinin en büyüğü mü?"
     },
     {
       "id": "s81",
@@ -1770,7 +2088,8 @@
       "next": "The Largest Star We Know",
       "narration": "What is the largest star we know? We will meet it next time, on Stellarcane.",
       "narrationDe": "Welcher ist der größte bekannte Stern? Nächstes Mal, auf Stellarcane.",
-      "seconds": 5.16
+      "seconds": 5.16,
+      "narrationTr": "Bildiğimiz en büyük yıldız hangisi? Onunla bir dahaki sefere, Stellarcane'de tanışacağız."
     }
   ],
   "shorts": [

@@ -91,3 +91,9 @@ PIA26681 (Sun, SDO) · iss073e0982261, iss073e0982679 (Milky Way from the Space 
 
 - Crowd scenes (s43, s45, s47, s50, s54, s59, s62, s67): 317 dots in the numbers of Table 3 (12 A/F, 18 G, 38 K, 249 M). Positions are random and marked as illustrative.
 - s75 is drawn NOT TO SCALE so that today's Sun stays visible.
+
+## 7. Pictures changed on 23 December 2026 (script unchanged)
+
+- s16, s75: orbits of Mercury 0.387, Venus 0.723, Earth 1 and Mars 1.524 AU are to scale (NASA planetary fact sheets); planets are enlarged.
+- s16b: 2,000 dots; 340 million / 2,000 = 170,000 Suns per dot. s27b: 343 dots = 7³.
+- s28, s61: drawn night sky, not a star map.

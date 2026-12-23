@@ -22,21 +22,38 @@ const VERT = `varying vec3 vP; varying vec3 vN; varying vec3 vV; varying vec2 vU
 void main(){ vP=normalize(position); vUv=uv; vN=normalize(normalMatrix*normal);
 vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`;
 
-const starMaterial = (color: string) =>
-  new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(color) } },
+/** Star types look different: giants boil in a few huge cells, red dwarfs are spotted, hot stars are smooth and white. */
+const lookOf = (radius: number, color: string) => {
+  const c = new THREE.Color(color);
+  if (radius > 1000) return { cells: 2.6, spots: 0, contrast: 1.35 };
+  if (c.b > c.r * 0.8) return { cells: 16, spots: 0, contrast: 0.35 };
+  if (radius < 60) return { cells: 11, spots: 0.95, contrast: 1.1 };
+  return { cells: 13, spots: 0.55, contrast: 0.9 };
+};
+
+const starMaterial = (color: string, radius: number) => {
+  const k = lookOf(radius, color);
+  return new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(color) }, uCells: { value: k.cells }, uSpots: { value: k.spots }, uCon: { value: k.contrast } },
     vertexShader: VERT,
-    fragmentShader: `uniform float uTime; uniform vec3 uColor; varying vec3 vP; varying vec3 vN; varying vec3 vV; ${NOISE}
+    fragmentShader: `uniform float uTime; uniform vec3 uColor; uniform float uCells; uniform float uSpots; uniform float uCon;
+      varying vec3 vP; varying vec3 vN; varying vec3 vV; ${NOISE}
       void main(){
-        float g=fbm(vP*9.0+vec3(0.0,0.0,uTime*0.05)); float c=fbm(vP*30.0+vec3(uTime*0.08));
-        float v=0.55+0.6*g+0.25*c;
-        vec3 col=mix(uColor*vec3(0.85,0.35,0.15), uColor, clamp(v,0.0,1.0));
-        col=mix(col, vec3(1.0,0.96,0.8), smoothstep(0.85,1.15,v));
-        float limb=pow(max(dot(vN,vV),0.0),0.45);
-        gl_FragColor=vec4(col*(0.55+0.6*limb),1.0);
+        vec3 q=vP*uCells; vec3 w=vec3(fbm(q*0.5+uTime*0.03),fbm(q*0.5+7.1),fbm(q*0.5-uTime*0.02+3.3));
+        float g=fbm(q+w*2.2+vec3(0.0,0.0,uTime*0.06)); float fine=n3(vP*uCells*7.0+vec3(uTime*0.25));
+        float fil=1.0-abs(fbm(q*1.4+w*1.6+11.0))*3.2;
+        float v=0.5+uCon*(1.05*g+0.16*fine);
+        vec3 dark=uColor*vec3(0.55,0.2,0.08); vec3 hot=mix(uColor,vec3(1.0,0.95,0.8),0.7);
+        vec3 col=mix(dark,uColor,smoothstep(0.05,0.6,v)); col=mix(col,hot,0.75*smoothstep(0.66,1.15,v)+0.10*uCon*smoothstep(0.7,1.0,fil));
+        float sp=n3(vP*3.1+vec3(4.0,1.0,2.0)); float lat=1.0-smoothstep(0.35,0.75,abs(vP.y));
+        col*=1.0-0.78*uSpots*lat*smoothstep(0.33,0.47,sp+0.10*g);
+        float mu=max(dot(vN,vV),0.0);
+        col*=0.45+0.72*pow(mu,0.5); col+=uColor*0.22*pow(1.0-mu,4.0);
+        gl_FragColor=vec4(col,1.0);
         #include <colorspace_fragment>
       }`,
   });
+};
 
 /** `ratio` = halo radius / body radius. Brightest at the body's edge, fading to nothing at the halo's edge. */
 const haloMaterial = (color: string, ratio: number, power: number, strength: number) =>
@@ -141,7 +158,7 @@ const Body: React.FC<{ body: BodyDef; tex: Record<string, THREE.Texture>; positi
 }) => {
   const frame = useCurrentFrame();
   const r = body.radius;
-  const star = useMemo(() => (body.star ? starMaterial(body.color ?? "#ffb347") : null), [body.star, body.color]);
+  const star = useMemo(() => (body.star ? starMaterial(body.color ?? "#ffb347", body.radius) : null), [body.star, body.color, body.radius]);
   const halo = useMemo(
     () => (body.star ? haloMaterial(body.color ?? "#ffb347", 1.5, 2.4, 0.75) : body.name === "Earth" ? haloMaterial("#5b9bff", 1.07, 1.8, 0.45) : null),
     [body.star, body.color, body.name],
@@ -255,20 +272,217 @@ const Ladder: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   );
 };
 
-/** closeup: one body turning, slow dolly in. */
+/** Loops and wisps of gas at the edge of a star: many faint, uneven strands instead of one solid arch. */
+const Arcs: React.FC<{ r: number; color: string }> = ({ r, color }) => {
+  const frame = useCurrentFrame();
+  const mat = useMemo(() => {
+    const c = new THREE.Color(color).lerp(new THREE.Color("#ff5a20"), 0.45);
+    return new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false });
+  }, [color]);
+  const strands = useMemo(() => {
+    let seed = 4242;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    return [-0.52, -0.2, 0.13, 0.44].flatMap((a, g) =>
+      Array.from({ length: 9 }, () => ({
+        a: a + (rnd() - 0.5) * 0.05,
+        size: r * (0.022 + rnd() * [0.045, 0.02, 0.06, 0.03][g]),
+        wide: 0.55 + rnd() * 0.9,
+        tall: 0.7 + rnd() * 1.1,
+        yaw: (rnd() - 0.5) * 1.5,
+        lean: (rnd() - 0.5) * 0.5,
+        ph: rnd() * 6,
+      })),
+    );
+  }, [r]);
+  return (
+    <>
+      {strands.map((t, i) => (
+        <mesh
+          key={i}
+          material={mat}
+          position={[Math.sin(t.a) * r * 0.992, Math.cos(t.a) * r * 0.992, 0]}
+          rotation={[0, t.yaw, -t.a + t.lean]}
+          scale={[t.wide, t.tall * (1 + 0.1 * Math.sin(frame / 20 + t.ph)), 1]}
+        >
+          <torusGeometry args={[t.size, r * 0.0016, 6, 40, Math.PI]} />
+        </mesh>
+      ))}
+    </>
+  );
+};
+
+/**
+ * closeup: one body. `view` changes the camera completely:
+ * front (whole disc) · limb (glowing horizon) · side (cut off by the frame edge) · surface (gliding low over it) · approach (from a point of light)
+ */
 const Closeup: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
   const frame = useCurrentFrame();
   const b = resolveBody(scene.body ?? "earth");
-  const d = frameDist(b.radius, aspect, 0.75) * interpolate(frame, [0, dur], [1.15, 0.95]);
-  const a = interpolate(frame, [0, dur], [-0.25, 0.25]);
-  const pos = new THREE.Vector3(Math.sin(a) * d, d * 0.12, Math.cos(a) * d);
+  const r = b.radius;
+  const p = frame / dur;
+  const view = scene.view ?? "front";
+  const wide = aspect > 1;
+  const sgn = scene.flip ? -1 : 1;
+  let pos: THREE.Vector3;
+  let target = new THREE.Vector3(0, 0, 0);
+  let glow = 1;
+  if (view === "limb") {
+    const h = r * interpolate(p, [0, 1], [1.12, 1.2]);
+    const x = r * sgn * interpolate(p, [0, 1], [-0.22, 0.22]);
+    pos = new THREE.Vector3(x, h, r * (wide ? 1.75 : 2.5));
+    target = new THREE.Vector3(x * 0.4, h * 0.97, 0);
+    glow = 0.55;
+  } else if (view === "side") {
+    const d = r * interpolate(p, [0, 1], [3.0, 2.6]);
+    pos = wide ? new THREE.Vector3(sgn * r * 1.15, r * 0.15, d) : new THREE.Vector3(sgn * r * 0.2, r * 0.95, d * 1.25);
+    target = wide ? new THREE.Vector3(sgn * r * 1.0, 0, 0) : new THREE.Vector3(0, r * 0.75, 0);
+  } else if (view === "surface") {
+    const a = interpolate(p, [0, 1], [-0.25, 0.25]) * sgn;
+    pos = new THREE.Vector3(Math.sin(a) * r * 1.38, r * 0.25, Math.cos(a) * r * 1.38);
+    target = new THREE.Vector3(Math.sin(a + 0.75 * sgn) * r, r * 0.42, Math.cos(a + 0.75 * sgn) * r);
+    glow = 0;
+  } else if (view === "approach") {
+    const d = Math.exp(interpolate(p, [0, 0.85], [Math.log(r * 150), Math.log(r * 7)], { ...clamp, easing: Easing.out(Easing.cubic) }));
+    pos = new THREE.Vector3(d * 0.1, d * 0.06, d);
+  } else {
+    const d = frameDist(r, aspect, 0.75) * interpolate(p, [0, 1], [1.15, 0.95]);
+    const a = interpolate(p, [0, 1], [-0.25, 0.25]) * sgn;
+    pos = new THREE.Vector3(Math.sin(a) * d, d * 0.12, Math.cos(a) * d);
+  }
   return (
     <>
-      <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
+      <Cam pos={pos} target={target} />
       <ambientLight intensity={0.12} />
       <directionalLight position={[-6, 3, 4]} intensity={2.8} />
       <Stars />
-      <Body body={b} tex={tex} spin={0.004} />
+      <Body body={b} tex={tex} spin={0.004} glow={glow} />
+      {b.star && (view === "limb" || view === "side") ? <Arcs r={r} color={b.color ?? "#ffb347"} /> : null}
+    </>
+  );
+};
+
+const AU = 23481; // Earth radii
+const PLANETS: [string, number, string][] = [["MERCURY", 0.387, "#b9a48c"], ["VENUS", 0.723, "#f0d9a0"], ["EARTH", 1, "#6fb1ff"], ["MARS", 1.524, "#ff7d4f"]];
+
+/** Text that lives in the 3D scene and always faces the camera. */
+const Label3D: React.FC<{ text: string; at: [number, number, number]; h: number; opacity?: number }> = ({ text, at, h, opacity = 1 }) => {
+  const { map, ratio } = useMemo(() => {
+    const c = document.createElement("canvas");
+    const ctx = c.getContext("2d")!;
+    const font = "800 64px Inter, Arial, sans-serif";
+    ctx.font = font;
+    c.width = Math.ceil(ctx.measureText(text).width) + 40;
+    c.height = 90;
+    ctx.font = font;
+    ctx.fillStyle = "white";
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 10;
+    ctx.fillText(text, 20, 66);
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    return { map, ratio: c.width / c.height };
+  }, [text]);
+  return (
+    <sprite position={at} scale={[h * ratio, h, 1]} renderOrder={10}>
+      <spriteMaterial map={map} transparent opacity={opacity} depthTest={false} />
+    </sprite>
+  );
+};
+
+/** engulf: a star swells across the real orbits of the inner planets (orbits and star to scale, planets enlarged). */
+const Engulf: React.FC<ShotProps> = ({ scene, dur, tex, aspect }) => {
+  const frame = useCurrentFrame();
+  const b = resolveBody(scene.body ?? "sun");
+  const from = scene.from ?? 109 * 6;
+  const rad = Math.exp(interpolate(frame, [dur * 0.12, dur * 0.72], [Math.log(from), Math.log(b.radius)], { ...clamp, easing: ease }));
+  const view = Math.max(b.radius * 1.15, AU * 1.65);
+  const d = (view / (Math.tan((FOV / 2) * (Math.PI / 180)) * Math.min(aspect, 1.25))) * interpolate(frame, [0, dur], [1.04, 0.96]);
+  const turn = interpolate(frame, [0, dur], [-0.12, 0.12]);
+  const pos = new THREE.Vector3(Math.sin(turn) * d * 0.7, d * 0.62, Math.cos(turn) * d * 0.7);
+  const lines = useMemo(
+    () => PLANETS.map(([, au]) => new THREE.BufferGeometry().setFromPoints(Array.from({ length: 257 }, (_, i) => new THREE.Vector3(Math.cos((i / 256) * Math.PI * 2) * au * AU, 0, Math.sin((i / 256) * Math.PI * 2) * au * AU)))),
+    [],
+  );
+  return (
+    <>
+      <Cam pos={pos} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.5} />
+      <Stars />
+      <Body body={{ ...b, radius: rad }} tex={tex} spin={0} />
+      {PLANETS.map(([name, au, color], i) => {
+        const ang = 0.5 + i * 1.15 + (frame / 30) * (0.35 / Math.pow(au, 1.5)) * 0.5;
+        const gone = rad > au * AU * 0.97;
+        const x = Math.cos(ang) * au * AU;
+        const z = Math.sin(ang) * au * AU;
+        return (
+          <React.Fragment key={name}>
+            <lineLoop geometry={lines[i]}>
+              <lineBasicMaterial color={gone ? "#ffd0a0" : color} transparent opacity={gone ? 0.25 : 0.85} depthTest={!gone} />
+            </lineLoop>
+            {gone ? null : (
+              <>
+                <mesh position={[x, 0, z]}>
+                  <sphereGeometry args={[view * 0.02, 24, 24]} />
+                  <meshBasicMaterial color={color} />
+                </mesh>
+                <Label3D text={name} at={[x, view * 0.075, z]} h={view * 0.062} />
+              </>
+            )}
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+};
+
+/** fill: a transparent star is filled with many small ones. */
+const Fill: React.FC<ShotProps> = ({ scene, dur, aspect }) => {
+  const frame = useCurrentFrame();
+  const n = scene.count ?? 343;
+  const size = scene.dot ?? 0.06;
+  const mesh = React.useRef<THREE.InstancedMesh>(null);
+  const pts = useMemo(() => {
+    // evenly jittered positions inside the unit sphere, sorted bottom → top so the sphere fills up
+    const out: THREE.Vector3[] = [];
+    const g = Math.cbrt((4 / 3) * Math.PI * Math.pow(1 - size, 3) / n);
+    let seed = 77;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let x = -1; x <= 1; x += g) for (let y = -1; y <= 1; y += g) for (let z = -1; z <= 1; z += g) {
+      const v = new THREE.Vector3(x + (rnd() - 0.5) * g * 0.5, y + (rnd() - 0.5) * g * 0.5, z + (rnd() - 0.5) * g * 0.5);
+      if (v.length() < 1 - size) out.push(v);
+    }
+    return out.sort((a, b) => a.y - b.y).slice(0, n);
+  }, [n, size]);
+  const shell = useMemo(() => shellMaterial(scene.body ? (resolveBody(scene.body).color ?? "#ffb347") : "#ffb347"), [scene.body]);
+  const a = (frame / 30) * 0.22;
+  const d = frameDist(1, aspect, 0.8);
+  const set = (m: THREE.InstancedMesh | null) => {
+    if (!m) return;
+    const o = new THREE.Object3D();
+    const shown = interpolate(frame, [6, dur * 0.72], [0, pts.length], clamp);
+    pts.forEach((p, i) => {
+      const k = Math.min(1, Math.max(0, (shown - i) / (pts.length * 0.05)));
+      o.position.set(p.x, p.y + (1 - k) * 1.6, p.z);
+      o.scale.setScalar(k > 0 ? size * Math.min(1, k * 3) : 0);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  };
+  set(mesh.current);
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(Math.sin(a) * d, d * 0.14, Math.cos(a) * d)} target={new THREE.Vector3(0, 0, 0)} />
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[-4, 6, 5]} intensity={2.4} />
+      <Stars />
+      <instancedMesh ref={(m) => { mesh.current = m; set(m); }} args={[undefined, undefined, pts.length]} frustumCulled={false}>
+        <sphereGeometry args={[1, 18, 18]} />
+        <meshStandardMaterial color={scene.dotColor ?? "#ff5a36"} emissive={scene.dotColor ?? "#ff5a36"} emissiveIntensity={0.45} roughness={0.6} />
+      </instancedMesh>
+      <mesh material={shell}>
+        <sphereGeometry args={[1.02, 96, 64]} />
+      </mesh>
     </>
   );
 };
@@ -452,7 +666,7 @@ const Crowd: React.FC<ShotProps> = ({ scene, dur, aspect }) => {
   );
 };
 
-const SHOTS = { lineup: Lineup, crowd: Crowd,  ladder: Ladder, closeup: Closeup, orbit: Orbit, rings: Rings };
+const SHOTS = { engulf: Engulf, fill: Fill, lineup: Lineup, crowd: Crowd,  ladder: Ladder, closeup: Closeup, orbit: Orbit, rings: Rings };
 
 export const Scene3DView: React.FC<{ scene: Scene3D; dur: number }> = ({ scene, dur }) => {
   const { width, height } = useVideoConfig();

@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Scene3DView } from "./three/Scene3D";
+import { SkyView } from "./scenes/SkyView";
 import { layout } from "./load";
 import { FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
 import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
@@ -34,6 +35,11 @@ const Captions: React.FC<{ captions: Caption[]; offset: number; vertical: boolea
         bottom: vertical ? 420 : 56,
         display: "flex",
         flexWrap: "wrap",
+        width: "fit-content",
+        margin: "0 auto",
+        padding: vertical ? "14px 34px 18px" : "8px 24px 10px",
+        borderRadius: 22,
+        background: "rgba(4,6,15,0.62)", // readable on bright star surfaces too
         justifyContent: "center",
         columnGap: vertical ? 18 : 14,
         fontFamily: FONT,
@@ -75,8 +81,11 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
 const tagFor = (scene: Scene, hasAsset: boolean): string | null => {
   if (scene.type === "scene3d") {
     const toScale = scene.toScale ?? (scene.shot !== "orbit" && scene.shot !== "crowd");
+    if (scene.shot === "engulf") return "3D ANIMATION · ORBITS TO SCALE";
+    if (scene.shot === "fill") return "3D ANIMATION · ILLUSTRATION";
     return toScale ? "3D ANIMATION · TRUE SCALE" : "3D ANIMATION · NOT TO SCALE";
   }
+  if (scene.type === "sky") return "ILLUSTRATION";
   if ((scene.type === "image" || scene.type === "fact") && hasAsset) return "REAL IMAGE · NASA";
   return null;
 };
@@ -138,6 +147,12 @@ const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; ve
       return <ImageView scene={scene} asset={asset} episode={episode} vertical={vertical} dur={dur} />;
     case "fact":
       return <FactView scene={scene} asset={asset} episode={episode} vertical={vertical} dur={dur} />;
+    case "sky":
+      return (
+        <Fade3D>
+          <SkyView scene={scene} vertical={vertical} dur={dur} />
+        </Fade3D>
+      );
     case "outro":
       return <OutroView scene={scene} vertical={vertical} dur={dur} />;
     case "scene3d":
