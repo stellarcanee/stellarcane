@@ -61,10 +61,10 @@ const cut = (src, out, need, grade = "") => {
 
 const text = (d) => `${d.title} ${d.description ?? ""} ${(d.keywords ?? []).join(" ")}`;
 const fromNasaVideo = async (s, need) => {
-  const { v, items } = s.clipId ? { v: "", items: (await get(`${NASA}/search?nasa_id=${encodeURIComponent(s.clipId)}`)).collection.items } : await nasaItems(s.query, "video");
+  const { v, items } = s.clipId && !/^pixabay-/.test(s.clipId) ? { v: "", items: (await get(`${NASA}/search?nasa_id=${encodeURIComponent(s.clipId)}`)).collection.items } : await nasaItems(s.query, "video");
   const list = items
     .map((i) => i.data[0])
-    .filter((d) => s.clipId || (!BLOCK.test(text(d)) && !used.has(d.nasa_id)))
+    .filter((d) => (s.clipId && !/^pixabay-/.test(s.clipId)) || (!BLOCK.test(text(d)) && !used.has(d.nasa_id)))
     .map((d) => ({ d, k: s.clipId ? 1 : score(v, text(d)) + score(v, d.title) }))
     .sort((a, b) => b.k - a.k);
   for (const { d } of list.slice(0, 5)) {
@@ -91,8 +91,8 @@ const askPexels = async (q) => {
     file: v.video_files.filter((x) => x.file_type === "video/mp4" && x.width >= 1920 && x.width <= 2600).sort((x, y) => x.width - y.width)[0]?.link,
   }));
 };
-const askPixabay = async (q) => {
-  const r = await get(`https://pixabay.com/api/videos/?key=${PIXABAY}&q=${encodeURIComponent(q.slice(0, 100))}&video_type=film&safesearch=true&min_width=1920&per_page=40`);
+const askPixabay = async (q, id) => {
+  const r = await get(`https://pixabay.com/api/videos/?key=${PIXABAY}&${id ? `id=${id}` : `q=${encodeURIComponent(q.slice(0, 100))}&video_type=film&safesearch=true&min_width=1920&per_page=40`}`);
   await new Promise((ok) => setTimeout(ok, 700)); // stays below 100 questions a minute
   return (r.hits ?? [])
     .filter((v) => !v.isAiGenerated && !/\bai[ -]?generated|midjourney|generative/i.test(`${v.tags} ${v.pageURL}`))
@@ -103,13 +103,18 @@ const askPixabay = async (q) => {
 };
 const fromStock = async (s, need) => {
   if (!SECRET) return;
-  for (const q of versions(s.query)) {
-    const list = (await (PIXABAY ? askPixabay(q) : askPexels(q))).filter((v) => v.file && v.duration >= need && !used.has(v.id)).slice(0, 12);
+  const fixed = /^pixabay-(\d+)$/.exec(s.clipId ?? "")?.[1]; // "clipId": "pixabay-123" = this very clip, already looked at
+  const wanted = s.query.split("|").map((x) => x.trim());
+  const fits = (v) => Math.max(...wanted.map((w) => score(w, v.words))); // share of the wanted words among the clip's own keywords
+  for (const q of fixed && PIXABAY ? ["", ...versions(s.query)] : versions(s.query)) {
+    const list = (await (PIXABAY ? askPixabay(q, q ? "" : fixed) : askPexels(q)))
+      .filter((v) => v.file && v.duration >= need && !used.has(v.id) && (!q || (fits(v) >= 0.5 && !(s.avoid && new RegExp(s.avoid, "i").test(v.words)))))
+      .slice(0, 12);
     // the first results fit the words best; among them a dark picture suits the film look ("tone": "any" switches this off)
     const rank = list.map((v, i) => {
       let l = 90;
       if (s.tone !== "any" && v.thumb) try { l = luma(v.thumb); } catch { /* keep the default */ }
-      return { v, k: i * 7 - 30 * score(q, v.words) + (s.tone === "any" ? 0 : Math.max(0, l - 70)) };
+      return { v, k: i * 3 - 100 * fits(v) + (s.tone === "any" ? 0 : 0.4 * Math.max(0, l - 70)) };
     }).sort((x, y) => x.k - y.k).slice((s.pick ?? 1) - 1);
     for (const { v } of rank.slice(0, 4)) {
       try {
@@ -128,7 +133,9 @@ const fromStock = async (s, need) => {
 /** A picture chosen by hand: "photo": { "nasaId" } or { "url", "credit", "real", "link", "title" }. */
 const fromPhoto = async (s) => {
   if (!s.photo?.url) return;
-  await save(s.photo.url, `img-${s.id}.jpg`);
+  await save(s.photo.url, `tmp-${s.id}.jpg`);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, `tmp-${s.id}.jpg`), "-vf", "scale='min(3000,iw)':-2", "-q:v", "2", path.join(dir, `img-${s.id}.jpg`)]);
+  await rm(path.join(dir, `tmp-${s.id}.jpg`), { force: true });
   const { url, ...rest } = s.photo;
   return { file: `img-${s.id}.jpg`, nasaId: "photo", ...rest, link: s.photo.link ?? url };
 };

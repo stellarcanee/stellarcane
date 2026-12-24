@@ -60,7 +60,7 @@ export type FilmScene = SceneBase & {
   items?: { label: string; r: number; text?: string; tint?: number }[];
 };
 /** Real footage, found by scripts/find-clips.mjs (NASA first, then Pexels). `fallback` = NASA photo search if no footage fits. */
-export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string; tone?: "any"; pick?: number; photo?: { nasaId?: string; url?: string; credit?: string; real?: string; link?: string; title?: string } };
+export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string; tone?: "any"; pick?: number; avoid?: string; photo?: { nasaId?: string; url?: string; credit?: string; real?: string; link?: string; title?: string } };
 
 export type TitleScene = SceneBase & { type: "title"; text: string; subtitle?: string };
 export type ImageScene = SceneBase & {

@@ -1,0 +1,1430 @@
+[
+ {
+  "scene": "s001",
+  "lang": "en",
+  "score": 1.0,
+  "script": "What would you see, standing next to the largest star we know?",
+  "heard": "What would you see standing next to the largest star we know?"
+ },
+ {
+  "scene": "s002",
+  "lang": "en",
+  "score": 1.0,
+  "script": "A passenger jet would need about a thousand years to fly around it once.",
+  "heard": "A passenger jet would need about a thousand years to fly around it once."
+ },
+ {
+  "scene": "s003",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Put our Sun in front of it, and the Sun all but disappears.",
+  "heard": "Put our sun in front of it and the sun all but disappears."
+ },
+ {
+  "scene": "s004",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Swap the two, and it would swallow every planet out to Jupiter.",
+  "heard": "Swap the two and it would swallow every planet out to Jupiter."
+ },
+ {
+  "scene": "s005",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So why have you never noticed it in the night sky?",
+  "heard": "So, why have you never noticed it in the night sky?"
+ },
+ {
+  "scene": "s006",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Because it hides behind thick clouds of dust, deep inside our own galaxy.",
+  "heard": "because it hides behind thick clouds of dust deep inside our own galaxy."
+ },
+ {
+  "scene": "s007",
+  "lang": "en",
+  "score": 0.96,
+  "script": "Your eyes can't see through that dust. Infrared telescopes can.",
+  "heard": "Your eyes can see through the dust. Infrared telescopes can."
+ },
+ {
+  "scene": "s008",
+  "lang": "en",
+  "score": 0.87,
+  "script": "The light they catch left the star roughly nineteen thousand years ago, during the last ice age.",
+  "heard": "The light they catch left the star roughly 19 ,000 years ago, during the last ice age."
+ },
+ {
+  "scene": "s009",
+  "lang": "en",
+  "score": 0.98,
+  "script": "It has been racing toward us ever since.",
+  "heard": "It has been racing towards us ever since."
+ },
+ {
+  "scene": "s010",
+  "lang": "en",
+  "score": 0.94,
+  "script": "Astronomers call it Stephenson two dash eighteen. And here is the strange part.",
+  "heard": "Astronomers call it Stevenson 2 -18. And here is the strange part."
+ },
+ {
+  "scene": "s011",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Nobody knows exactly how big it is. The estimates differ by hundreds of Suns.",
+  "heard": "Nobody knows exactly how big it is. The estimates differ by hundreds of suns."
+ },
+ {
+  "scene": "s012",
+  "lang": "en",
+  "score": 0.96,
+  "script": "To find the real champion, we must first ask: where does a star even end?",
+  "heard": "To find the real champion, we must first ask, where does the star even end?"
+ },
+ {
+  "scene": "s013",
+  "lang": "en",
+  "score": 0.95,
+  "script": "But first, let's make that size something you can feel.",
+  "heard": "But first, let's make that sigh something you can feel."
+ },
+ {
+  "scene": "s014",
+  "lang": "en",
+  "score": 0.98,
+  "script": "Imagine the Sun as a grain of sand, one millimeter wide.",
+  "heard": "Imagine the sun as a grain of sand, one millimetre wide."
+ },
+ {
+  "scene": "s015",
+  "lang": "en",
+  "score": 1.0,
+  "script": "On that scale, this star would be a ball about as tall as you.",
+  "heard": "On that scale, this star would be a ball about as tall as you."
+ },
+ {
+  "scene": "s016",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And you, on that scale? Far too small for any microscope that uses light.",
+  "heard": "and you, on that scale, far too small for any microscope that uses light."
+ },
+ {
+  "scene": "s017",
+  "lang": "en",
+  "score": 0.97,
+  "script": "Light can circle the Earth more than seven times in one second.",
+  "heard": "Light can circle Earth more than seven times in one second."
+ },
+ {
+  "scene": "s018",
+  "lang": "en",
+  "score": 0.97,
+  "script": "Around this star, one single lap would take it about seven hours.",
+  "heard": "around the star, one single lap would take it about 7 hours."
+ },
+ {
+  "scene": "s019",
+  "lang": "en",
+  "score": 1.0,
+  "script": "You could board a night flight, sleep, and land before the light came back.",
+  "heard": "You could board a night flight, sleep, and land before the light came back."
+ },
+ {
+  "scene": "s020",
+  "lang": "en",
+  "score": 0.86,
+  "script": "So how do you measure something like that, from nineteen thousand light-years away?",
+  "heard": "So, how do you measure something like that from 19 ,000 light years away?"
+ },
+ {
+  "scene": "s021",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Even in most telescopes, a star is just a point of light.",
+  "heard": "Even in most telescopes, a star is just a point of light."
+ },
+ {
+  "scene": "s022",
+  "lang": "en",
+  "score": 0.97,
+  "script": "No disk, no edge, nothing to put a ruler on.",
+  "heard": "No disc, no edge, nothing to put a ruler on."
+ },
+ {
+  "scene": "s023",
+  "lang": "en",
+  "score": 0.99,
+  "script": "So astronomers begin with two clues. The first one is color.",
+  "heard": "So, astronomers begin with two clues. The first one is colour."
+ },
+ {
+  "scene": "s024",
+  "lang": "en",
+  "score": 1.0,
+  "script": "A blue star is hot. A red star is cool, so each patch of it glows more weakly.",
+  "heard": "A blue star is hot, a red star is cool, so each patch of it glows more weakly."
+ },
+ {
+  "scene": "s025",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The second clue is brightness. A cool star that still shines powerfully must be enormous.",
+  "heard": "The second clue is brightness. A cool star that still shines powerfully must be enormous."
+ },
+ {
+  "scene": "s026",
+  "lang": "en",
+  "score": 1.0,
+  "script": "But there is a trap, and it has fooled us before.",
+  "heard": "But there is a trap, and it has fooled us before."
+ },
+ {
+  "scene": "s027",
+  "lang": "en",
+  "score": 1.0,
+  "script": "A candle close to you can look as bright as a lighthouse far away.",
+  "heard": "A candle close to you can look as bright as a lighthouse, far away."
+ },
+ {
+  "scene": "s028",
+  "lang": "en",
+  "score": 1.0,
+  "script": "If you get the distance wrong, you get the size wrong too.",
+  "heard": "If you get the distance wrong, you get the size wrong too."
+ },
+ {
+  "scene": "s029",
+  "lang": "en",
+  "score": 0.85,
+  "script": "That is exactly what happened to a star called UY Scuti.",
+  "heard": "That is exactly what happened to a star called UIScooty."
+ },
+ {
+  "scene": "s030",
+  "lang": "en",
+  "score": 1.0,
+  "script": "For years, videos and articles called it the largest star of all.",
+  "heard": "For years, videos and articles called it the largest star of all."
+ },
+ {
+  "scene": "s031",
+  "lang": "en",
+  "score": 0.86,
+  "script": "In twenty thirteen, it was put at about seventeen hundred times the width of the Sun.",
+  "heard": "In 2 to 13, it was put at about 1700 times the width of the Sun."
+ },
+ {
+  "scene": "s032",
+  "lang": "en",
+  "score": 1.0,
+  "script": "But that number relied on an old, uncertain distance.",
+  "heard": "But that number relied on an old, uncertain distance."
+ },
+ {
+  "scene": "s033",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Then came Gaia, a European spacecraft that mapped more than a billion stars.",
+  "heard": "Then came Gaia, a European spacecraft that mapped more than a billion stars."
+ },
+ {
+  "scene": "s034",
+  "lang": "en",
+  "score": 0.87,
+  "script": "With its data, UY Scuti turned out to be much closer to us.",
+  "heard": "With its data, UIScouti turned out to be much closer to us."
+ },
+ {
+  "scene": "s035",
+  "lang": "en",
+  "score": 0.97,
+  "script": "And closer means smaller. The new estimate is only about nine hundred Suns.",
+  "heard": "And troser means smaller. The new estimate is only about 900 Suns."
+ },
+ {
+  "scene": "s036",
+  "lang": "en",
+  "score": 1.0,
+  "script": "In a single step, the champion had lost almost half of its width.",
+  "heard": "In a single step, the champion had lost almost half of its width."
+ },
+ {
+  "scene": "s037",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The star itself never changed. Only our ruler did.",
+  "heard": "The star itself never changed, only our ruler did."
+ },
+ {
+  "scene": "s038",
+  "lang": "en",
+  "score": 0.99,
+  "script": "Could we skip that trap, and measure a star directly?",
+  "heard": "Could we skip that trap and measure star directly?"
+ },
+ {
+  "scene": "s039",
+  "lang": "en",
+  "score": 1.0,
+  "script": "For a few giants, we can. In Chile, telescopes work together as if they were one.",
+  "heard": "For a few giants we can. In Chile, telescopes work together as if they were one."
+ },
+ {
+  "scene": "s040",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The farther apart they stand, the finer the detail they can see.",
+  "heard": "The farther apart they stand, the finer the detail they can see."
+ },
+ {
+  "scene": "s041",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Together they can see the width of a coin from more than four hundred kilometers away.",
+  "heard": "Together they can see the width of a coin from more than 400 kilometers away."
+ },
+ {
+  "scene": "s042",
+  "lang": "en",
+  "score": 1.0,
+  "script": "They pointed them at VY Canis Majoris, a dying giant wrapped in its own dust.",
+  "heard": "They pointed them at V. Y. Canis Majoris, a dying giant wrapped in its own dust."
+ },
+ {
+  "scene": "s043",
+  "lang": "en",
+  "score": 0.88,
+  "script": "The answer was about fourteen hundred and twenty times as wide as the Sun.",
+  "heard": "The answer was about 1420 times as wide as the sun."
+ },
+ {
+  "scene": "s044",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And this time, the distance was measured as well, by following its motion across the sky.",
+  "heard": "and this time the distance was measured as well by following its motion across the sky."
+ },
+ {
+  "scene": "s045",
+  "lang": "en",
+  "score": 1.0,
+  "script": "That makes it one of the best measured giants we know.",
+  "heard": "That makes it one of the best measured giants we know."
+ },
+ {
+  "scene": "s046",
+  "lang": "en",
+  "score": 1.0,
+  "script": "But why would a star grow this large in the first place?",
+  "heard": "But why would a star grow this large in the first place?"
+ },
+ {
+  "scene": "s047",
+  "lang": "en",
+  "score": 1.0,
+  "script": "It does not begin like this. It is born hot, blue, and far smaller.",
+  "heard": "It does not begin like this. It is born hot, blue and far smaller."
+ },
+ {
+  "scene": "s048",
+  "lang": "en",
+  "score": 1.0,
+  "script": "It holds much more gas than our Sun, and it burns through it at a furious speed.",
+  "heard": "It holds much more gas than our sun, and it burns through it at a furious speed."
+ },
+ {
+  "scene": "s049",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Our Sun can shine for ten billion years. A star like this gets only millions.",
+  "heard": "Our Sun can shine for 10 billion years a star like this gets only millions"
+ },
+ {
+  "scene": "s050",
+  "lang": "en",
+  "score": 1.0,
+  "script": "When these giants were born, the dinosaurs were already long gone.",
+  "heard": "When these giants were born, the dinosaurs were already long gone."
+ },
+ {
+  "scene": "s051",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Then the hydrogen in its core runs out, and the core shrinks and heats up.",
+  "heard": "then the hydrogen in its core runs out and the core shrinks and heats up."
+ },
+ {
+  "scene": "s052",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The outer layers do the opposite. They swell, cool down, and turn red.",
+  "heard": "The outer layers do the opposite. They swell, cool down and turn red."
+ },
+ {
+  "scene": "s053",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So the giant you see is not extra matter. It is the same star, stretched almost to nothing.",
+  "heard": "so the giant you see is not extra matter. It is the same star, stretched almost to nothing."
+ },
+ {
+  "scene": "s054",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Now back to our record holder. How solid is its crown?",
+  "heard": "Now back to our record holder. How solid is its crown?"
+ },
+ {
+  "scene": "s055",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Every size you have heard for it was calculated, not seen.",
+  "heard": "Every size you have heard for it was calculated, not seen."
+ },
+ {
+  "scene": "s056",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Its distance was borrowed from a cluster of stars that lies close by in the sky.",
+  "heard": "Its distance was borrowed from a cluster of stars that lies close by in the sky."
+ },
+ {
+  "scene": "s057",
+  "lang": "en",
+  "score": 1.0,
+  "script": "But the star does not move quite like the others. It may not belong to them.",
+  "heard": "But the star does not move quite like the others. It may not belong to them."
+ },
+ {
+  "scene": "s058",
+  "lang": "en",
+  "score": 1.0,
+  "script": "If it is closer, it shrinks. If it is farther away, it grows.",
+  "heard": "If it is closer it shrinks. If it is farther away it grows."
+ },
+ {
+  "scene": "s059",
+  "lang": "en",
+  "score": 0.84,
+  "script": "One study gave more than two thousand Suns. In twenty twenty-six, a new one gave about eighteen hundred.",
+  "heard": "One study gave more than 2000 sons. In 2026, a new one gave about 1800."
+ },
+ {
+  "scene": "s060",
+  "lang": "en",
+  "score": 0.91,
+  "script": "And there is another problem. Our theories say stars should stop growing at around fifteen hundred.",
+  "heard": "And there is another problem. Our theories say stars should stop growing at around 1500."
+ },
+ {
+  "scene": "s061",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Beyond that, a star can hardly hold on to its own gas.",
+  "heard": "Beyond that, a star can hardly hold on to its own gas."
+ },
+ {
+  "scene": "s062",
+  "lang": "en",
+  "score": 0.99,
+  "script": "Light from inside pushes the gas outward, while gravity slowly loses its grip.",
+  "heard": "light from inside pushes the gas outward while gravity slowly looses its grip."
+ },
+ {
+  "scene": "s063",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So either this star breaks the rules, or our estimate is still too large.",
+  "heard": "So either this star breaks the rules or our estimate is still too large."
+ },
+ {
+  "scene": "s064",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And it has a rival, in another galaxy.",
+  "heard": "and it has a rival in another galaxy."
+ },
+ {
+  "scene": "s065",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Beside the Milky Way floats a small companion, the Large Magellanic Cloud.",
+  "heard": "Beside the Milky Way floats a small companion, the Large Magellanic Cloud."
+ },
+ {
+  "scene": "s066",
+  "lang": "en",
+  "score": 1.0,
+  "script": "From the southern half of the Earth, you can see it with your own eyes, like a torn piece of cloud.",
+  "heard": "From the southern half of the Earth, you can see it with your own eyes, like a torn piece of cloud."
+ },
+ {
+  "scene": "s067",
+  "lang": "en",
+  "score": 1.0,
+  "script": "In there lives a star with a plain name: W O H G sixty-four.",
+  "heard": "In there lives a star with a plain name, WOHG64."
+ },
+ {
+  "scene": "s068",
+  "lang": "en",
+  "score": 0.81,
+  "script": "Its light travels for about a hundred and sixty thousand years to reach us.",
+  "heard": "Its light travels for about 160 ,000 years to reach us."
+ },
+ {
+  "scene": "s069",
+  "lang": "en",
+  "score": 1.0,
+  "script": "That sounds worse than nineteen thousand. But for measuring, it is actually better.",
+  "heard": "that sounds worse than 19000. But for measuring, it is actually better."
+ },
+ {
+  "scene": "s070",
+  "lang": "en",
+  "score": 1.0,
+  "script": "We know the distance to that whole galaxy very well, so there is no trap.",
+  "heard": "We know the distance to that whole galaxy very well, so there is no trap."
+ },
+ {
+  "scene": "s071",
+  "lang": "en",
+  "score": 1.0,
+  "script": "When it left, Neanderthals still walked across Europe.",
+  "heard": "When it left, Neanderthals still walked across Europe."
+ },
+ {
+  "scene": "s072",
+  "lang": "en",
+  "score": 0.98,
+  "script": "One careful study puts it at about fifteen hundred and forty Suns.",
+  "heard": "One careful study puts it at about fifteen hundred and forty sons."
+ },
+ {
+  "scene": "s073",
+  "lang": "en",
+  "score": 0.94,
+  "script": "And in twenty twenty-four, something remarkable was published.",
+  "heard": "and in duty 24, something remarkable was published."
+ },
+ {
+  "scene": "s074",
+  "lang": "en",
+  "score": 1.0,
+  "script": "This is it. The first close-up image of a star outside our galaxy.",
+  "heard": "This is it, the first close -up image of a star outside our galaxy."
+ },
+ {
+  "scene": "s075",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The glowing egg is not the star itself. It is a cocoon of gas and dust around it.",
+  "heard": "The glowing egg is not the star itself, it is a cocoon of gas and dust around it."
+ },
+ {
+  "scene": "s076",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The star had faded, and some astronomers thought its final act had begun.",
+  "heard": "The star had faded and some astronomers thought its final act had begun."
+ },
+ {
+  "scene": "s077",
+  "lang": "en",
+  "score": 0.96,
+  "script": "But in twenty twenty-six, new observations found it is still a red supergiant. For now.",
+  "heard": "But in 2d26 new observations found it is still a red supergiant. For now"
+ },
+ {
+  "scene": "s078",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So which one is the largest? Remember our question: where does a star end?",
+  "heard": "So which one is the largest? Remember our question. Where does a star end?"
+ },
+ {
+  "scene": "s079",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Our Sun seems to have a sharp edge. These giants do not.",
+  "heard": "our Sun seems to have a sharp edge these Giants do not"
+ },
+ {
+  "scene": "s080",
+  "lang": "en",
+  "score": 1.0,
+  "script": "They fade outward, like fog over a lake in the morning.",
+  "heard": "They fade outward like fog over a lake in the morning."
+ },
+ {
+  "scene": "s081",
+  "lang": "en",
+  "score": 0.99,
+  "script": "Near the visible surface, their gas is about a million times thinner than the air you breathe.",
+  "heard": "Near the visible surface, the gas is about a million times thinner than the air you breathe."
+ },
+ {
+  "scene": "s082",
+  "lang": "en",
+  "score": 1.0,
+  "script": "You could fly into such a star, and never notice the moment you entered it.",
+  "heard": "You could fly into such a star and never notice the moment you entered it."
+ },
+ {
+  "scene": "s083",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So the edge we draw is a choice. It is simply where the gas becomes too thick to see through.",
+  "heard": "So the edge we draw is a choice. It is simply where the gas becomes too thick to see through."
+ },
+ {
+  "scene": "s084",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And the surface never rests. On one red giant, astronomers watched it boil.",
+  "heard": "and the surface never rests. On one red giant, astronomers watched it boil."
+ },
+ {
+  "scene": "s085",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Each bubble was about seventy-five times the size of our Sun.",
+  "heard": "Each bubble was about 75 times the size of our sun."
+ },
+ {
+  "scene": "s086",
+  "lang": "en",
+  "score": 1.0,
+  "script": "On the Sun, bubbles like that are only about as wide as Texas.",
+  "heard": "On the sun, bubbles like that are only about as wide as Texas."
+ },
+ {
+  "scene": "s087",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Then look at a star you can find yourself tonight. The orange one in Orion: Betelgeuse.",
+  "heard": "Then look at a star. You can find yourself tonight. The orange one in Orion. Beetlejuice."
+ },
+ {
+  "scene": "s088",
+  "lang": "en",
+  "score": 0.87,
+  "script": "In twenty nineteen, it threw a piece of its surface into space.",
+  "heard": "In 2019, it threw a piece of its surface into space."
+ },
+ {
+  "scene": "s089",
+  "lang": "en",
+  "score": 1.0,
+  "script": "The gas cooled into dust, and Betelgeuse grew dark in front of our eyes.",
+  "heard": "The gas cooled into dust, and Beetlejuice grew dark in front of our eyes."
+ },
+ {
+  "scene": "s090",
+  "lang": "en",
+  "score": 1.0,
+  "script": "For weeks, anyone who looked up could see that Orion had changed.",
+  "heard": "For weeks, anyone who looked up could see that Orion had changed."
+ },
+ {
+  "scene": "s091",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Now change the light you look at. In ultraviolet, Betelgeuse looks about two and a half times as wide.",
+  "heard": "Now change the light you look at. In ultraviolet, Betelgeuse looks about two and a half times as wide."
+ },
+ {
+  "scene": "s092",
+  "lang": "en",
+  "score": 1.0,
+  "script": "It is the same star. Only your eyes are different.",
+  "heard": "It is the same star, only your eyes are different."
+ },
+ {
+  "scene": "s093",
+  "lang": "en",
+  "score": 1.0,
+  "script": "A record needs a finish line. And stars do not have one.",
+  "heard": "A record needs a finish line, and stars do not have one."
+ },
+ {
+  "scene": "s094",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So here is the honest answer.",
+  "heard": "So here is the honest answer."
+ },
+ {
+  "scene": "s095",
+  "lang": "en",
+  "score": 0.95,
+  "script": "The largest number belongs to Stephenson two dash eighteen. But it is the shakiest one.",
+  "heard": "The largest number belongs to Stevenson, 2 -18, but it is the shakiest one."
+ },
+ {
+  "scene": "s096",
+  "lang": "en",
+  "score": 0.99,
+  "script": "W O H G sixty-four stands on firmer ground, and VY Canis Majoris on the firmest.",
+  "heard": "WH -G64 stands on firmer ground and VY -Canis Majoris on the firmest."
+ },
+ {
+  "scene": "s097",
+  "lang": "en",
+  "score": 1.0,
+  "script": "And one better distance could change the order again.",
+  "heard": "and one better distance could change the order again."
+ },
+ {
+  "scene": "s098",
+  "lang": "en",
+  "score": 1.0,
+  "script": "That is not a failure. That is what it looks like when we are still discovering.",
+  "heard": "that is not a failure. That is what it looks like when we are still discovering."
+ },
+ {
+  "scene": "s099",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Maybe the largest star of all is still hiding in the dust, without a name.",
+  "heard": "Maybe the largest star of all is still hiding in the dust without a name"
+ },
+ {
+  "scene": "s100",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Tonight, look up at that orange point in Orion. It has no edge, and it is still moving.",
+  "heard": "Tonight look up at that orange point in Orion it has no edge and it is still moving"
+ },
+ {
+  "scene": "s101",
+  "lang": "en",
+  "score": 1.0,
+  "script": "One day, it will do what every one of these giants must do.",
+  "heard": "One day, it will do what every one of these giants must do."
+ },
+ {
+  "scene": "s102",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Its core will collapse in less than a second. What happens next is our next story, on Stellarcane.",
+  "heard": "Its core will collapse in less than a second. What happens next is our next story on Stellar Cane."
+ },
+ {
+  "scene": "s001",
+  "lang": "de",
+  "score": 0.97,
+  "script": "Was würdest du neben dem größten Stern sehen, den wir kennen?",
+  "heard": "Das würdest du neben dem größte Stern sehen, den wir kennen."
+ },
+ {
+  "scene": "s002",
+  "lang": "de",
+  "score": 0.95,
+  "script": "Ein Flugzeug bräuchte etwa tausend Jahre für eine einzige Runde.",
+  "heard": "Ein Flugzeug bräuchte etwa 1000 Jahre für eine einzige Hunde."
+ },
+ {
+  "scene": "s003",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Stell unsere Sonne davor, und sie verschwindet fast völlig.",
+  "heard": "Stell unsere Sonne davor, und sie verschwindet fast völlig."
+ },
+ {
+  "scene": "s004",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Tausche beide, und er verschluckt alle Planeten bis zum Jupiter.",
+  "heard": "Tausche beide und er verschluckt alle Planeten bis zum Jupiter."
+ },
+ {
+  "scene": "s005",
+  "lang": "de",
+  "score": 0.97,
+  "script": "Warum ist er dir dann nie am Himmel aufgefallen?",
+  "heard": "Warum ist er dir dann nie im Himmel aufgefallen?"
+ },
+ {
+  "scene": "s006",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie.",
+  "heard": "weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie."
+ },
+ {
+  "scene": "s007",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Deine Augen sehen nicht durch den Staub. Infrarotteleskope schon.",
+  "heard": "Deine Augen sehen nicht durch den Staub. Infraroteleskope schon."
+ },
+ {
+  "scene": "s008",
+  "lang": "de",
+  "score": 0.88,
+  "script": "Ihr Licht verließ den Stern vor rund neunzehntausend Jahren, in der letzten Eiszeit.",
+  "heard": "Ihr Licht verließ den Stern vor rund 19 .000 Jahren, in der letzten Eiszeit."
+ },
+ {
+  "scene": "s009",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Seitdem rast es auf uns zu.",
+  "heard": "Seitdem rast es auf uns zu."
+ },
+ {
+  "scene": "s010",
+  "lang": "de",
+  "score": 0.92,
+  "script": "Astronomen nennen ihn Stephenson zwei achtzehn. Und jetzt wird es seltsam.",
+  "heard": "Astronomen nennen ihn Stevenson 218. Und jetzt wird es seltsam."
+ },
+ {
+  "scene": "s011",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Niemand weiß genau, wie groß er ist. Die Werte liegen Hunderte Sonnen auseinander.",
+  "heard": "Niemand weiß genau wie groß er ist. Die Werte liegen hunderte Sonnen auseinander."
+ },
+ {
+  "scene": "s012",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Um den wahren Rekordhalter zu finden, fragen wir zuerst: Wo endet ein Stern?",
+  "heard": "Um den wahren Rekordhalter zu finden, fragen wir zuerst, wo endet ein Stern?"
+ },
+ {
+  "scene": "s013",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Aber machen wir diese Größe erst einmal fühlbar.",
+  "heard": "Aber machen wir diese Größe erst einmal fühlbar."
+ },
+ {
+  "scene": "s014",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Stell dir die Sonne als Sandkorn vor, einen Millimeter breit.",
+  "heard": "Stell dir die Sonne als Sandkorn vor, einen Millimeter breit."
+ },
+ {
+  "scene": "s015",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Dann wäre dieser Stern eine Kugel, etwa so groß wie du.",
+  "heard": "dann wäre dieser Stern eine Kugel etwa so groß wie du."
+ },
+ {
+  "scene": "s016",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Und du selbst? Viel zu klein für jedes Lichtmikroskop der Welt.",
+  "heard": "und du selbst viel zu klein für jedes Lichtmikroskop der Welt."
+ },
+ {
+  "scene": "s017",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Licht umrundet die Erde mehr als siebenmal in einer Sekunde.",
+  "heard": "Licht umrundet die Erde mehr als sieben Mal in einer Sekunde."
+ },
+ {
+  "scene": "s018",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Für eine einzige Runde um diesen Stern braucht es rund sieben Stunden.",
+  "heard": "Für eine einzige Runde um diesen Stern braucht es rund sieben Stunden."
+ },
+ {
+  "scene": "s019",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Du könntest nachts fliegen, schlafen und landen, bevor es zurück ist.",
+  "heard": "Du könntest nachts fliegen, schlafen und landen, bevor es zurück ist."
+ },
+ {
+  "scene": "s020",
+  "lang": "de",
+  "score": 0.85,
+  "script": "Wie misst man so etwas aus neunzehntausend Lichtjahren Entfernung?",
+  "heard": "Wie misst man so etwas aus 19 .000 Lichtjahren Entfernung?"
+ },
+ {
+  "scene": "s021",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Selbst in den meisten Teleskopen ist ein Stern nur ein Punkt.",
+  "heard": "Selbst in den meisten Teleskopen ist ein Stern nur ein Punkt."
+ },
+ {
+  "scene": "s022",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Keine Scheibe, kein Rand, nichts zum Messen.",
+  "heard": "Keine Scheibe, kein Rand, nichts zu messen."
+ },
+ {
+  "scene": "s023",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Also beginnen Astronomen mit zwei Hinweisen. Der erste ist die Farbe.",
+  "heard": "Also beginnen Astronomen mit zwei Hinweisen. Der erste ist die Farbe."
+ },
+ {
+  "scene": "s024",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Blaue Sterne sind heiß. Rote sind kühler, jedes Stück leuchtet schwächer.",
+  "heard": "Blaue Sterne sind heiß, rote sind kühler, jedes Stück leuchtet schwächer."
+ },
+ {
+  "scene": "s025",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Der zweite ist die Helligkeit. Ein kühler Stern, der stark leuchtet, muss riesig sein.",
+  "heard": "Der zweite ist die Helligkeit. Ein kühner Stern, der stark leuchtet, muss riesig sein."
+ },
+ {
+  "scene": "s026",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Aber es gibt eine Falle, und wir sind schon hineingetappt.",
+  "heard": "Aber es gibt eine Falle, und wir sind schon hineingetappt."
+ },
+ {
+  "scene": "s027",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Eine nahe Kerze kann so hell wirken wie ein ferner Leuchtturm.",
+  "heard": "Eine Nahe Kerze kann so hell wirken wie ein ferner Leuchtturm."
+ },
+ {
+  "scene": "s028",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Stimmt die Entfernung nicht, stimmt auch die Größe nicht.",
+  "heard": "Stimmt die Entfernung nicht? Stimmt auch die Größe nicht?"
+ },
+ {
+  "scene": "s029",
+  "lang": "de",
+  "score": 0.95,
+  "script": "Genau das passierte mit einem Stern namens UY Scuti.",
+  "heard": "Genau das passierte mit einem Stern namens Ushguti."
+ },
+ {
+  "scene": "s030",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Jahrelang nannten ihn Videos und Artikel den größten Stern.",
+  "heard": "Jahrelang nannten ihn Videos und Artikel den größten Stern."
+ },
+ {
+  "scene": "s031",
+  "lang": "de",
+  "score": 0.92,
+  "script": "Zweitausenddreizehn schätzte man ihn auf etwa siebzehnhundert Sonnenbreiten.",
+  "heard": "2013 schätzte man ihn auf etwa 1700 Sonnenbreiten."
+ },
+ {
+  "scene": "s032",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Doch diese Zahl beruhte auf einer alten, unsicheren Distanz.",
+  "heard": "Doch diese Zahl beruhte auf einer alten, unsicheren Distanz."
+ },
+ {
+  "scene": "s033",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Dann kam Gaia, eine Sonde aus Europa, und kartierte über eine Milliarde Sterne.",
+  "heard": "Dann kam Gaia, eine Sonder aus Europa, und kartierte über eine Milliarde Sterne."
+ },
+ {
+  "scene": "s034",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Mit ihren Daten rückte UY Scuti viel näher an uns heran.",
+  "heard": "Mit ihren Daten rückte OU Scuti viel näher an uns heran."
+ },
+ {
+  "scene": "s035",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Und näher heißt kleiner. Heute schätzt man nur noch rund neunhundert Sonnen.",
+  "heard": "Und näher heißt kleiner. Heute schätzt man nur noch rund 900 Sonnen."
+ },
+ {
+  "scene": "s036",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Auf einen Schlag verlor der Champion fast die Hälfte seiner Breite.",
+  "heard": "Auf einen Schlag verlor der Champion fast die Hälfte seiner Breite."
+ },
+ {
+  "scene": "s037",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Der Stern blieb gleich. Nur unser Maßstab nicht.",
+  "heard": "Der Stern blieb gleich, nur unser Maßstab nicht."
+ },
+ {
+  "scene": "s038",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Können wir die Falle umgehen und direkt messen?",
+  "heard": "Können wir die Falle umgehen und direkt messen?"
+ },
+ {
+  "scene": "s039",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Bei wenigen Riesen ja. In Chile arbeiten Teleskope zusammen wie ein einziges.",
+  "heard": "Bei wenigen Riesen, ja. In Chile arbeiten Teleskope zusammen wie ein einziges."
+ },
+ {
+  "scene": "s040",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Je weiter sie auseinanderstehen, desto feiner sehen sie.",
+  "heard": "Je weiter sie auseinanderstehen, desto feiner sehen sie."
+ },
+ {
+  "scene": "s041",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Zusammen erkennen sie die Breite einer Münze aus über vierhundert Kilometern.",
+  "heard": "Zusammen erkennen Sie die Breite einer Münze aus über 400 Kilometern."
+ },
+ {
+  "scene": "s042",
+  "lang": "de",
+  "score": 0.95,
+  "script": "Sie blickten auf VY Canis Majoris, einen sterbenden Riesen in seinem Staub.",
+  "heard": "Sie blickten auf Hykanis Majoris, einen sterbenden Riesen in seinem Staut."
+ },
+ {
+  "scene": "s043",
+  "lang": "de",
+  "score": 0.89,
+  "script": "Das Ergebnis: etwa vierzehnhundertzwanzigmal so breit wie die Sonne.",
+  "heard": "Das Ergebnis etwa 1420 mal so breit wie die Sonne."
+ },
+ {
+  "scene": "s044",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Auch die Entfernung wurde gemessen, anhand seiner Bewegung am Himmel.",
+  "heard": "Auch die Entfernung wurde gemessen anhand seiner Bewegung am Himmel."
+ },
+ {
+  "scene": "s045",
+  "lang": "de",
+  "score": 1.0,
+  "script": "So ist er einer der am besten vermessenen Riesen.",
+  "heard": "so ist er einer der am besten vermessenen Riesen."
+ },
+ {
+  "scene": "s046",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Aber warum wird ein Stern überhaupt so groß?",
+  "heard": "Aber warum wird ein Stern überhaupt so groß?"
+ },
+ {
+  "scene": "s047",
+  "lang": "de",
+  "score": 1.0,
+  "script": "So beginnt er nicht. Er wird heiß, blau und viel kleiner geboren.",
+  "heard": "So beginnt er nicht. Er wird heiß, blau und viel kleiner geboren."
+ },
+ {
+  "scene": "s048",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Er hat viel mehr Gas als unsere Sonne und verbrennt es rasend schnell.",
+  "heard": "Er hat viel mehr Gas als unsere Sonne und verbrennt es hasend schnell."
+ },
+ {
+  "scene": "s049",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Unsere Sonne leuchtet zehn Milliarden Jahre. So ein Stern nur Millionen.",
+  "heard": "Unsere Sonne leuchtet 10 Milliarden Jahre. So ein Stern nur Millionen."
+ },
+ {
+  "scene": "s050",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Als diese Riesen entstanden, waren die Dinosaurier längst fort.",
+  "heard": "Als dieser Riesen entstanden, waren die Dinosaurier längst fort."
+ },
+ {
+  "scene": "s051",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Dann geht im Kern der Wasserstoff aus. Der Kern schrumpft und wird heißer.",
+  "heard": "Dann geht im Kern der Wasserstoff aus. Der Kern schrumpft und wird heißer."
+ },
+ {
+  "scene": "s052",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Die Hülle tut das Gegenteil. Sie schwillt an, kühlt ab und wird rot.",
+  "heard": "Die Hülle tut das Gegenteil, sie schillt an, kühlt ab und wird rot."
+ },
+ {
+  "scene": "s053",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Der Riese ist also nicht mehr Materie. Es ist derselbe Stern, fast ins Nichts gedehnt.",
+  "heard": "Riese ist also nicht mehr Materie, es ist derselbe Stern, fast ins Nichts gedehnt."
+ },
+ {
+  "scene": "s054",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Zurück zum Rekordhalter. Wie fest sitzt seine Krone?",
+  "heard": "Zurück zum Rekordhalter. Wie fest sitzt seine Krone?"
+ },
+ {
+  "scene": "s055",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Jede Größe, die du kennst, wurde berechnet, nicht gesehen.",
+  "heard": "Jede Größe, die du kennst, wurde berechnet nicht gesehen."
+ },
+ {
+  "scene": "s056",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Seine Entfernung stammt von einem Sternhaufen gleich daneben am Himmel.",
+  "heard": "Seine Entfernung stammt von einem Sternhaufen gleich daneben am Himmel."
+ },
+ {
+  "scene": "s057",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Doch er bewegt sich anders als die anderen. Vielleicht gehört er nicht dazu.",
+  "heard": "Doch er bewegt sich anders als die anderen. Vielleicht gehört er nicht dazu."
+ },
+ {
+  "scene": "s058",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Ist er näher, schrumpft er. Ist er ferner, wächst er.",
+  "heard": "Ist er näher, schrumpft er. Ist er ferner, wächst er."
+ },
+ {
+  "scene": "s059",
+  "lang": "de",
+  "score": 0.92,
+  "script": "Eine Studie nannte über zweitausend Sonnen. Zweitausendsechsundzwanzig waren es rund achtzehnhundert.",
+  "heard": "Eine Studie nannte über 2000 Sonnen. 2026 waren es rund 1800."
+ },
+ {
+  "scene": "s060",
+  "lang": "de",
+  "score": 0.9,
+  "script": "Und noch ein Problem: Laut Theorie ist bei rund fünfzehnhundert Sonnen Schluss.",
+  "heard": "Und noch ein Problem. Laut Theorie ist bei rund 1500 Sonnen Schluss."
+ },
+ {
+  "scene": "s061",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Darüber kann ein Stern sein Gas kaum noch halten.",
+  "heard": "Darüber kann ein Stern seinen Gas kaum noch halten."
+ },
+ {
+  "scene": "s062",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Licht von innen drückt das Gas hinaus, die Schwerkraft verliert den Halt.",
+  "heard": "Licht von innen drückt das Gas hinaus, die Schwerkraft verliert den Halt."
+ },
+ {
+  "scene": "s063",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Entweder bricht er die Regeln, oder unser Wert ist noch zu groß.",
+  "heard": "Entweder bricht er die Regeln oder unser Wert ist noch zu groß."
+ },
+ {
+  "scene": "s064",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Und er hat einen Rivalen, in einer anderen Galaxie.",
+  "heard": "und er hat einen Rivalen in einer anderen Galaxie."
+ },
+ {
+  "scene": "s065",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Neben der Milchstraße schwebt ein kleiner Begleiter: die Große Magellansche Wolke.",
+  "heard": "Neben der Milchstrasse schwebt ein kleiner Begleiter, die große Magellansche Wolke."
+ },
+ {
+  "scene": "s066",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Auf der Südhalbkugel siehst du sie mit bloßem Auge, wie ein abgerissenes Stück Wolke.",
+  "heard": "Auf der Südhalbkugel siehst du sie mit bloßem Auge wie ein abgewissenes Stück Wolke."
+ },
+ {
+  "scene": "s067",
+  "lang": "de",
+  "score": 0.96,
+  "script": "Dort lebt ein Stern mit schlichtem Namen: W O H G vierundsechzig.",
+  "heard": "Dort lebt ein Stern mit schlichtem Namen Wo 'ohak64."
+ },
+ {
+  "scene": "s068",
+  "lang": "de",
+  "score": 0.82,
+  "script": "Sein Licht reist etwa hundertsechzigtausend Jahre bis zu uns.",
+  "heard": "Sein Licht reist etwa 160 .000 Jahre bis zu uns."
+ },
+ {
+  "scene": "s069",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Das klingt schlimmer als neunzehntausend. Zum Messen ist es aber besser.",
+  "heard": "Das klingt schlimmer als neunzehntausend. Zum messen ist es aber besser."
+ },
+ {
+  "scene": "s070",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Die Entfernung dieser Galaxie kennen wir sehr gut. Keine Falle also.",
+  "heard": "Der Entfernung dieser Galaxie kennen wir sehr gut. Keine Falle also."
+ },
+ {
+  "scene": "s071",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Als es aufbrach, lebten in Europa noch Neandertaler.",
+  "heard": "Als es aufbrach, lebten in Europa noch Neandertaler."
+ },
+ {
+  "scene": "s072",
+  "lang": "de",
+  "score": 0.89,
+  "script": "Eine sorgfältige Studie nennt etwa fünfzehnhundertvierzig Sonnen.",
+  "heard": "Eine sorgfältige Studie nennt etwa 1540 Sonnen."
+ },
+ {
+  "scene": "s073",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Zweitausendvierundzwanzig erschien dann etwas Besonderes.",
+  "heard": "2024 erschien dann etwas Besonderes."
+ },
+ {
+  "scene": "s074",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Das hier. Die erste Nahaufnahme eines Sterns außerhalb unserer Galaxie.",
+  "heard": "Das hier. Die erste Nahaufnahme eines Sterns außerhalb unserer Galaxie."
+ },
+ {
+  "scene": "s075",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Das leuchtende Ei ist nicht der Stern. Es ist seine Hülle aus Gas und Staub.",
+  "heard": "Das leuchtende Ei ist nicht der Stern. Es ist seine Hülle aus Gas und Staub."
+ },
+ {
+  "scene": "s076",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Er war schwächer geworden. Manche hielten es für seinen letzten Akt.",
+  "heard": "Er war schwächer geworden. Manche hielten es für seinen letzten Akt."
+ },
+ {
+  "scene": "s077",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Doch zweitausendsechsundzwanzig zeigte sich: Er ist noch ein Roter Überriese. Vorerst.",
+  "heard": "Doch 2026 zeigte sich, er ist noch ein roter Überwiese, vor er ist."
+ },
+ {
+  "scene": "s078",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Welcher ist nun der größte? Denk an unsere Frage: Wo endet ein Stern?",
+  "heard": "Welcher ist nun der Größte? Denk an unsere Frage, wo endet ein Stern?"
+ },
+ {
+  "scene": "s079",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Unsere Sonne scheint einen scharfen Rand zu haben. Diese nicht.",
+  "heard": "Unsere Sonne scheint einen scharfen Hand zu haben, diese nicht."
+ },
+ {
+  "scene": "s080",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Sie verblassen nach außen, wie Nebel über einem See.",
+  "heard": "Sie verblassen nach außen wie Nebel über einem See."
+ },
+ {
+  "scene": "s081",
+  "lang": "de",
+  "score": 1.0,
+  "script": "An der sichtbaren Oberfläche ist ihr Gas rund eine Million Mal dünner als unsere Luft.",
+  "heard": "An der sichtbaren Oberfläche ist Ihr Gas rund eine Million Mal dünner als unsere Luft."
+ },
+ {
+  "scene": "s082",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Du könntest hineinfliegen und würdest den Moment nicht bemerken.",
+  "heard": "Du könntest hineinfliegen und würdest den Moment nicht bemerken."
+ },
+ {
+  "scene": "s083",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Der Rand ist also eine Wahl: dort, wo das Gas zu dicht wird, um hindurchzusehen.",
+  "heard": "Der Rand ist also eine Wahl dort, wo das Gas zu dicht wird, um hindurch zu sehen."
+ },
+ {
+  "scene": "s084",
+  "lang": "de",
+  "score": 0.97,
+  "script": "Und die Oberfläche ruht nie. Bei einem Roten Riesen sah man sie brodeln.",
+  "heard": "Und die Oberfläche hoht nie. Bei einem roten Riesen sah man sie brodeln."
+ },
+ {
+  "scene": "s085",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Jede Blase war etwa fünfundsiebzigmal so groß wie die Sonne.",
+  "heard": "Jede Blase war etwa 75 mal so groß wie die Sonne."
+ },
+ {
+  "scene": "s086",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Auf der Sonne sind solche Blasen nur etwa so breit wie Texas.",
+  "heard": "Auf der Sonne sind solche Blasen nur etwa so breit wie Texas."
+ },
+ {
+  "scene": "s087",
+  "lang": "de",
+  "score": 0.88,
+  "script": "Such heute Nacht selbst einen Stern: den orangen im Orion, Beteigeuze.",
+  "heard": "Such heute Nacht selbst einen Stern, Den Orangen im Orion, beteil Geutze."
+ },
+ {
+  "scene": "s088",
+  "lang": "de",
+  "score": 0.99,
+  "script": "Zweitausendneunzehn schleuderte er ein Stück seiner Oberfläche ins All.",
+  "heard": "2019 schleuderte er ein Stück seine Oberfläche ins All."
+ },
+ {
+  "scene": "s089",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Das Gas wurde zu Staub, und Beteigeuze verdunkelte sich vor unseren Augen.",
+  "heard": "Das Gas wurde zu staub und Beteigeuze verdunkelte sich vor unseren Augen."
+ },
+ {
+  "scene": "s090",
+  "lang": "de",
+  "score": 0.96,
+  "script": "Wochenlang konnte jeder sehen, dass sich Orion verändert hatte.",
+  "heard": "Wochenlang konnte jeder sehen, dass sich Oveon verändert hatte."
+ },
+ {
+  "scene": "s091",
+  "lang": "de",
+  "score": 0.86,
+  "script": "Nun wechsle das Licht. Im Ultraviolett wirkt Beteigeuze rund zweieinhalbmal so breit.",
+  "heard": "Nun wechsle das Licht. Im Ultraviolett wirkt Betallgeutze rund zweieinhalb Mal so breit."
+ },
+ {
+  "scene": "s092",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Es ist derselbe Stern. Nur deine Augen sind andere.",
+  "heard": "Es ist derselbe Stern. Nur deine Augen sind andere."
+ },
+ {
+  "scene": "s093",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Ein Rekord braucht eine Ziellinie. Sterne haben keine.",
+  "heard": "Ein Rekord braucht eine Ziellinie. Sterne haben keine."
+ },
+ {
+  "scene": "s094",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Hier ist also die ehrliche Antwort.",
+  "heard": "Hier ist also die ehrliche Antwort."
+ },
+ {
+  "scene": "s095",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Die größte Zahl hat Stephenson zwei achtzehn. Aber sie ist die wackeligste.",
+  "heard": "Die größte Zahl hat Stevenson 2 18, aber sie ist die wackeligste."
+ },
+ {
+  "scene": "s096",
+  "lang": "de",
+  "score": 0.91,
+  "script": "W O H G vierundsechzig steht fester, VY Canis Majoris am festesten.",
+  "heard": "Chet W. O 'Hag, 64, steht fester wie Canis Majoris am festesten."
+ },
+ {
+  "scene": "s097",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Und eine bessere Entfernung könnte alles wieder ändern.",
+  "heard": "und eine bessere Entfernung könnte alles wieder ändern."
+ },
+ {
+  "scene": "s098",
+  "lang": "de",
+  "score": 0.95,
+  "script": "Das ist kein Scheitern. So sieht es aus, wenn wir noch entdecken.",
+  "heard": "Das ist kein Schalter. So sieht es aus, wenn wir noch entdecken."
+ },
+ {
+  "scene": "s099",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Vielleicht steckt der größte Stern noch namenlos im Staub.",
+  "heard": "Vielleicht steckt der größte Stern noch namenlos in Staub."
+ },
+ {
+  "scene": "s100",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Schau heute Nacht zu dem orangen Punkt im Orion. Er hat keinen Rand und bewegt sich noch.",
+  "heard": "Schau heute Nacht zu dem Orangenpunkt im Orion, er hat keine Hand und bewegt sich noch."
+ },
+ {
+  "scene": "s101",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Eines Tages tut er, was all diese Riesen tun müssen.",
+  "heard": "Eines Tages tut er, was all diese Riesen tun müssen."
+ },
+ {
+  "scene": "s102",
+  "lang": "de",
+  "score": 0.98,
+  "script": "Sein Kern stürzt in unter einer Sekunde zusammen. Was dann geschieht, erzählen wir als Nächstes, auf Stellarcane.",
+  "heard": "Sein Kern stürzt innen, unter einer Sekunde zusammen. Was dann geschieht, erzählen wir als nächstes auf Stellarkane."
+ }
+]

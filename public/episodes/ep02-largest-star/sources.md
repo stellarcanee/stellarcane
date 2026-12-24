@@ -30,4 +30,6 @@ Checked on 24 December 2026.
 | s088–s090 | Betelgeuse 2019: surface mass ejection, dust, dimming seen by eye | NASA, Hubble 2020 and 2022 |
 | s091 | About 2.5 times larger in ultraviolet | O'Gorman et al. 2017, A&A 602, L10 |
 
-Pictures: credits-clips.md is written by the system for each render. ESO image: CC BY 4.0, credit "ESO/K. Ohnaka et al.". Star data in s033: HYG Database v4.1 by David Nash (CC BY-SA 4.0), based on Hipparcos (ESA). Modified.
+| s050 | Dinosaurs ended about 66 million years ago; stars like these live millions of years | NASA, Chicxulub (PIA03379); NASA star types |
+
+Pictures: credits-clips.md is written by the system for each render. ESO images: CC BY 4.0, the credit stands on each picture. Star data in s033: HYG Database v4.1 by David Nash (CC BY-SA 4.0), based on Hipparcos (ESA). Modified.

@@ -237,7 +237,8 @@
       "narration": "But first, let's make that size something you can feel.",
       "narrationDe": "Aber machen wir diese Größe erst einmal fühlbar.",
       "narrationTr": "Ama önce bu büyüklüğü hissedebileceğin bir şeye çevirelim.",
-      "seconds": 3.83
+      "seconds": 3.83,
+      "clipId": "pixabay-26793"
     },
     {
       "id": "s014",
@@ -248,7 +249,8 @@
       "narration": "Imagine the Sun as a grain of sand, one millimeter wide.",
       "narrationDe": "Stell dir die Sonne als Sandkorn vor, einen Millimeter breit.",
       "narrationTr": "Güneş'i bir milimetrelik bir kum tanesi olarak düşün.",
-      "seconds": 3.89
+      "seconds": 3.89,
+      "clipId": "pixabay-209994"
     },
     {
       "id": "s015",
@@ -275,7 +277,8 @@
       "narration": "And you, on that scale? Far too small for any microscope that uses light.",
       "narrationDe": "Und du selbst? Viel zu klein für jedes Lichtmikroskop der Welt.",
       "narrationTr": "Ya sen bu ölçekte? Işıkla çalışan hiçbir mikroskobun göremeyeceği kadar küçük.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "clipId": "pixabay-74254"
     },
     {
       "id": "s017",
@@ -287,7 +290,8 @@
       "narration": "Light can circle the Earth more than seven times in one second.",
       "narrationDe": "Licht umrundet die Erde mehr als siebenmal in einer Sekunde.",
       "narrationTr": "Işık, Dünya'nın çevresini bir saniyede yedi kereden fazla dolaşır.",
-      "seconds": 4.34
+      "seconds": 4.34,
+      "clipId": "pixabay-204738"
     },
     {
       "id": "s018",
@@ -316,14 +320,21 @@
       "narration": "You could board a night flight, sleep, and land before the light came back.",
       "narrationDe": "Du könntest nachts fliegen, schlafen und landen, bevor es zurück ist.",
       "narrationTr": "Gece uçağına binip uyur, ışık turunu bitirmeden inmiş olurdun.",
-      "seconds": 5.1
+      "seconds": 5.1,
+      "clipId": "pixabay-255761"
     },
     {
       "id": "s020",
       "type": "clip",
-      "source": "pexels",
-      "query": "observatory night sky timelapse | telescope stars timelapse",
-      "fallback": "infrared telescope facility",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/uhd_beletsky_par_20.jpg",
+        "credit": "Image: ESO/Y. Beletsky (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/uhd_beletsky_par_20/",
+        "title": "uhd_beletsky_par_20"
+      },
       "narration": "So how do you measure something like that, from nineteen thousand light-years away?",
       "narrationDe": "Wie misst man so etwas aus neunzehntausend Lichtjahren Entfernung?",
       "narrationTr": "Peki böyle bir şeyi on dokuz bin ışık yılı uzaktan nasıl ölçersin?",
@@ -332,9 +343,15 @@
     {
       "id": "s021",
       "type": "clip",
-      "source": "pexels",
-      "query": "telescope dome night | observatory dome",
-      "fallback": "telescope dome",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw2516a.jpg",
+        "credit": "Image: ESO/A. de Burgos Sierra (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw2516a/",
+        "title": "potw2516a"
+      },
       "narration": "Even in most telescopes, a star is just a point of light.",
       "narrationDe": "Selbst in den meisten Teleskopen ist ein Stern nur ein Punkt.",
       "narrationTr": "Teleskopların çoğunda bile bir yıldız yalnızca bir ışık noktasıdır.",
@@ -388,7 +405,8 @@
       "narration": "A blue star is hot. A red star is cool, so each patch of it glows more weakly.",
       "narrationDe": "Blaue Sterne sind heiß. Rote sind kühler, jedes Stück leuchtet schwächer.",
       "narrationTr": "Mavi yıldız sıcaktır. Kızıl yıldız serindir, bu yüzden her parçası daha zayıf parlar.",
-      "seconds": 5.29
+      "seconds": 5.29,
+      "clipId": "pixabay-139119"
     },
     {
       "id": "s025",
@@ -421,7 +439,8 @@
       "narration": "A candle close to you can look as bright as a lighthouse far away.",
       "narrationDe": "Eine nahe Kerze kann so hell wirken wie ein ferner Leuchtturm.",
       "narrationTr": "Yakındaki bir mum, uzaktaki bir deniz feneri kadar parlak görünebilir.",
-      "seconds": 4.53
+      "seconds": 4.53,
+      "clipId": "pixabay-143419"
     },
     {
       "id": "s028",
@@ -432,7 +451,8 @@
       "narration": "If you get the distance wrong, you get the size wrong too.",
       "narrationDe": "Stimmt die Entfernung nicht, stimmt auch die Größe nicht.",
       "narrationTr": "Uzaklığı yanlış bilirsen büyüklüğü de yanlış hesaplarsın.",
-      "seconds": 4.02
+      "seconds": 4.02,
+      "clipId": "pixabay-141639"
     },
     {
       "id": "s029",
@@ -473,10 +493,9 @@
     },
     {
       "id": "s032",
-      "type": "clip",
-      "source": "pexels",
-      "query": "old astronomical instrument | old map compass",
-      "fallback": "ruler",
+      "type": "film",
+      "shot": "point",
+      "mark": "How far away?",
       "narration": "But that number relied on an old, uncertain distance.",
       "narrationDe": "Doch diese Zahl beruhte auf einer alten, unsicheren Distanz.",
       "narrationTr": "Ama bu sayı eski ve belirsiz bir uzaklığa dayanıyordu.",
@@ -569,9 +588,15 @@
     {
       "id": "s038",
       "type": "clip",
-      "source": "pexels",
-      "query": "telescope pointing at stars | astronomer telescope night",
-      "fallback": "telescope",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw2509a.jpg",
+        "credit": "Image: F. Millour/ESO (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw2509a/",
+        "title": "potw2509a"
+      },
       "narration": "Could we skip that trap, and measure a star directly?",
       "narrationDe": "Können wir die Falle umgehen und direkt messen?",
       "narrationTr": "Bu tuzağı atlayıp bir yıldızı doğrudan ölçebilir miyiz?",
@@ -580,9 +605,20 @@
     {
       "id": "s039",
       "type": "clip",
-      "source": "pexels",
-      "query": "atacama desert night stars | desert milky way timelapse",
-      "fallback": "milky way atacama",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw2246a.jpg",
+        "credit": "Image: ESO/Juan Carlos Muñoz Mateos (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw2246a/",
+        "title": "potw2246a"
+      },
+      "card": {
+        "title": "PARANAL OBSERVATORY, CHILE",
+        "text": "Four telescopes, one giant eye",
+        "kind": "REAL IMAGE"
+      },
       "narration": "For a few giants, we can. In Chile, telescopes work together as if they were one.",
       "narrationDe": "Bei wenigen Riesen ja. In Chile arbeiten Teleskope zusammen wie ein einziges.",
       "narrationTr": "Birkaç dev için evet. Şili'de teleskoplar tek bir teleskop gibi birlikte çalışıyor.",
@@ -591,9 +627,15 @@
     {
       "id": "s040",
       "type": "clip",
-      "source": "pexels",
-      "query": "radio telescope array | satellite dish array night",
-      "fallback": "deep space network antenna",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw2606a.jpg",
+        "credit": "Image: A. Trigo/ESO (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw2606a/",
+        "title": "potw2606a"
+      },
       "narration": "The farther apart they stand, the finer the detail they can see.",
       "narrationDe": "Je weiter sie auseinanderstehen, desto feiner sehen sie.",
       "narrationTr": "Birbirlerinden ne kadar uzak dururlarsa o kadar ince ayrıntı görürler.",
@@ -602,9 +644,20 @@
     {
       "id": "s041",
       "type": "clip",
-      "source": "pexels",
-      "query": "coin macro close up | coin spinning",
-      "fallback": "coin",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/eso0225a.jpg",
+        "credit": "Image: ESO (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/eso0225a/",
+        "title": "eso0225a"
+      },
+      "card": {
+        "title": "UNDER THE TELESCOPES",
+        "text": "Here their light is brought together",
+        "kind": "REAL IMAGE"
+      },
       "narration": "Together they can see the width of a coin from more than four hundred kilometers away.",
       "narrationDe": "Zusammen erkennen sie die Breite einer Münze aus über vierhundert Kilometern.",
       "narrationTr": "Birlikte, bir madeni paranın genişliğini dört yüz kilometreden uzaktan görebilirler.",
@@ -644,9 +697,15 @@
     {
       "id": "s044",
       "type": "clip",
-      "source": "pexels",
-      "query": "star trails night sky | stars timelapse",
-      "fallback": "star trails",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw2339a.jpg",
+        "credit": "Image: ESO/A. Ghizzi Panizza (albertoghizzipanizza.com) (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw2339a/",
+        "title": "potw2339a"
+      },
       "narration": "And this time, the distance was measured as well, by following its motion across the sky.",
       "narrationDe": "Auch die Entfernung wurde gemessen, anhand seiner Bewegung am Himmel.",
       "narrationTr": "Bu kez uzaklık da ölçüldü, yıldızın gökyüzündeki hareketi izlenerek.",
@@ -699,10 +758,23 @@
     },
     {
       "id": "s049",
-      "type": "clip",
-      "source": "pexels",
-      "query": "two candles burning | candles melting",
-      "fallback": "candle flame",
+      "type": "film",
+      "shot": "compare",
+      "tag": "ILLUSTRATION · NOT TO SCALE",
+      "items": [
+        {
+          "label": "Our Sun",
+          "text": "10 billion years",
+          "r": 1,
+          "tint": 0.45
+        },
+        {
+          "label": "A massive star",
+          "text": "only millions",
+          "r": 2.2,
+          "tint": 1
+        }
+      ],
       "narration": "Our Sun can shine for ten billion years. A star like this gets only millions.",
       "narrationDe": "Unsere Sonne leuchtet zehn Milliarden Jahre. So ein Stern nur Millionen.",
       "narrationTr": "Güneşimiz on milyar yıl parlayabilir. Böyle bir yıldızın yalnızca milyonlarca yılı vardır.",
@@ -710,10 +782,14 @@
     },
     {
       "id": "s050",
-      "type": "clip",
-      "source": "pexels",
-      "query": "dinosaur skeleton museum | dinosaur skeleton",
-      "fallback": "fossil",
+      "type": "film",
+      "shot": "hill",
+      "sky": "milkyway",
+      "card": {
+        "title": "66 MILLION YEARS AGO",
+        "text": "The age of the dinosaurs ends",
+        "kind": "LONG BEFORE THESE STARS"
+      },
       "narration": "When these giants were born, the dinosaurs were already long gone.",
       "narrationDe": "Als diese Riesen entstanden, waren die Dinosaurier längst fort.",
       "narrationTr": "Bu devler doğduğunda dinozorlar çoktan yok olmuştu.",
@@ -889,7 +965,8 @@
       "narration": "And it has a rival, in another galaxy.",
       "narrationDe": "Und er hat einen Rivalen, in einer anderen Galaxie.",
       "narrationTr": "Üstelik bir rakibi var, başka bir galakside.",
-      "seconds": 2.76
+      "seconds": 2.76,
+      "clipId": "pixabay-232408"
     },
     {
       "id": "s065",
@@ -1000,7 +1077,8 @@
       "narration": "When it left, Neanderthals still walked across Europe.",
       "narrationDe": "Als es aufbrach, lebten in Europa noch Neandertaler.",
       "narrationTr": "Yola çıktığında Avrupa'da hâlâ Neandertaller yürüyordu.",
-      "seconds": 3.77
+      "seconds": 3.77,
+      "clipId": "pixabay-269866"
     },
     {
       "id": "s072",
@@ -1024,9 +1102,15 @@
     {
       "id": "s073",
       "type": "clip",
-      "source": "pexels",
-      "query": "telescope laser night | observatory milky way",
-      "fallback": "observatory laser",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw1732a.jpg",
+        "credit": "Image: ESO/B. Tafreshi (twanight.org) (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw1732a/",
+        "title": "potw1732a"
+      },
       "music": "tension",
       "narration": "And in twenty twenty-four, something remarkable was published.",
       "narrationDe": "Zweitausendvierundzwanzig erschien dann etwas Besonderes.",
@@ -1123,7 +1207,8 @@
       "narration": "They fade outward, like fog over a lake in the morning.",
       "narrationDe": "Sie verblassen nach außen, wie Nebel über einem See.",
       "narrationTr": "Sabah gölün üstündeki sis gibi, dışarı doğru yavaşça kaybolurlar.",
-      "seconds": 3.83
+      "seconds": 3.83,
+      "clipId": "pixabay-133115"
     },
     {
       "id": "s081",
@@ -1189,10 +1274,16 @@
     {
       "id": "s086",
       "type": "clip",
-      "source": "pexels",
-      "query": "texas desert road aerial | desert highway drone",
-      "fallback": "texas from space",
-      "tone": "any",
+      "query": "Texas night space station",
+      "source": "nasa",
+      "photo": {
+        "nasaId": "iss042e241898"
+      },
+      "card": {
+        "title": "TEXAS AT NIGHT",
+        "text": "Seen from the Space Station",
+        "kind": "REAL IMAGE"
+      },
       "narration": "On the Sun, bubbles like that are only about as wide as Texas.",
       "narrationDe": "Auf der Sonne sind solche Blasen nur etwa so breit wie Texas.",
       "narrationTr": "Güneş'te böyle kabarcıklar yalnızca Teksas eyaleti kadar geniştir.",
@@ -1239,9 +1330,20 @@
     {
       "id": "s090",
       "type": "clip",
-      "source": "pexels",
-      "query": "person rooftop night city | man looking at night sky",
-      "fallback": "orion",
+      "query": "Betelgeuse",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/eso2003c.jpg",
+        "credit": "Image: ESO/M. Montargès et al. (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/eso2003c/",
+        "title": "eso2003c"
+      },
+      "card": {
+        "title": "BETELGEUSE",
+        "text": "Two real images of the star",
+        "kind": "OBSERVED"
+      },
       "narration": "For weeks, anyone who looked up could see that Orion had changed.",
       "narrationDe": "Wochenlang konnte jeder sehen, dass sich Orion verändert hatte.",
       "narrationTr": "Haftalarca, başını kaldıran herkes Orion'un değiştiğini görebiliyordu.",
@@ -1353,9 +1455,15 @@
     {
       "id": "s098",
       "type": "clip",
-      "source": "pexels",
-      "query": "scientist computer night | control room screens",
-      "fallback": "telescope mirror engineers",
+      "query": "telescope",
+      "source": "nasa",
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/potw1401a.jpg",
+        "credit": "Image: Y. Beletsky (LCO)/ESO (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/potw1401a/",
+        "title": "potw1401a"
+      },
       "narration": "That is not a failure. That is what it looks like when we are still discovering.",
       "narrationDe": "Das ist kein Scheitern. So sieht es aus, wenn wir noch entdecken.",
       "narrationTr": "Bu bir başarısızlık değil. Hâlâ keşfediyor olmak böyle görünür.",
