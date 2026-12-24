@@ -1,10 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Scene3DView } from "./three/Scene3D";
 import { SkyView } from "./scenes/SkyView";
-import { layout } from "./load";
-import { FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
-import type { Caption, EpisodeData, EpisodeProps, Scene } from "./types";
+import { layout, shortsOf } from "./load";
+import { ClipView, FactView, ImageView, OutroView, TitleView } from "./scenes/Scenes";
+import { Starfield } from "./scenes/Starfield";
+import type { AssetEntry, Caption, EpisodeData, EpisodeProps, Scene } from "./types";
 
 const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
 const CROSSFADE = 12;
@@ -23,7 +24,10 @@ const Captions: React.FC<{ captions: Caption[]; offset: number; vertical: boolea
   while (end <= idx) {
     chunk = end;
     end += 1;
-    while (end < captions.length && end - chunk < per && !/[.!?…]$/.test(captions[end - 1].text)) end += 1;
+    const stop = vertical ? /[.,!?…:;]$/ : /[.!?…]$/;
+    const width = () => captions.slice(chunk, end + 1).map((c) => c.text).join(" ").length;
+    while (end < captions.length && end - chunk < per && !stop.test(captions[end - 1].text) && (!vertical || width() <= 21)) end += 1;
+    if (vertical && end - chunk === per && end < captions.length && stop.test(captions[end].text)) end -= 1;
   }
   const words = captions.slice(chunk, end);
   return (
@@ -78,7 +82,11 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
 );
 
 /** What the viewer is looking at: real NASA image, or 3D animation (and whether it is to scale). */
-const tagFor = (scene: Scene, hasAsset: boolean): string | null => {
+const FILM_TAG = { starflight: "REAL STAR POSITIONS · HIPPARCOS", hill: "ILLUSTRATION", hillclose: "ILLUSTRATION", camp: "ILLUSTRATION", shore: "IMAGINED VIEW", jet: "IMAGINED VIEW · NOT TO SCALE", pull: "TRUE RELATIVE SIZE", dive: "ILLUSTRATION", swallow: "STAR AND ORBITS TO SCALE", limb: "ILLUSTRATION", infrared: "ILLUSTRATION", edge: "ILLUSTRATION", compare: "TRUE RELATIVE SIZE" } as const;
+const tagFor = (scene: Scene, asset?: AssetEntry): string | null => {
+  const hasAsset = !!asset;
+  if (scene.type === "film") return FILM_TAG[scene.shot];
+  if (scene.type === "clip") return asset ? (asset.real ?? "REAL IMAGE · NASA") : null;
   if (scene.type === "scene3d") {
     const toScale = scene.toScale ?? (scene.shot !== "orbit" && scene.shot !== "crowd");
     if (scene.shot === "engulf") return "3D ANIMATION · ORBITS TO SCALE";
@@ -90,9 +98,9 @@ const tagFor = (scene: Scene, hasAsset: boolean): string | null => {
   return null;
 };
 
-const Overlay: React.FC<{ scene: Scene; hasAsset: boolean; vertical: boolean; dur: number }> = ({ scene, hasAsset, vertical, dur }) => {
+const Overlay: React.FC<{ scene: Scene; asset?: AssetEntry; vertical: boolean; dur: number }> = ({ scene, asset, vertical, dur }) => {
   const frame = useCurrentFrame();
-  const tag = tagFor(scene, hasAsset);
+  const tag = tagFor(scene, asset);
   const o = interpolate(frame, [8, 18, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const x = interpolate(frame, [8, 18], [-30, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const gold = "#ffd36b";
@@ -132,6 +140,12 @@ const Fade3D: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
 };
 
+/** Bright flash at a big moment. */
+const Flash: React.FC = () => {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 42%, #fff1d0, #ffb870)", opacity: 0.85 * Math.exp(-frame / 3.2), mixBlendMode: "screen" }} />;
+};
+
 const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; vertical: boolean; dur: number }> = ({
   scene,
   data,
@@ -153,6 +167,14 @@ const SceneView: React.FC<{ scene: Scene; data: EpisodeData; episode: string; ve
           <SkyView scene={scene} vertical={vertical} dur={dur} />
         </Fade3D>
       );
+    case "film": {
+      const file = data.film[scene.id]?.[vertical ? "tall" : "wide"];
+      return (
+        <Fade3D>{file ? <OffthreadVideo muted src={staticFile(`episodes/${episode}/${file}`)} /> : <Starfield seed={scene.id} />}</Fade3D>
+      );
+    }
+    case "clip":
+      return <ClipView scene={scene} asset={asset} episode={episode} vertical={vertical} dur={dur} />;
     case "outro":
       return <OutroView scene={scene} vertical={vertical} dur={dur} />;
     case "scene3d":
@@ -177,6 +199,7 @@ export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episod
     else runs.push({ at: p.at, start: p.start, end: p.start + p.duration });
   }
   const f = (sec: number) => Math.round(sec * fps);
+  const music = vertical ? `music-short-${short ?? shortsOf(data.config)[0]?.id ?? "a"}.mp3` : "music-long.mp3";
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#04060f" }}>
@@ -187,18 +210,20 @@ export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episod
         return (
           <Sequence key={scene.id} from={f(at)} durationInFrames={seqLen} name={scene.id}>
             <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
-            <Overlay scene={scene} hasAsset={!!data.assets[scene.useAssetOf ?? scene.id]} vertical={vertical} dur={own} />
+            <Overlay scene={scene} asset={data.assets[scene.useAssetOf ?? scene.id]} vertical={vertical} dur={own} />
+            {scene.hit && i > 0 ? <Flash /> : null}
           </Sequence>
         );
       })}
       {runs.map((r) => (
         <Sequence key={r.at} from={f(r.at)} durationInFrames={Math.max(1, f(r.at + r.end - r.start) - f(r.at))} name="narration">
-          {audio ? <Audio src={audio} trimBefore={f(r.start)} /> : null}
+          {audio ? <Audio src={audio} trimBefore={f(r.start)} volume={data.music.includes(music) ? 0.7 : 1} /> : null}
           {vertical && data.captions.length ? (
             <Captions captions={data.captions.filter((c) => c.start >= r.start - 0.01 && c.start < r.end)} offset={r.start} vertical />
           ) : null}
         </Sequence>
       ))}
+      {data.music.includes(music) ? <Audio src={staticFile(`episodes/${episode}/${music}`)} /> : null}
       <Brand vertical={vertical} />
     </AbsoluteFill>
   );

@@ -14,7 +14,31 @@ export type SceneBase = {
   useAssetOf?: string;
   /** Info card top-left. kind: e.g. "CONFIRMED · NASA", "ESTIMATE · Black & Mittal 2015", "ILLUSTRATION". */
   card?: { title: string; text?: string; kind?: string };
+  /** Big moment: short flash and a deep hit in the music when this scene starts. */
+  hit?: boolean;
 };
+
+/** Film scene drawn in advance by film/render_film.py. All extra fields are read there. */
+export type FilmScene = SceneBase & {
+  type: "film";
+  /** hill / hillclose = person under the night sky · camp = ice-age camp · shore = person facing the giant star · jet = airliner over the star · pull = Sun vanishes before the giant · dive = flight through the stars */
+  shot: "starflight" | "hill" | "hillclose" | "camp" | "shore" | "jet" | "pull" | "dive" | "swallow" | "limb" | "infrared" | "edge" | "compare";
+  sky?: "orion" | "milkyway";
+  mark?: string;
+  ratio?: number;
+  size?: number;
+  toward?: "us";
+  /** starflight: which constellation, which part of the flight (0 = from Earth, 1 = from the side, up to 1.2 = drift), names, Sun */
+  figure?: "orion" | "bigdipper" | "cassiopeia";
+  from?: number;
+  to?: number;
+  labels?: "in" | "on";
+  sun?: "in" | "on";
+  lines?: boolean;
+  items?: { label: string; r: number }[];
+};
+/** Real footage, found by scripts/find-clips.mjs (NASA first, then Pexels). `fallback` = NASA photo search if no footage fits. */
+export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string };
 
 export type TitleScene = SceneBase & { type: "title"; text: string; subtitle?: string };
 export type ImageScene = SceneBase & {
@@ -70,7 +94,7 @@ export type Scene3D = SceneBase & {
   toScale?: boolean;
 };
 
-export type Scene = TitleScene | ImageScene | FactScene | OutroScene | Scene3D | SkyScene;
+export type Scene = TitleScene | ImageScene | FactScene | OutroScene | Scene3D | SkyScene | FilmScene | ClipScene;
 
 export type VideoConfig = {
   id: string;
@@ -81,6 +105,8 @@ export type VideoConfig = {
   scenes: Scene[];
   /** "short" = stand-alone Short episode: no long video, all scenes form one Short. */
   format?: "long" | "short";
+  /** Test episode: skips the length and variety rules. */
+  pilot?: boolean;
   /** 2–3 vertical Shorts cut from this episode. Scene order is free (a later scene can be the hook). */
   shorts?: ShortDef[];
   /** Old form with a single Short; still accepted. */
@@ -89,7 +115,7 @@ export type VideoConfig = {
 
 export type ShortDef = { id: string; title?: string; scenes: string[] };
 
-export type AssetEntry = { file: string; title: string; nasaId: string; credit: string };
+export type AssetEntry = { file: string; title: string; nasaId: string; credit: string; video?: boolean; seconds?: number; real?: string };
 export type Assets = Record<string, AssetEntry>;
 
 /** Written by the Kaggle notebook: seconds from the start of the narration. */
@@ -105,6 +131,10 @@ export type EpisodeData = {
   captions: Caption[];
   /** File name of the narration in the episode folder, or null. */
   audio: string | null;
+  /** Film scenes that are ready: scene id → file per picture shape. */
+  film: Record<string, { wide?: string; tall?: string }>;
+  /** Music files that are ready (music-long.mp3, music-short-<id>.mp3). */
+  music: string[];
 };
 
 export type EpisodeProps = { episode: string; /** Which Short to render (id in `shorts`). */ short?: string; data?: EpisodeData };

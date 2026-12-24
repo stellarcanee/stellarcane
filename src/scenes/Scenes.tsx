@@ -1,7 +1,7 @@
 import { GraphicView } from "./Graphic";
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import type { AssetEntry, FactScene, ImageScene, OutroScene, TitleScene } from "../types";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion";
+import type { AssetEntry, ClipScene, FactScene, ImageScene, OutroScene, TitleScene } from "../types";
 import { Starfield } from "./Starfield";
 
 const FONT = "'Inter', 'Helvetica Neue', Arial, sans-serif";
@@ -185,6 +185,23 @@ export const OutroView: React.FC<{ scene: OutroScene; vertical: boolean; dur: nu
           </div>
         ) : null}
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Real footage (or the fallback photo) that fills the screen and moves gently. */
+export const ClipView: React.FC<{ scene: ClipScene; asset?: AssetEntry; episode: string; vertical: boolean; dur: number }> = ({ scene, asset, episode, vertical, dur }) => {
+  const { bg, frame } = useFades(dur);
+  const p = interpolate(frame, [0, dur + 12], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ opacity: bg, backgroundColor: "#04060f", overflow: "hidden" }}>
+      {asset?.video ? (
+        <OffthreadVideo muted src={staticFile(`episodes/${episode}/${asset.file}`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.02 + 0.06 * p})` }} />
+      ) : (
+        <KenBurns asset={asset} episode={episode} seed={scene.id} dim={0.1} dur={dur} />
+      )}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
+      {asset ? <div style={{ position: "absolute", left: vertical ? 60 : 48, bottom: vertical ? 340 : 28, fontFamily: FONT, fontSize: vertical ? 22 : 18, color: "rgba(255,255,255,0.7)", textShadow: "0 1px 4px #000" }}>{asset.credit}</div> : null}
     </AbsoluteFill>
   );
 };

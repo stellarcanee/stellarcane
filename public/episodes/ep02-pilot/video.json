@@ -1,0 +1,179 @@
+{
+  "id": "ep02-pilot",
+  "title": "What Is the Largest Star We Know? (pilot)",
+  "series": "Cosmic Scale",
+  "episode": 2,
+  "fps": 24,
+  "pilot": true,
+  "pronounce": {
+    "Stellarcane": [
+      "Stellar cane"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "p01",
+      "type": "film",
+      "shot": "shore",
+      "hit": true,
+      "narration": "What would you see, standing next to the largest star we know?",
+      "narrationDe": "Was würdest du neben dem größten Stern sehen, den wir kennen?",
+      "narrationTr": "Bildiğimiz en büyük yıldızın yanında dursan ne görürdün?",
+      "seconds": 4.37
+    },
+    {
+      "id": "p02",
+      "type": "film",
+      "shot": "jet",
+      "size": 1800,
+      "card": {
+        "title": "ONE LAP",
+        "text": "About 1,000 years at 900 km/h",
+        "kind": "ESTIMATE"
+      },
+      "narration": "A passenger jet would need about a thousand years to fly around it once.",
+      "narrationDe": "Ein Flugzeug bräuchte etwa tausend Jahre für eine einzige Runde.",
+      "narrationTr": "Bir yolcu uçağının etrafında bir tur atması yaklaşık bin yıl sürerdi.",
+      "seconds": 5.01
+    },
+    {
+      "id": "p03",
+      "type": "film",
+      "shot": "pull",
+      "ratio": 1800,
+      "hit": true,
+      "narration": "Put our Sun in front of it, and the Sun all but disappears.",
+      "narrationDe": "Stell unsere Sonne davor, und sie verschwindet fast völlig.",
+      "narrationTr": "Güneşimizi önüne koysan, Güneş neredeyse görünmez olur.",
+      "seconds": 4.18
+    },
+    {
+      "id": "p04",
+      "narration": "Swap the two, and it would swallow every planet out to Jupiter.",
+      "narrationDe": "Tausche beide, und er verschluckt alle Planeten bis zum Jupiter.",
+      "narrationTr": "İkisinin yerini değiştirsen, Jüpiter'e kadar bütün gezegenleri yutardı.",
+      "seconds": 4.44,
+      "type": "film",
+      "shot": "swallow",
+      "ratio": 1800
+    },
+    {
+      "id": "p05",
+      "type": "film",
+      "shot": "hill",
+      "sky": "milkyway",
+      "mark": "?",
+      "narration": "So why have you never noticed it in the night sky?",
+      "narrationDe": "Warum ist er dir dann nie am Himmel aufgefallen?",
+      "narrationTr": "Peki neden onu gece gökyüzünde hiç fark etmedin?",
+      "seconds": 3.61
+    },
+    {
+      "id": "p06",
+      "type": "clip",
+      "query": "Milky Way galactic center dust time lapse",
+      "fallback": "Milky Way galaxy center Spitzer infrared",
+      "narration": "Because it hides behind thick clouds of dust, deep inside our own galaxy.",
+      "narrationDe": "Weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie.",
+      "narrationTr": "Çünkü galaksimizin derinliklerinde, yoğun toz bulutlarının arkasında saklanıyor.",
+      "seconds": 5.07
+    },
+    {
+      "id": "p07",
+      "type": "film",
+      "shot": "infrared",
+      "narration": "Your eyes can't see through that dust. Infrared telescopes can.",
+      "narrationDe": "Deine Augen sehen nicht durch den Staub. Infrarotteleskope schon.",
+      "narrationTr": "Gözlerin o tozun arkasını göremez. Kızılötesi teleskoplar görebilir.",
+      "seconds": 4.44,
+      "mark": "Hidden giant"
+    },
+    {
+      "id": "p08",
+      "type": "film",
+      "shot": "camp",
+      "card": {
+        "title": "ABOUT 19,000 YEARS AGO",
+        "text": "The last ice age",
+        "kind": "ESTIMATE · distance uncertain"
+      },
+      "narration": "The light they catch left the star roughly nineteen thousand years ago, during the last ice age.",
+      "narrationDe": "Ihr Licht verließ den Stern vor rund neunzehntausend Jahren, in der letzten Eiszeit.",
+      "narrationTr": "Yakaladıkları ışık, yıldızdan yaklaşık on dokuz bin yıl önce, son buzul çağında ayrıldı.",
+      "seconds": 6.53
+    },
+    {
+      "id": "p09",
+      "type": "film",
+      "shot": "dive",
+      "toward": "us",
+      "hit": true,
+      "narration": "It has been racing toward us ever since.",
+      "narrationDe": "Seitdem rast es auf uns zu.",
+      "narrationTr": "O zamandan beri bize doğru koşuyor.",
+      "seconds": 2.98
+    },
+    {
+      "id": "p10",
+      "narration": "Astronomers call it Stephenson two dash eighteen. And here is the strange part.",
+      "narrationDe": "Astronomen nennen ihn Stephenson zwei achtzehn. Und jetzt wird es seltsam.",
+      "narrationTr": "Gökbilimciler ona Stephenson 2-18 diyor. Ve işin tuhaf yanı şu.",
+      "seconds": 5.45,
+      "type": "film",
+      "shot": "edge",
+      "size": 1800,
+      "card": {
+        "title": "STEPHENSON 2-18",
+        "text": "Red supergiant",
+        "kind": "ILLUSTRATION"
+      }
+    },
+    {
+      "id": "p11",
+      "narration": "Nobody knows exactly how big it is. The estimates differ by hundreds of Suns.",
+      "narrationDe": "Niemand weiß genau, wie groß er ist. Die Werte liegen Hunderte Sonnen auseinander.",
+      "narrationTr": "Kimse tam olarak ne kadar büyük olduğunu bilmiyor. Tahminler arasında yüzlerce Güneş fark var.",
+      "seconds": 5.32,
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "Low estimate",
+          "r": 1500
+        },
+        {
+          "label": "High estimate",
+          "r": 2150
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "type": "film",
+      "shot": "shore",
+      "from": 0.35,
+      "size": 1.12,
+      "x": 60,
+      "hit": true,
+      "narration": "To find the real champion, we must first ask: where does a star even end?",
+      "narrationDe": "Um den wahren Rekordhalter zu finden, fragen wir zuerst: Wo endet ein Stern?",
+      "narrationTr": "Gerçek rekortmeni bulmak için önce şunu sormalıyız: bir yıldız nerede biter?",
+      "seconds": 5.07
+    }
+  ],
+  "shorts": [
+    {
+      "id": "a",
+      "title": "What Would You See Next to the Largest Star?",
+      "scenes": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p12"
+      ]
+    }
+  ]
+}

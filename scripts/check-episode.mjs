@@ -22,7 +22,7 @@ try {
   console.error(`✗ video.json okunamadı (yazım hatası): ${e.message}`);
   process.exit(1);
 }
-const isTest = (name) => name.startsWith("ep00");
+const isTest = (name) => name.startsWith("ep00") || name.endsWith("-pilot");
 
 // ---------- 1) is the file complete? ----------
 const ids = (ep.scenes ?? []).map((s) => s.id);
@@ -38,12 +38,16 @@ for (const sh of shorts) {
   if (new Set(sh.scenes).size !== sh.scenes?.length) errors.push(`Short ${sh.id}: aynı sahne iki kez yazılmış.`);
 }
 const catalog = [...readFileSync("src/three/bodies.ts", "utf8").matchAll(/^ {2}(\w+): \{ name:/gm)].map((m) => m[1]);
-const TYPES = ["title", "image", "fact", "outro", "scene3d", "sky"];
+const TYPES = ["title", "image", "fact", "outro", "scene3d", "sky", "film", "clip"];
+const FILM = ["starflight", "hill", "hillclose", "camp", "shore", "jet", "pull", "dive", "swallow", "limb", "infrared", "edge", "compare"];
 const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd", "engulf", "fill"];
 for (const s of ep.scenes ?? []) {
   if (!TYPES.includes(s.type)) errors.push(`${s.id}: bilinmeyen sahne türü "${s.type}"`);
   if (!(s.seconds > 0)) errors.push(`${s.id}: "seconds" eksik.`);
   if (s.useAssetOf && !ids.includes(s.useAssetOf)) errors.push(`${s.id}: useAssetOf "${s.useAssetOf}" yok.`);
+  if (s.type === "film" && !FILM.includes(s.shot)) errors.push(`${s.id}: bilinmeyen film sahnesi "${s.shot}"`);
+  if (s.type === "film" && ep.fps !== 24) errors.push(`${s.id}: film sahnesi olan bölümde "fps" 24 olmalı.`);
+  if (s.type === "clip" && !s.query) errors.push(`${s.id}: "query" eksik.`);
   if (s.type === "scene3d") {
     if (!SHOTS.includes(s.shot)) errors.push(`${s.id}: bilinmeyen 3D çekim "${s.shot}"`);
     for (const b of [s.body, s.orbiter, ...(s.bodies ?? [])])
@@ -57,7 +61,7 @@ for (const s of ep.scenes ?? []) {
 if (!isTest(id) && !existsSync(path.join(ROOT, id, "sources.md"))) errors.push("sources.md yok. Kaynaksız bölüm yayınlanmaz.");
 
 // ---------- 2) variety inside the episode ----------
-const sig = (s) => (s.type === "scene3d" ? `3d:${s.shot}${s.view ? `-${s.view}` : ""}` : s.graphic ? `fact-${s.graphic.kind}` : s.type);
+const sig = (s) => (s.type === "film" ? `film:${s.shot}${s.shot === "starflight" ? `-${s.from ?? 0}` : ""}` : s.type === "scene3d" ? `3d:${s.shot}${s.view ? `-${s.view}` : ""}` : s.graphic ? `fact-${s.graphic.kind}` : s.type);
 const subject = (s) =>
   [sig(s), s.body, s.orbiter, ...(s.bodies ?? []), s.query, s.nasaId]
     .filter(Boolean)
@@ -123,7 +127,7 @@ if (existsSync(timingFile)) {
     if (sec > 180) errors.push(`Short ${sh.id} ${Math.round(sec)} sn. YouTube Shorts sınırı 180 sn.`);
     else if (sec > 90) warnings.push(`Short ${sh.id} ${Math.round(sec)} sn; hedef 45–90 sn.`);
   }
-} else if (process.argv.includes("--before-voice")) console.log("(ses henüz yok: yalnızca metin ve sahneler denetlendi)");
+} else if (process.argv.includes("--before-voice") || isTest(id)) console.log("(ses henüz yok: yalnızca metin ve sahneler denetlendi)");
 else if (!isTest(id)) errors.push("timing.json yok. Önce Kaggle'da sesi üret ve dosyaları bu klasöre yükle.");
 
 for (const w of warnings) console.log(`! ${w}`);

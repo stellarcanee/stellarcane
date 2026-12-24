@@ -44,7 +44,7 @@ const assets = {};
 const credits = [];
 
 for (const scene of config.scenes) {
-  if (!scene.query && !scene.nasaId) continue;
+  if (scene.type === "clip" || (!scene.query && !scene.nasaId)) continue;
   try {
     const item = await pickItem(scene);
     if (!item) {

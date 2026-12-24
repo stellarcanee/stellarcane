@@ -26,6 +26,8 @@ export const loadEpisode = async (episode: string): Promise<EpisodeData> => {
   if (!config) throw new Error(`public/${base}/video.json not found`);
   return {
     config,
+    film: (await tryJson<EpisodeData["film"]>(`${base}/film/index.json`)) ?? {},
+    music: (await tryJson<string[]>(`${base}/music.json`)) ?? [],
     assets: (await tryJson<Assets>(`${base}/assets.json`)) ?? {},
     timing: await tryJson<Timing>(`${base}/timing.json`),
     captions: (await tryJson<Caption[]>(`${base}/captions.json`)) ?? [],

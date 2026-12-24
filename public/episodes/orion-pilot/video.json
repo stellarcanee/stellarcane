@@ -1,0 +1,91 @@
+{
+  "id": "orion-pilot",
+  "title": "Orion Doesn't Exist (pilot)",
+  "series": "Cosmic Scale",
+  "episode": 0,
+  "fps": 24,
+  "pilot": true,
+  "pronounce": {
+    "Stellarcane": "Stellar cane"
+  },
+  "scenes": [
+    {
+      "id": "o01",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "orion",
+      "from": 0,
+      "to": 0.05,
+      "narration": "The hunter in the sky does not exist.",
+      "narrationDe": "Den Jäger am Himmel gibt es nicht.",
+      "narrationTr": "Gökyüzündeki avcı aslında yok.",
+      "seconds": 3.2
+    },
+    {
+      "id": "o02",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "orion",
+      "from": 0.05,
+      "to": 0.62,
+      "narration": "Leave Earth, fly to the side, and watch what happens to Orion.",
+      "narrationDe": "Verlass die Erde, flieg zur Seite und sieh, was mit Orion passiert.",
+      "narrationTr": "Dünya'dan ayrıl, yana doğru uç ve Orion'a ne olduğunu izle.",
+      "seconds": 4.37
+    },
+    {
+      "id": "o03",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "orion",
+      "from": 0.62,
+      "to": 1.0,
+      "labels": "in",
+      "narration": "Bellatrix is about two hundred fifty light-years away. Alnilam, roughly two thousand.",
+      "narrationDe": "Bellatrix ist etwa zweihundertfünfzig Lichtjahre entfernt, Alnilam rund zweitausend.",
+      "narrationTr": "Bellatrix yaklaşık iki yüz elli ışık yılı uzakta. Alnilam ise kabaca iki bin.",
+      "seconds": 5.83
+    },
+    {
+      "id": "o04",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "orion",
+      "from": 1.0,
+      "to": 1.1,
+      "labels": "on",
+      "sun": "in",
+      "narration": "These stars only form a hunter when you stand right here.",
+      "narrationDe": "Einen Jäger bilden diese Sterne nur, wenn du genau hier stehst.",
+      "narrationTr": "Bu yıldızlar yalnızca tam burada durursan bir avcı oluşturur.",
+      "seconds": 4.06
+    },
+    {
+      "id": "o05",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "orion",
+      "from": 1.1,
+      "to": 1.2,
+      "labels": "on",
+      "sun": "on",
+      "narration": "And from out here, you could not even see our Sun. So who else is drawing pictures with it?",
+      "narrationDe": "Und von hier draußen könntest du nicht einmal unsere Sonne sehen. Wer malt wohl Bilder mit ihr?",
+      "narrationTr": "Ve buradan bakınca Güneş'imizi göremezdin bile. Peki onunla başka kim şekiller çiziyor?",
+      "seconds": 6.21
+    }
+  ],
+  "shorts": [
+    {
+      "id": "a",
+      "title": "Orion Doesn't Exist",
+      "scenes": [
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05"
+      ]
+    }
+  ]
+}
