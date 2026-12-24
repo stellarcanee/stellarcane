@@ -1,0 +1,53 @@
+{
+  "total": 61.933,
+  "scenes": {
+    "p01": {
+      "start": 0.0,
+      "duration": 4.846
+    },
+    "p02": {
+      "start": 4.846,
+      "duration": 4.672
+    },
+    "p03": {
+      "start": 9.518,
+      "duration": 4.384
+    },
+    "p04": {
+      "start": 13.902,
+      "duration": 4.747
+    },
+    "p05": {
+      "start": 18.648,
+      "duration": 3.303
+    },
+    "p06": {
+      "start": 21.951,
+      "duration": 5.358
+    },
+    "p07": {
+      "start": 27.309,
+      "duration": 4.363
+    },
+    "p08": {
+      "start": 31.672,
+      "duration": 6.923
+    },
+    "p09": {
+      "start": 38.594,
+      "duration": 3.616
+    },
+    "p10": {
+      "start": 42.21,
+      "duration": 6.752
+    },
+    "p11": {
+      "start": 48.962,
+      "duration": 7.669
+    },
+    "p12": {
+      "start": 56.632,
+      "duration": 5.301
+    }
+  }
+}

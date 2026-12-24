@@ -1,0 +1,170 @@
+[
+ {
+  "scene": "p01",
+  "lang": "en",
+  "score": 1.0,
+  "script": "What would you see, standing next to the largest star we know?",
+  "heard": "What would you see standing next to the largest star we know?"
+ },
+ {
+  "scene": "p02",
+  "lang": "en",
+  "score": 0.99,
+  "script": "A passenger jet would need about a thousand years to fly around it once.",
+  "heard": "Passenger jet would need about a thousand years to fly around it once."
+ },
+ {
+  "scene": "p03",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Put our Sun in front of it, and the Sun all but disappears.",
+  "heard": "put our sun in front of it, and the sun all but disappears."
+ },
+ {
+  "scene": "p04",
+  "lang": "en",
+  "score": 0.98,
+  "script": "Swap the two, and it would swallow every planet out to Jupiter.",
+  "heard": "swat the two and it would swallow every planet out to Jupiter."
+ },
+ {
+  "scene": "p05",
+  "lang": "en",
+  "score": 1.0,
+  "script": "So why have you never noticed it in the night sky?",
+  "heard": "So why have you never noticed it in the night sky?"
+ },
+ {
+  "scene": "p06",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Because it hides behind thick clouds of dust, deep inside our own galaxy.",
+  "heard": "because it hides behind thick clouds of dust deep inside our own galaxy."
+ },
+ {
+  "scene": "p07",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Your eyes can't see through that dust. Infrared telescopes can.",
+  "heard": "Your eyes can't see through that dust. Infrared telescopes can."
+ },
+ {
+  "scene": "p08",
+  "lang": "en",
+  "score": 0.87,
+  "script": "The light they catch left the star roughly nineteen thousand years ago, during the last ice age.",
+  "heard": "The light they catch left the star roughly 19 ,000 years ago during the last ice age."
+ },
+ {
+  "scene": "p09",
+  "lang": "en",
+  "score": 0.98,
+  "script": "It has been racing toward us ever since.",
+  "heard": "it has been racing towards us ever since."
+ },
+ {
+  "scene": "p10",
+  "lang": "en",
+  "score": 0.94,
+  "script": "Astronomers call it Stephenson two dash eighteen. And here is the strange part.",
+  "heard": "Astronomers call it Stevenson 2 -18 and here is the strange part."
+ },
+ {
+  "scene": "p11",
+  "lang": "en",
+  "score": 1.0,
+  "script": "Nobody knows exactly how big it is. The estimates differ by hundreds of Suns.",
+  "heard": "Nobody knows exactly how big it is. The estimates differ by hundreds of suns."
+ },
+ {
+  "scene": "p12",
+  "lang": "en",
+  "score": 1.0,
+  "script": "To find the real champion, we must first ask: where does a star even end?",
+  "heard": "To find the real champion, we must first ask, where does a star even end?"
+ },
+ {
+  "scene": "p01",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Was würdest du neben dem größten Stern sehen, den wir kennen?",
+  "heard": "Was würdest du neben dem größten Stern sehen, den wir kennen?"
+ },
+ {
+  "scene": "p02",
+  "lang": "de",
+  "score": 0.97,
+  "script": "Ein Flugzeug bräuchte etwa tausend Jahre für eine einzige Runde.",
+  "heard": "Ein Flugzeug bräuchte etwa 1000 Jahre für eine einzige Runde."
+ },
+ {
+  "scene": "p03",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Stell unsere Sonne davor, und sie verschwindet fast völlig.",
+  "heard": "Stell unsere Sonne davor, und sie verschwindet fast völlig."
+ },
+ {
+  "scene": "p04",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Tausche beide, und er verschluckt alle Planeten bis zum Jupiter.",
+  "heard": "Tausche beide und er verschluckt alle Planeten bis zum Jupiter."
+ },
+ {
+  "scene": "p05",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Warum ist er dir dann nie am Himmel aufgefallen?",
+  "heard": "Warum ist er dir dann nie am Himmel aufgefallen?"
+ },
+ {
+  "scene": "p06",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie.",
+  "heard": "weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie."
+ },
+ {
+  "scene": "p07",
+  "lang": "de",
+  "score": 0.95,
+  "script": "Deine Augen sehen nicht durch den Staub. Infrarotteleskope schon.",
+  "heard": "Deine Augen sehen nicht durch den Staub. Infra -Hoteliskope schon."
+ },
+ {
+  "scene": "p08",
+  "lang": "de",
+  "score": 0.88,
+  "script": "Ihr Licht verließ den Stern vor rund neunzehntausend Jahren, in der letzten Eiszeit.",
+  "heard": "Ihr Licht verließ den Stern vor rund 19 .000 Jahren in der letzten Eiszeit."
+ },
+ {
+  "scene": "p09",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Seitdem rast es auf uns zu.",
+  "heard": "Seitdem rast es auf uns zu."
+ },
+ {
+  "scene": "p10",
+  "lang": "de",
+  "score": 0.92,
+  "script": "Astronomen nennen ihn Stephenson zwei achtzehn. Und jetzt wird es seltsam.",
+  "heard": "Astronomen nennen ihn Stevenson -218. Und jetzt wird es seltsam."
+ },
+ {
+  "scene": "p11",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Niemand weiß genau, wie groß er ist. Die Werte liegen Hunderte Sonnen auseinander.",
+  "heard": "Niemand weiß genau, wie groß er ist. Die Werte liegen hunderte Sonnen auseinander."
+ },
+ {
+  "scene": "p12",
+  "lang": "de",
+  "score": 1.0,
+  "script": "Um den wahren Rekordhalter zu finden, fragen wir zuerst: Wo endet ein Stern?",
+  "heard": "um den wahren Rekordhalter zu finden. Fragen wir zuerst, wo endet ein Stern?"
+ }
+]

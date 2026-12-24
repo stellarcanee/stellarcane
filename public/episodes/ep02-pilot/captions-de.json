@@ -1,0 +1,622 @@
+[
+ {
+  "text": "Was",
+  "start": 0.0,
+  "end": 0.391
+ },
+ {
+  "text": "würdest",
+  "start": 0.391,
+  "end": 0.761
+ },
+ {
+  "text": "du",
+  "start": 0.761,
+  "end": 0.913
+ },
+ {
+  "text": "neben",
+  "start": 0.913,
+  "end": 1.217
+ },
+ {
+  "text": "dem",
+  "start": 1.217,
+  "end": 1.413
+ },
+ {
+  "text": "größten",
+  "start": 1.413,
+  "end": 1.957
+ },
+ {
+  "text": "Stern",
+  "start": 1.957,
+  "end": 2.304
+ },
+ {
+  "text": "sehen,",
+  "start": 2.304,
+  "end": 2.674
+ },
+ {
+  "text": "den",
+  "start": 2.87,
+  "end": 2.935
+ },
+ {
+  "text": "wir",
+  "start": 2.935,
+  "end": 3.217
+ },
+ {
+  "text": "kennen?",
+  "start": 3.217,
+  "end": 3.478
+ },
+ {
+  "text": "Ein",
+  "start": 4.846,
+  "end": 5.146
+ },
+ {
+  "text": "Flugzeug",
+  "start": 5.146,
+  "end": 5.529
+ },
+ {
+  "text": "bräuchte",
+  "start": 5.529,
+  "end": 5.946
+ },
+ {
+  "text": "etwa",
+  "start": 5.946,
+  "end": 6.229
+ },
+ {
+  "text": "tausend",
+  "start": 6.229,
+  "end": 6.646
+ },
+ {
+  "text": "Jahre",
+  "start": 6.646,
+  "end": 7.079
+ },
+ {
+  "text": "für",
+  "start": 7.079,
+  "end": 7.413
+ },
+ {
+  "text": "eine",
+  "start": 7.413,
+  "end": 7.679
+ },
+ {
+  "text": "einzige",
+  "start": 7.679,
+  "end": 8.046
+ },
+ {
+  "text": "Runde.",
+  "start": 8.046,
+  "end": 8.429
+ },
+ {
+  "text": "Stell",
+  "start": 9.518,
+  "end": 10.022
+ },
+ {
+  "text": "unsere",
+  "start": 10.022,
+  "end": 10.404
+ },
+ {
+  "text": "Sonne",
+  "start": 10.404,
+  "end": 10.769
+ },
+ {
+  "text": "davor,",
+  "start": 10.769,
+  "end": 11.099
+ },
+ {
+  "text": "und",
+  "start": 11.377,
+  "end": 11.446
+ },
+ {
+  "text": "sie",
+  "start": 11.446,
+  "end": 11.55
+ },
+ {
+  "text": "verschwindet",
+  "start": 11.55,
+  "end": 12.141
+ },
+ {
+  "text": "fast",
+  "start": 12.141,
+  "end": 12.367
+ },
+ {
+  "text": "völlig.",
+  "start": 12.367,
+  "end": 12.714
+ },
+ {
+  "text": "Tausche",
+  "start": 13.902,
+  "end": 14.431
+ },
+ {
+  "text": "beide,",
+  "start": 14.431,
+  "end": 14.737
+ },
+ {
+  "text": "und",
+  "start": 14.737,
+  "end": 15.607
+ },
+ {
+  "text": "er",
+  "start": 15.607,
+  "end": 15.795
+ },
+ {
+  "text": "verschluckt",
+  "start": 15.795,
+  "end": 16.119
+ },
+ {
+  "text": "alle",
+  "start": 16.119,
+  "end": 16.323
+ },
+ {
+  "text": "Planeten",
+  "start": 16.323,
+  "end": 16.766
+ },
+ {
+  "text": "bis",
+  "start": 16.766,
+  "end": 16.988
+ },
+ {
+  "text": "zum",
+  "start": 16.988,
+  "end": 17.159
+ },
+ {
+  "text": "Jupiter.",
+  "start": 17.159,
+  "end": 17.465
+ },
+ {
+  "text": "Warum",
+  "start": 18.648,
+  "end": 19.065
+ },
+ {
+  "text": "ist",
+  "start": 19.065,
+  "end": 19.265
+ },
+ {
+  "text": "er",
+  "start": 19.265,
+  "end": 19.381
+ },
+ {
+  "text": "dir",
+  "start": 19.381,
+  "end": 19.448
+ },
+ {
+  "text": "dann",
+  "start": 19.448,
+  "end": 19.631
+ },
+ {
+  "text": "nie",
+  "start": 19.631,
+  "end": 19.765
+ },
+ {
+  "text": "am",
+  "start": 19.765,
+  "end": 19.865
+ },
+ {
+  "text": "Himmel",
+  "start": 19.865,
+  "end": 20.198
+ },
+ {
+  "text": "aufgefallen?",
+  "start": 20.198,
+  "end": 20.665
+ },
+ {
+  "text": "Weil",
+  "start": 21.951,
+  "end": 22.234
+ },
+ {
+  "text": "er",
+  "start": 22.234,
+  "end": 22.299
+ },
+ {
+  "text": "hinter",
+  "start": 22.299,
+  "end": 22.581
+ },
+ {
+  "text": "dichten",
+  "start": 22.581,
+  "end": 23.016
+ },
+ {
+  "text": "Staubwolken",
+  "start": 23.016,
+  "end": 23.799
+ },
+ {
+  "text": "steckt,",
+  "start": 23.799,
+  "end": 24.494
+ },
+ {
+  "text": "tief",
+  "start": 24.821,
+  "end": 24.929
+ },
+ {
+  "text": "in",
+  "start": 24.929,
+  "end": 25.255
+ },
+ {
+  "text": "unserer",
+  "start": 25.255,
+  "end": 25.429
+ },
+ {
+  "text": "Galaxie.",
+  "start": 25.429,
+  "end": 26.125
+ },
+ {
+  "text": "Deine",
+  "start": 27.309,
+  "end": 27.686
+ },
+ {
+  "text": "Augen",
+  "start": 27.686,
+  "end": 27.955
+ },
+ {
+  "text": "sehen",
+  "start": 27.955,
+  "end": 28.206
+ },
+ {
+  "text": "nicht",
+  "start": 28.206,
+  "end": 28.439
+ },
+ {
+  "text": "durch",
+  "start": 28.439,
+  "end": 28.708
+ },
+ {
+  "text": "den",
+  "start": 28.708,
+  "end": 28.977
+ },
+ {
+  "text": "Staub.",
+  "start": 28.977,
+  "end": 29.623
+ },
+ {
+  "text": "Infrarotteleskope",
+  "start": 29.874,
+  "end": 30.86
+ },
+ {
+  "text": "schon.",
+  "start": 30.86,
+  "end": 31.129
+ },
+ {
+  "text": "Ihr",
+  "start": 31.672,
+  "end": 31.955
+ },
+ {
+  "text": "Licht",
+  "start": 31.955,
+  "end": 32.172
+ },
+ {
+  "text": "verließ",
+  "start": 32.172,
+  "end": 32.585
+ },
+ {
+  "text": "den",
+  "start": 32.585,
+  "end": 32.824
+ },
+ {
+  "text": "Stern",
+  "start": 32.824,
+  "end": 33.129
+ },
+ {
+  "text": "vor",
+  "start": 33.129,
+  "end": 33.498
+ },
+ {
+  "text": "rund",
+  "start": 33.498,
+  "end": 33.868
+ },
+ {
+  "text": "neunzehntausend",
+  "start": 33.868,
+  "end": 34.781
+ },
+ {
+  "text": "Jahren,",
+  "start": 34.781,
+  "end": 35.455
+ },
+ {
+  "text": "in",
+  "start": 35.455,
+  "end": 36.281
+ },
+ {
+  "text": "der",
+  "start": 36.281,
+  "end": 36.368
+ },
+ {
+  "text": "letzten",
+  "start": 36.368,
+  "end": 36.737
+ },
+ {
+  "text": "Eiszeit.",
+  "start": 36.737,
+  "end": 37.455
+ },
+ {
+  "text": "Seitdem",
+  "start": 38.594,
+  "end": 39.224
+ },
+ {
+  "text": "rast",
+  "start": 39.224,
+  "end": 39.637
+ },
+ {
+  "text": "es",
+  "start": 39.637,
+  "end": 39.855
+ },
+ {
+  "text": "auf",
+  "start": 39.855,
+  "end": 40.007
+ },
+ {
+  "text": "uns",
+  "start": 40.007,
+  "end": 40.311
+ },
+ {
+  "text": "zu.",
+  "start": 40.311,
+  "end": 40.572
+ },
+ {
+  "text": "Astronomen",
+  "start": 42.21,
+  "end": 42.886
+ },
+ {
+  "text": "nennen",
+  "start": 42.886,
+  "end": 43.204
+ },
+ {
+  "text": "ihn",
+  "start": 43.204,
+  "end": 43.621
+ },
+ {
+  "text": "Stephenson",
+  "start": 43.621,
+  "end": 44.284
+ },
+ {
+  "text": "zwei",
+  "start": 44.284,
+  "end": 44.946
+ },
+ {
+  "text": "achtzehn.",
+  "start": 44.946,
+  "end": 45.609
+ },
+ {
+  "text": "Und",
+  "start": 45.967,
+  "end": 46.165
+ },
+ {
+  "text": "jetzt",
+  "start": 46.165,
+  "end": 46.483
+ },
+ {
+  "text": "wird",
+  "start": 46.483,
+  "end": 46.722
+ },
+ {
+  "text": "es",
+  "start": 46.722,
+  "end": 47.04
+ },
+ {
+  "text": "seltsam.",
+  "start": 47.04,
+  "end": 47.636
+ },
+ {
+  "text": "Niemand",
+  "start": 48.962,
+  "end": 49.897
+ },
+ {
+  "text": "weiß",
+  "start": 49.897,
+  "end": 50.245
+ },
+ {
+  "text": "genau,",
+  "start": 50.245,
+  "end": 50.723
+ },
+ {
+  "text": "wie",
+  "start": 50.919,
+  "end": 51.049
+ },
+ {
+  "text": "groß",
+  "start": 51.049,
+  "end": 51.419
+ },
+ {
+  "text": "er",
+  "start": 51.419,
+  "end": 51.658
+ },
+ {
+  "text": "ist.",
+  "start": 51.658,
+  "end": 52.005
+ },
+ {
+  "text": "Die",
+  "start": 52.571,
+  "end": 52.701
+ },
+ {
+  "text": "Werte",
+  "start": 52.701,
+  "end": 52.984
+ },
+ {
+  "text": "liegen",
+  "start": 52.984,
+  "end": 53.288
+ },
+ {
+  "text": "Hunderte",
+  "start": 53.288,
+  "end": 53.788
+ },
+ {
+  "text": "Sonnen",
+  "start": 53.788,
+  "end": 54.179
+ },
+ {
+  "text": "auseinander.",
+  "start": 54.179,
+  "end": 54.81
+ },
+ {
+  "text": "Um",
+  "start": 56.632,
+  "end": 56.849
+ },
+ {
+  "text": "den",
+  "start": 56.849,
+  "end": 57.065
+ },
+ {
+  "text": "wahren",
+  "start": 57.065,
+  "end": 57.42
+ },
+ {
+  "text": "Rekordhalter",
+  "start": 57.42,
+  "end": 58.069
+ },
+ {
+  "text": "zu",
+  "start": 58.069,
+  "end": 58.266
+ },
+ {
+  "text": "finden,",
+  "start": 58.266,
+  "end": 58.739
+ },
+ {
+  "text": "fragen",
+  "start": 59.093,
+  "end": 59.27
+ },
+ {
+  "text": "wir",
+  "start": 59.27,
+  "end": 59.487
+ },
+ {
+  "text": "zuerst:",
+  "start": 59.487,
+  "end": 59.802
+ },
+ {
+  "text": "Wo",
+  "start": 59.861,
+  "end": 59.979
+ },
+ {
+  "text": "endet",
+  "start": 59.979,
+  "end": 60.294
+ },
+ {
+  "text": "ein",
+  "start": 60.294,
+  "end": 60.55
+ },
+ {
+  "text": "Stern?",
+  "start": 60.55,
+  "end": 60.826
+ }
+]
