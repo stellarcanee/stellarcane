@@ -1,4 +1,5 @@
-// Finds real footage for every "clip" scene by itself: NASA first (free of copyright), then Pexels (free licence, needs PEXELS_API_KEY).
+// Finds real footage for every "clip" scene by itself: NASA first (free of copyright), then a stock archive with a free licence: Pixabay or Pexels.
+// The key is in the GitHub secret PEXELS_API_KEY, whichever of the two it belongs to; its form shows which archive to ask.
 // If nothing fits, it falls back to a NASA photo. Every choice is written to credits-clips.md so it can be checked.
 // Usage: node scripts/find-clips.mjs ep02-pilot
 import { existsSync } from "node:fs";
@@ -10,7 +11,9 @@ const dir = path.join("public", "episodes", process.argv[2]);
 const ep = JSON.parse(await readFile(path.join(dir, "video.json"), "utf8"));
 const file = path.join(dir, "assets.json");
 const assets = existsSync(file) ? JSON.parse(await readFile(file, "utf8")) : {};
-const KEY = process.env.PEXELS_API_KEY;
+const SECRET = (process.env.PIXABAY_API_KEY || process.env.PEXELS_API_KEY || "").trim();
+const PIXABAY = /^\d+-[0-9a-f]+$/i.test(SECRET) ? SECRET : ""; // Pixabay keys look like 12345678-0a1b2c...
+const KEY = PIXABAY ? "" : SECRET;
 const NASA = "https://images-api.nasa.gov";
 const BLOCK = /astronaut|portrait|crew|people|logo|insignia|interview|briefing|press conference|launch|podcast|trailer|what'?s up|this week|report|skywatching|sounds? (from|of)|sonif|anniversary|webinar|lecture|copyright|©|courtesy of/i;
 const DRAWN = /annotated|label(l)?ed|diagram|chart|\bmap\b|inset|infographic|comparison|locator|side.by.side/i;
@@ -18,7 +21,7 @@ const notes = [];
 const used = new Set();
 const get = async (url, headers = {}) => {
   const r = await fetch(url, { headers: { "User-Agent": "stellarcane", ...headers } });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  if (!r.ok) throw new Error(`${r.status} ${url.replace(/key=[^&]+/, "key=***")}`);
   return r.json();
 };
 const words = (t) => new Set(t.toLowerCase().split(/\W+/).filter((w) => w.length > 2));
@@ -80,27 +83,42 @@ const fromNasaVideo = async (s, need) => {
     }
   }
 };
-const fromPexels = async (s, need) => {
-  if (!KEY) return void console.warn(`! ${s.id}: PEXELS_API_KEY yok, Pexels atlandı`);
+/** Both archives in one shape: { id, duration, thumb, file, user, link, words }. */
+const askPexels = async (q) => {
+  const r = await get(`https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(q)}&per_page=30&orientation=landscape&size=large`, { Authorization: KEY });
+  return (r.videos ?? []).map((v) => ({
+    id: `pexels-${v.id}`, duration: v.duration, thumb: v.image, user: `${v.user.name} / Pexels`, link: v.url, words: v.url,
+    file: v.video_files.filter((x) => x.file_type === "video/mp4" && x.width >= 1920 && x.width <= 2600).sort((x, y) => x.width - y.width)[0]?.link,
+  }));
+};
+const askPixabay = async (q) => {
+  const r = await get(`https://pixabay.com/api/videos/?key=${PIXABAY}&q=${encodeURIComponent(q.slice(0, 100))}&video_type=film&safesearch=true&min_width=1920&per_page=40`);
+  await new Promise((ok) => setTimeout(ok, 700)); // stays below 100 questions a minute
+  return (r.hits ?? [])
+    .filter((v) => !v.isAiGenerated && !/\bai[ -]?generated|midjourney|generative/i.test(`${v.tags} ${v.pageURL}`))
+    .map((v) => {
+      const f = [v.videos?.medium, v.videos?.large, v.videos?.small].find((x) => x?.url && x.width >= 1920);
+      return { id: `pixabay-${v.id}`, duration: v.duration, thumb: v.videos?.tiny?.thumbnail || v.videos?.small?.thumbnail || f?.thumbnail, user: `${v.user} / Pixabay`, link: v.pageURL, words: `${v.tags} ${v.pageURL}`, file: f?.url };
+    });
+};
+const fromStock = async (s, need) => {
+  if (!SECRET) return;
   for (const q of versions(s.query)) {
-    const r = await get(`https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(q)}&per_page=30&orientation=landscape&size=large`, { Authorization: KEY });
-    const list = (r.videos ?? []).filter((v) => v.duration >= need && !used.has(v.id)).slice(0, 10);
+    const list = (await (PIXABAY ? askPixabay(q) : askPexels(q))).filter((v) => v.file && v.duration >= need && !used.has(v.id)).slice(0, 12);
     // the first results fit the words best; among them a dark picture suits the film look ("tone": "any" switches this off)
     const rank = list.map((v, i) => {
       let l = 90;
-      if (s.tone !== "any") try { l = luma(v.image); } catch { /* keep the default */ }
-      return { v, k: i * 7 + (s.tone === "any" ? 0 : Math.max(0, l - 70)) };
-    }).sort((a, b) => a.k - b.k).slice((s.pick ?? 1) - 1);
+      if (s.tone !== "any" && v.thumb) try { l = luma(v.thumb); } catch { /* keep the default */ }
+      return { v, k: i * 7 - 30 * score(q, v.words) + (s.tone === "any" ? 0 : Math.max(0, l - 70)) };
+    }).sort((x, y) => x.k - y.k).slice((s.pick ?? 1) - 1);
     for (const { v } of rank.slice(0, 4)) {
-      const f = v.video_files.filter((x) => x.file_type === "video/mp4" && x.width >= 1920 && x.width <= 2600).sort((a, b) => a.width - b.width)[0];
-      if (!f) continue;
       try {
-        await save(f.link, `tmp-${s.id}.mp4`);
+        await save(v.file, `tmp-${s.id}.mp4`);
         cut(path.join(dir, `tmp-${s.id}.mp4`), path.join(dir, `clip-${s.id}.mp4`), need, s.tone === "any" ? "" : ",eq=contrast=1.10:brightness=-0.03:saturation=0.90");
         used.add(v.id);
-        return { file: `clip-${s.id}.mp4`, video: true, title: q, nasaId: `pexels-${v.id}`, credit: `Video: ${v.user.name} / Pexels`, real: "STOCK FOOTAGE", link: v.url };
+        return { file: `clip-${s.id}.mp4`, video: true, title: q, nasaId: v.id, credit: `Video: ${v.user}`, real: "STOCK FOOTAGE", link: v.link };
       } catch (e) {
-        console.warn(`! ${s.id}: pexels ${v.id}: ${e.message}`);
+        console.warn(`! ${s.id}: ${v.id}: ${e.message.replaceAll(SECRET, "***")}`);
       } finally {
         await rm(path.join(dir, `tmp-${s.id}.mp4`), { force: true });
       }
@@ -135,8 +153,8 @@ const fromNasaPhoto = async (s) => {
   return { file: `img-${s.id}.jpg`, title: d.title, nasaId: d.nasa_id, credit: `Image: NASA${d.center ? ` / ${d.center}` : ""}`, real: "REAL IMAGE · NASA", link: `https://images.nasa.gov/details/${d.nasa_id}` };
 };
 
-if (!KEY && ep.scenes.some((s) => s.source === "pexels")) {
-  console.error("✗ Bu bölüm Pexels görüntüsü istiyor ama PEXELS_API_KEY bulunamadı. GitHub'da Settings → Secrets and variables → Actions → New repository secret ile ekle.");
+if (!SECRET && ep.scenes.some((s) => s.source === "pexels")) {
+  console.error("✗ Bu bölüm arşiv görüntüsü istiyor ama anahtar bulunamadı (PEXELS_API_KEY adıyla, Pixabay ya da Pexels anahtarı). GitHub'da Settings → Secrets and variables → Actions → New repository secret ile ekle.");
   process.exit(1);
 }
 await mkdir(dir, { recursive: true });
@@ -144,7 +162,7 @@ const timing = existsSync(path.join(dir, "timing.json")) ? JSON.parse(await read
 let missing = 0;
 for (const s of ep.scenes.filter((s) => s.type === "clip")) {
   const need = (timing[s.id]?.duration ?? s.seconds) + 0.8;
-  const order = s.photo ? [fromPhoto, fromNasaPhoto] : s.source === "pexels" ? [fromPexels, fromNasaVideo, fromNasaPhoto] : [fromNasaVideo, fromPexels, fromNasaPhoto];
+  const order = s.photo ? [fromPhoto, fromNasaPhoto] : s.source === "pexels" ? [fromStock, fromNasaVideo, fromNasaPhoto] : [fromNasaVideo, fromStock, fromNasaPhoto];
   let hit;
   for (const f of order) {
     try { hit = await f(s, need); } catch (e) { console.warn(`! ${s.id}: ${e.message}`); }
@@ -158,4 +176,9 @@ for (const s of ep.scenes.filter((s) => s.type === "clip")) {
 }
 await writeFile(file, JSON.stringify(assets, null, 2));
 if (notes.length) await writeFile(path.join(dir, "credits-clips.md"), `${notes.join("\n")}\n`);
+const stock = ep.scenes.filter((x) => x.source === "pexels");
+if (stock.length && !stock.some((x) => /^(pexels|pixabay)-/.test(assets[x.id]?.nasaId ?? ""))) {
+  console.error("✗ Arşivden hiç video gelmedi. Anahtar yanlış kopyalanmış olabilir: GitHub'daki PEXELS_API_KEY değerini kontrol et.");
+  process.exit(1);
+}
 if (missing) console.log(`! ${missing} sahnede gerçek görüntü yok; yıldızlı arka plan kullanılacak.`);
