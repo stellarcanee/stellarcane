@@ -5,7 +5,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 SR=48000; EP=sys.argv[1]; D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'public','episodes',EP); C=json.load(open(D+'/video.json')); rd=lambda n,d:json.load(open(f'{D}/{n}')) if os.path.exists(f'{D}/{n}') else d
 TI=rd('timing.json',None); CAP=rd('captions.json',[])
-MOOD={'starflight':'wonder','shore':'awe','jet':'awe','pull':'awe','hill':'wonder','hillclose':'wonder','camp':'warm','dive':'drive','engulf':'dread','swallow':'dread','limb':'tension','edge':'tension','infrared':'wonder','compare':'tension','clip':'wonder','image':'wonder','sky':'wonder','fact':'tension','closeup':'tension','ladder':'awe','crowd':'wonder','orbit':'drive','rings':'dread','fill':'awe','lineup':'awe','title':'tension','outro':'awe'}
+MOOD={'starflight':'wonder','shore':'awe','jet':'awe','pull':'awe','hill':'wonder','hillclose':'wonder','camp':'warm','dive':'drive','engulf':'dread','swallow':'dread','limb':'tension','edge':'tension','infrared':'wonder','compare':'tension','cloud':'wonder','resize':'awe','point':'tension','cluster':'wonder','clip':'wonder','image':'wonder','sky':'wonder','fact':'tension','closeup':'tension','ladder':'awe','crowd':'wonder','orbit':'drive','rings':'dread','fill':'awe','lineup':'awe','title':'tension','outro':'awe'}
 CH={ # two chords per mood: (frequency, level)
  'awe':[[(36.7,1),(73.4,.9),(146.8,.5),(220,.35),(293.7,.22),(349.2,.18)],[(43.65,1),(87.3,.8),(130.8,.4),(220,.35),(261.6,.25),(329.6,.16)]],
  'dread':[[(32.7,1),(65.4,.9),(77.8,.5),(155.6,.35),(196,.2),(233.1,.12)],[(30.9,1),(61.7,.9),(92.5,.45),(146.8,.3),(220,.16),(233.1,.12)]],
@@ -49,22 +49,24 @@ def make(name,ids):
     def boom(at,a,f0=95,f1=32,dur=1.8):
         i=max(0,int(at*SR)); m=min(n-i,int(dur*SR)); q=np.arange(m)/SR; x=np.sin(2*np.pi*np.cumsum(f1+(f0-f1)*np.exp(-q*9))/SR)*np.exp(-q*2.6)*np.minimum(1,q*300)+.25*lp(rng.standard_normal(m),900)*np.exp(-q*7); fx[:,i:i+m]+=a*x
     def whoosh(a0,pk,a1,g,lo,hi):
-        e=np.where(t<pk,np.clip((t-a0)/(pk-a0),0,1)**2.6,np.clip((a1-t)/(a1-pk),0,1)**1.6)
-        for c in(0,1): w=rng.standard_normal(n); fx[c]+=g*(nrm(bp(w,lo,lo*3.2))*(1-.5*e)+nrm(bp(w,hi/2.5,hi))*e*.8)*e*(.75+.25*np.sin(t*5+c*3.1))
+        j0,j1=max(0,int((a0-.2)*SR)),min(n,int((a1+.2)*SR)); q=t[j0:j1]
+        if j1-j0<200: return
+        e=np.where(q<pk,np.clip((q-a0)/(pk-a0),0,1)**2.6,np.clip((a1-q)/(a1-pk),0,1)**1.6)
+        for c in(0,1): w=rng.standard_normal(j1-j0); fx[c,j0:j1]+=g*(nrm(bp(w,lo,lo*3.2))*(1-.5*e)+nrm(bp(w,hi/2.5,hi))*e*.8)*e*(.75+.25*np.sin(q*5+c*3.1))
     for i,(s,a) in enumerate(L):
-        b=a+s['_d']; sh=s.get('shot')
+        b=a+s['_d']; sh=s.get('shot'); j0,j1=max(0,int((a-.6)*SR)),min(n,int((b+.6)*SR)); q=t[j0:j1]; m0=j1-j0   # only the part around this scene
         if s.get('hit'):
             boom(a if i else .02,.9 if i else .5)
-            if i: whoosh(a-1.0,a,a+.9,.7,130,6000); lvl*=1-.55*np.clip(1-np.abs(t-(a-.16))/.16,0,1)
+            if i: whoosh(a-1.0,a,a+.9,.7,130,6000); u0,u1=max(0,int((a-.4)*SR)),min(n,int((a+.1)*SR)); lvl[u0:u1]*=1-.55*np.clip(1-np.abs(t[u0:u1]-(a-.16))/.16,0,1)
         elif i: whoosh(a-.45,a,a+.5,.16,200,2600)
         if sh=='starflight' and s.get('labels')=='in': # one bell per star, nearest = highest, together with its label
             for j,fq in enumerate((880,659.3,554.4,493.9,440,329.6,277.2,164.8)):
                 i0=int((a+.45+j*.38)*SR); m=min(n-i0,int(2.5*SR))
                 if m>0 and .45+j*.38<s['_d']: q=np.arange(m)/SR; x=(np.sin(2*np.pi*fq*q)+.3*np.sin(4*np.pi*fq*q)*np.exp(-3*q))*np.exp(-1.7*q)*np.minimum(1,q*160); fx[0,i0:i0+m]+=.22*x*(.75-.07*j); fx[1,i0:i0+m]+=.22*x*(.25+.07*j)
         if sh=='dive': whoosh(a,b-.15,b+.7,.75,150,5200)
-        if sh=='jet': e=np.clip((t-a)/1.2,0,1)*np.clip((b-t)/1.0,0,1); amb+=np.stack([.5*nrm(bp(rng.standard_normal(n),70,420))*e for _ in(0,1)])
-        if sh=='shore': e=np.clip((t-a+.3)/.8,0,1)*np.clip((b+.3-t)/.8,0,1); amb+=np.stack([.55*nrm(bp(rng.standard_normal(n),250,3500)*(.55+.45*np.sin(2*np.pi*.33*(t-a)+k)))*e for k in(0,.8)])
-        if sh in('hill','hillclose','camp','infrared'): e=np.clip((t-a+.3)/.8,0,1)*np.clip((b+.3-t)/.8,0,1); amb+=np.stack([.40*nrm(lp(rng.standard_normal(n),600)*(.7+.3*np.sin(2*np.pi*.21*t+k)))*e for k in(0,1.4)])
+        if sh=='jet': e=np.clip((q-a)/1.2,0,1)*np.clip((b-q)/1.0,0,1); amb[:,j0:j1]+=np.stack([.5*nrm(bp(rng.standard_normal(m0),70,420))*e for _ in(0,1)])
+        if sh=='shore': e=np.clip((q-a+.3)/.8,0,1)*np.clip((b+.3-q)/.8,0,1); amb[:,j0:j1]+=np.stack([.55*nrm(bp(rng.standard_normal(m0),250,3500)*(.55+.45*np.sin(2*np.pi*.33*(q-a)+k)))*e for k in(0,.8)])
+        if sh in('hill','hillclose','camp','infrared'): e=np.clip((q-a+.3)/.8,0,1)*np.clip((b+.3-q)/.8,0,1); amb[:,j0:j1]+=np.stack([.40*nrm(lp(rng.standard_normal(m0),600)*(.7+.3*np.sin(2*np.pi*.21*q+k)))*e for k in(0,1.4)])
         if sh=='camp':
             for _ in range(int(9*s['_d'])): i0=int((a+rng.random()*s['_d'])*SR); m=min(n-i0,int(.02*SR)); g=.10+.5*rng.random()**3; c=rng.random(); x=rng.standard_normal(max(0,m))*np.exp(-np.arange(max(0,m))/SR*260)*g; amb[0,i0:i0+m]+=x*(1-c*.6); amb[1,i0:i0+m]+=x*(.4+c*.6)
     m=int(2.2*SR); ir=np.stack([lp(rng.standard_normal(m),4500)*np.exp(-np.arange(m)/SR*2.4) for _ in(0,1)]); ir/=np.sqrt((ir**2).sum(1,keepdims=True)); wet=np.stack([fftconvolve(fx[c]+.25*bed[c]+.4*pul,ir[c])[:n] for c in(0,1)])

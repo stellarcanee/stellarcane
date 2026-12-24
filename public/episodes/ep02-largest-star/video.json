@@ -1,0 +1,1415 @@
+{
+  "id": "ep02-largest-star",
+  "title": "What Is the Largest Star We Know?",
+  "series": "Cosmic Scale",
+  "episode": 2,
+  "fps": 24,
+  "vary": true,
+  "pronounce": {
+    "Stellarcane": [
+      "Stellar cane"
+    ],
+    "Betelgeuse": [
+      "Beetlejuice",
+      "Beetle juice"
+    ],
+    "Scuti": [
+      "Scootee",
+      "Scutee",
+      "Skuti"
+    ]
+  },
+  "pronounceDe": {
+    "Stellarcane": [
+      "Stellar Kane"
+    ],
+    "Beteigeuze": [
+      "Betei-goize",
+      "Beteigoize"
+    ]
+  },
+  "shorts": [
+    {
+      "id": "a",
+      "title": "The Largest Star That Lost Its Crown",
+      "scenes": [
+        "s029",
+        "s030",
+        "s031",
+        "s027",
+        "s028",
+        "s033",
+        "s034",
+        "s035",
+        "s036",
+        "s037"
+      ]
+    },
+    {
+      "id": "b",
+      "title": "The First Close-Up of a Star in Another Galaxy",
+      "scenes": [
+        "s074",
+        "s075",
+        "s065",
+        "s067",
+        "s068",
+        "s071",
+        "s072",
+        "s076",
+        "s077"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "This Star Has No Edge",
+      "scenes": [
+        "s079",
+        "s081",
+        "s082",
+        "s084",
+        "s085",
+        "s087",
+        "s088",
+        "s089",
+        "s091",
+        "s092",
+        "s093"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s001",
+      "type": "film",
+      "shot": "shore",
+      "hit": true,
+      "narration": "What would you see, standing next to the largest star we know?",
+      "narrationDe": "Was würdest du neben dem größten Stern sehen, den wir kennen?",
+      "narrationTr": "Bildiğimiz en büyük yıldızın yanında dursan ne görürdün?",
+      "seconds": 4.27
+    },
+    {
+      "id": "s002",
+      "type": "film",
+      "shot": "jet",
+      "size": 1800,
+      "card": {
+        "title": "ONE LAP",
+        "text": "About 1,000 years at 900 km/h",
+        "kind": "ESTIMATE"
+      },
+      "narration": "A passenger jet would need about a thousand years to fly around it once.",
+      "narrationDe": "Ein Flugzeug bräuchte etwa tausend Jahre für eine einzige Runde.",
+      "narrationTr": "Bir yolcu uçağının çevresinde tek tur atması yaklaşık bin yıl sürerdi.",
+      "seconds": 4.91
+    },
+    {
+      "id": "s003",
+      "type": "film",
+      "shot": "pull",
+      "ratio": 1800,
+      "hit": true,
+      "narration": "Put our Sun in front of it, and the Sun all but disappears.",
+      "narrationDe": "Stell unsere Sonne davor, und sie verschwindet fast völlig.",
+      "narrationTr": "Güneşimizi önüne koysan, Güneş neredeyse görünmez olur.",
+      "seconds": 4.08
+    },
+    {
+      "id": "s004",
+      "type": "film",
+      "shot": "swallow",
+      "ratio": 1800,
+      "narration": "Swap the two, and it would swallow every planet out to Jupiter.",
+      "narrationDe": "Tausche beide, und er verschluckt alle Planeten bis zum Jupiter.",
+      "narrationTr": "İkisinin yerini değiştirsen, Jüpiter'e kadar bütün gezegenleri yutardı.",
+      "seconds": 4.34
+    },
+    {
+      "id": "s005",
+      "type": "film",
+      "shot": "hill",
+      "sky": "milkyway",
+      "mark": "?",
+      "narration": "So why have you never noticed it in the night sky?",
+      "narrationDe": "Warum ist er dir dann nie am Himmel aufgefallen?",
+      "narrationTr": "Peki neden onu gece gökyüzünde hiç fark etmedin?",
+      "seconds": 3.51
+    },
+    {
+      "id": "s006",
+      "type": "film",
+      "shot": "cloud",
+      "look": "dust",
+      "narration": "Because it hides behind thick clouds of dust, deep inside our own galaxy.",
+      "narrationDe": "Weil er hinter dichten Staubwolken steckt, tief in unserer Galaxie.",
+      "narrationTr": "Çünkü galaksimizin derinlerinde, kalın toz bulutlarının arkasında saklanıyor.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s007",
+      "type": "film",
+      "shot": "infrared",
+      "mark": "Hidden giant",
+      "narration": "Your eyes can't see through that dust. Infrared telescopes can.",
+      "narrationDe": "Deine Augen sehen nicht durch den Staub. Infrarotteleskope schon.",
+      "narrationTr": "Gözlerin o tozun arkasını göremez. Kızılötesi teleskoplar görebilir.",
+      "seconds": 4.34
+    },
+    {
+      "id": "s008",
+      "type": "film",
+      "shot": "camp",
+      "card": {
+        "title": "ABOUT 19,000 YEARS AGO",
+        "text": "The last ice age",
+        "kind": "ESTIMATE · distance uncertain"
+      },
+      "narration": "The light they catch left the star roughly nineteen thousand years ago, during the last ice age.",
+      "narrationDe": "Ihr Licht verließ den Stern vor rund neunzehntausend Jahren, in der letzten Eiszeit.",
+      "narrationTr": "Yakaladıkları ışık yıldızdan yaklaşık on dokuz bin yıl önce, son buzul çağında çıktı.",
+      "seconds": 6.43
+    },
+    {
+      "id": "s009",
+      "type": "film",
+      "shot": "dive",
+      "toward": "us",
+      "hit": true,
+      "narration": "It has been racing toward us ever since.",
+      "narrationDe": "Seitdem rast es auf uns zu.",
+      "narrationTr": "O zamandan beri bize doğru koşuyor.",
+      "seconds": 2.88
+    },
+    {
+      "id": "s010",
+      "type": "film",
+      "shot": "edge",
+      "size": 1800,
+      "card": {
+        "title": "STEPHENSON 2-18",
+        "text": "Red supergiant",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "Astronomers call it Stephenson two dash eighteen. And here is the strange part.",
+      "narrationDe": "Astronomen nennen ihn Stephenson zwei achtzehn. Und jetzt wird es seltsam.",
+      "narrationTr": "Gökbilimciler ona Stephenson 2-18 diyor. Ve işin tuhaf yanı şu.",
+      "seconds": 5.35
+    },
+    {
+      "id": "s011",
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "Low estimate",
+          "r": 1500
+        },
+        {
+          "label": "High estimate",
+          "r": 2150
+        }
+      ],
+      "narration": "Nobody knows exactly how big it is. The estimates differ by hundreds of Suns.",
+      "narrationDe": "Niemand weiß genau, wie groß er ist. Die Werte liegen Hunderte Sonnen auseinander.",
+      "narrationTr": "Kimse tam olarak ne kadar büyük olduğunu bilmiyor. Tahminler arasında yüzlerce Güneş fark var.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s012",
+      "type": "film",
+      "shot": "shore",
+      "from": 0.35,
+      "size": 1.12,
+      "x": 60,
+      "hit": true,
+      "narration": "To find the real champion, we must first ask: where does a star even end?",
+      "narrationDe": "Um den wahren Rekordhalter zu finden, fragen wir zuerst: Wo endet ein Stern?",
+      "narrationTr": "Gerçek rekortmeni bulmak için önce şunu sormalıyız: Bir yıldız nerede biter?",
+      "seconds": 4.97
+    },
+    {
+      "id": "s013",
+      "type": "clip",
+      "source": "pexels",
+      "query": "person walking alone night silhouette | man walking dark street",
+      "fallback": "earth night lights",
+      "narration": "But first, let's make that size something you can feel.",
+      "narrationDe": "Aber machen wir diese Größe erst einmal fühlbar.",
+      "narrationTr": "Ama önce bu büyüklüğü hissedebileceğin bir şeye çevirelim.",
+      "seconds": 3.83
+    },
+    {
+      "id": "s014",
+      "type": "clip",
+      "source": "pexels",
+      "query": "sand grains macro | sand close up",
+      "fallback": "desert dunes",
+      "narration": "Imagine the Sun as a grain of sand, one millimeter wide.",
+      "narrationDe": "Stell dir die Sonne als Sandkorn vor, einen Millimeter breit.",
+      "narrationTr": "Güneş'i bir milimetrelik bir kum tanesi olarak düşün.",
+      "seconds": 3.89
+    },
+    {
+      "id": "s015",
+      "type": "film",
+      "shot": "hill",
+      "ball": true,
+      "tag": "IMAGINED VIEW · TRUE SCALE",
+      "card": {
+        "title": "IF THE SUN WERE 1 MM WIDE",
+        "text": "This star: about 1.8 m",
+        "kind": "OUR CALCULATION"
+      },
+      "narration": "On that scale, this star would be a ball about as tall as you.",
+      "narrationDe": "Dann wäre dieser Stern eine Kugel, etwa so groß wie du.",
+      "narrationTr": "Bu ölçekte bu yıldız, neredeyse senin boyunda bir küre olurdu.",
+      "seconds": 4.27
+    },
+    {
+      "id": "s016",
+      "type": "clip",
+      "source": "pexels",
+      "query": "microscope close up laboratory | microscope",
+      "fallback": "microscope",
+      "narration": "And you, on that scale? Far too small for any microscope that uses light.",
+      "narrationDe": "Und du selbst? Viel zu klein für jedes Lichtmikroskop der Welt.",
+      "narrationTr": "Ya sen bu ölçekte? Işıkla çalışan hiçbir mikroskobun göremeyeceği kadar küçük.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s017",
+      "type": "clip",
+      "source": "pexels",
+      "query": "earth from space night lights | earth rotating space",
+      "fallback": "earth night lights",
+      "tone": "any",
+      "narration": "Light can circle the Earth more than seven times in one second.",
+      "narrationDe": "Licht umrundet die Erde mehr als siebenmal in einer Sekunde.",
+      "narrationTr": "Işık, Dünya'nın çevresini bir saniyede yedi kereden fazla dolaşır.",
+      "seconds": 4.34
+    },
+    {
+      "id": "s018",
+      "type": "film",
+      "shot": "resize",
+      "from": 1800,
+      "to": 1800,
+      "lap": true,
+      "tag": "SPEED OF LIGHT · NOT REAL TIME",
+      "card": {
+        "title": "ONE LAP AT LIGHT SPEED",
+        "text": "About 7 hours",
+        "kind": "ESTIMATE"
+      },
+      "narration": "Around this star, one single lap would take it about seven hours.",
+      "narrationDe": "Für eine einzige Runde um diesen Stern braucht es rund sieben Stunden.",
+      "narrationTr": "Bu yıldızın çevresinde tek bir turu yaklaşık yedi saat sürerdi.",
+      "seconds": 4.46
+    },
+    {
+      "id": "s019",
+      "type": "clip",
+      "source": "pexels",
+      "query": "airplane window night | airplane wing night",
+      "fallback": "aurora from space",
+      "narration": "You could board a night flight, sleep, and land before the light came back.",
+      "narrationDe": "Du könntest nachts fliegen, schlafen und landen, bevor es zurück ist.",
+      "narrationTr": "Gece uçağına binip uyur, ışık turunu bitirmeden inmiş olurdun.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s020",
+      "type": "clip",
+      "source": "pexels",
+      "query": "observatory night sky timelapse | telescope stars timelapse",
+      "fallback": "infrared telescope facility",
+      "narration": "So how do you measure something like that, from nineteen thousand light-years away?",
+      "narrationDe": "Wie misst man so etwas aus neunzehntausend Lichtjahren Entfernung?",
+      "narrationTr": "Peki böyle bir şeyi on dokuz bin ışık yılı uzaktan nasıl ölçersin?",
+      "seconds": 5.6
+    },
+    {
+      "id": "s021",
+      "type": "clip",
+      "source": "pexels",
+      "query": "telescope dome night | observatory dome",
+      "fallback": "telescope dome",
+      "narration": "Even in most telescopes, a star is just a point of light.",
+      "narrationDe": "Selbst in den meisten Teleskopen ist ein Stern nur ein Punkt.",
+      "narrationTr": "Teleskopların çoğunda bile bir yıldız yalnızca bir ışık noktasıdır.",
+      "seconds": 3.96
+    },
+    {
+      "id": "s022",
+      "type": "film",
+      "shot": "point",
+      "mark": "No edge",
+      "narration": "No disk, no edge, nothing to put a ruler on.",
+      "narrationDe": "Keine Scheibe, kein Rand, nichts zum Messen.",
+      "narrationTr": "Ne bir daire ne bir kenar. Cetvel koyacak hiçbir şey yok.",
+      "seconds": 3.13
+    },
+    {
+      "id": "s023",
+      "type": "film",
+      "shot": "compare",
+      "tag": "ILLUSTRATION",
+      "items": [
+        {
+          "label": "Hot",
+          "text": "Blue",
+          "r": 1,
+          "tint": 1
+        },
+        {
+          "label": "Warm",
+          "text": "Yellow",
+          "r": 1,
+          "tint": 0.45
+        },
+        {
+          "label": "Cool",
+          "text": "Red",
+          "r": 1
+        }
+      ],
+      "narration": "So astronomers begin with two clues. The first one is color.",
+      "narrationDe": "Also beginnen Astronomen mit zwei Hinweisen. Der erste ist die Farbe.",
+      "narrationTr": "Bu yüzden gökbilimciler iki ipucuyla başlar. İlki renk.",
+      "seconds": 4.15
+    },
+    {
+      "id": "s024",
+      "type": "clip",
+      "source": "pexels",
+      "query": "blue gas flame dark | gas stove flame",
+      "fallback": "flame microgravity",
+      "narration": "A blue star is hot. A red star is cool, so each patch of it glows more weakly.",
+      "narrationDe": "Blaue Sterne sind heiß. Rote sind kühler, jedes Stück leuchtet schwächer.",
+      "narrationTr": "Mavi yıldız sıcaktır. Kızıl yıldız serindir, bu yüzden her parçası daha zayıf parlar.",
+      "seconds": 5.29
+    },
+    {
+      "id": "s025",
+      "type": "film",
+      "shot": "resize",
+      "from": 150,
+      "to": 1700,
+      "narration": "The second clue is brightness. A cool star that still shines powerfully must be enormous.",
+      "narrationDe": "Der zweite ist die Helligkeit. Ein kühler Stern, der stark leuchtet, muss riesig sein.",
+      "narrationTr": "İkinci ipucu parlaklık. Serin olduğu hâlde güçlü parlayan bir yıldız dev olmak zorundadır.",
+      "seconds": 5.98
+    },
+    {
+      "id": "s026",
+      "type": "film",
+      "shot": "limb",
+      "size": 1700,
+      "music": "tension",
+      "narration": "But there is a trap, and it has fooled us before.",
+      "narrationDe": "Aber es gibt eine Falle, und wir sind schon hineingetappt.",
+      "narrationTr": "Ama burada bir tuzak var ve bizi daha önce de yanılttı.",
+      "seconds": 3.45
+    },
+    {
+      "id": "s027",
+      "type": "clip",
+      "source": "pexels",
+      "query": "candle flame dark | candle burning",
+      "fallback": "flame",
+      "narration": "A candle close to you can look as bright as a lighthouse far away.",
+      "narrationDe": "Eine nahe Kerze kann so hell wirken wie ein ferner Leuchtturm.",
+      "narrationTr": "Yakındaki bir mum, uzaktaki bir deniz feneri kadar parlak görünebilir.",
+      "seconds": 4.53
+    },
+    {
+      "id": "s028",
+      "type": "clip",
+      "source": "pexels",
+      "query": "lighthouse night beam | lighthouse night",
+      "fallback": "lighthouse",
+      "narration": "If you get the distance wrong, you get the size wrong too.",
+      "narrationDe": "Stimmt die Entfernung nicht, stimmt auch die Größe nicht.",
+      "narrationTr": "Uzaklığı yanlış bilirsen büyüklüğü de yanlış hesaplarsın.",
+      "seconds": 4.02
+    },
+    {
+      "id": "s029",
+      "type": "film",
+      "shot": "dive",
+      "narration": "That is exactly what happened to a star called UY Scuti.",
+      "narrationDe": "Genau das passierte mit einem Stern namens UY Scuti.",
+      "narrationTr": "UY Scuti adlı yıldızın başına tam olarak bu geldi.",
+      "seconds": 3.89
+    },
+    {
+      "id": "s030",
+      "type": "film",
+      "shot": "resize",
+      "from": 1500,
+      "to": 1708,
+      "fill": 1.25,
+      "music": "awe",
+      "narration": "For years, videos and articles called it the largest star of all.",
+      "narrationDe": "Jahrelang nannten ihn Videos und Artikel den größten Stern.",
+      "narrationTr": "Yıllarca videolar ve yazılar ona en büyük yıldız dedi.",
+      "seconds": 4.46
+    },
+    {
+      "id": "s031",
+      "type": "film",
+      "shot": "pull",
+      "ratio": 1700,
+      "card": {
+        "title": "UY SCUTI, 2013",
+        "text": "1,708 ± 192 Suns",
+        "kind": "PUBLISHED · Arroyo-Torres 2013"
+      },
+      "narration": "In twenty thirteen, it was put at about seventeen hundred times the width of the Sun.",
+      "narrationDe": "Zweitausenddreizehn schätzte man ihn auf etwa siebzehnhundert Sonnenbreiten.",
+      "narrationTr": "2013'te genişliği Güneş'in yaklaşık bin yedi yüz katı olarak hesaplandı.",
+      "seconds": 5.73
+    },
+    {
+      "id": "s032",
+      "type": "clip",
+      "source": "pexels",
+      "query": "old astronomical instrument | old map compass",
+      "fallback": "ruler",
+      "narration": "But that number relied on an old, uncertain distance.",
+      "narrationDe": "Doch diese Zahl beruhte auf einer alten, unsicheren Distanz.",
+      "narrationTr": "Ama bu sayı eski ve belirsiz bir uzaklığa dayanıyordu.",
+      "seconds": 3.7
+    },
+    {
+      "id": "s033",
+      "type": "film",
+      "shot": "starflight",
+      "figure": "bigdipper",
+      "from": 0.1,
+      "to": 0.9,
+      "hit": true,
+      "narration": "Then came Gaia, a European spacecraft that mapped more than a billion stars.",
+      "narrationDe": "Dann kam Gaia, eine Sonde aus Europa, und kartierte über eine Milliarde Sterne.",
+      "narrationTr": "Sonra Gaia geldi. Bir milyardan fazla yıldızın haritasını çıkaran bir Avrupa uzay aracı.",
+      "seconds": 5.16
+    },
+    {
+      "id": "s034",
+      "type": "film",
+      "shot": "dive",
+      "toward": "us",
+      "gas": [
+        [
+          0.55,
+          0.18,
+          0.1
+        ],
+        [
+          0.5,
+          0.24,
+          0.12
+        ],
+        [
+          0.35,
+          0.12,
+          0.2
+        ]
+      ],
+      "narration": "With its data, UY Scuti turned out to be much closer to us.",
+      "narrationDe": "Mit ihren Daten rückte UY Scuti viel näher an uns heran.",
+      "narrationTr": "Onun verileriyle UY Scuti'nin bize çok daha yakın olduğu ortaya çıktı.",
+      "seconds": 4.08
+    },
+    {
+      "id": "s035",
+      "type": "film",
+      "shot": "resize",
+      "from": 1708,
+      "to": 909,
+      "count": true,
+      "label": "UY Scuti",
+      "hit": true,
+      "tag": "TRUE RELATIVE SIZE",
+      "narration": "And closer means smaller. The new estimate is only about nine hundred Suns.",
+      "narrationDe": "Und näher heißt kleiner. Heute schätzt man nur noch rund neunhundert Sonnen.",
+      "narrationTr": "Daha yakın demek daha küçük demek. Yeni tahmin yalnızca yaklaşık dokuz yüz Güneş.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s036",
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "2013",
+          "r": 1708
+        },
+        {
+          "label": "With Gaia",
+          "r": 909
+        }
+      ],
+      "narration": "In a single step, the champion had lost almost half of its width.",
+      "narrationDe": "Auf einen Schlag verlor der Champion fast die Hälfte seiner Breite.",
+      "narrationTr": "Rekortmen tek adımda genişliğinin neredeyse yarısını kaybetmişti.",
+      "seconds": 4.46
+    },
+    {
+      "id": "s037",
+      "type": "film",
+      "shot": "hill",
+      "sky": "milkyway",
+      "narration": "The star itself never changed. Only our ruler did.",
+      "narrationDe": "Der Stern blieb gleich. Nur unser Maßstab nicht.",
+      "narrationTr": "Yıldızın kendisi hiç değişmedi. Değişen yalnızca cetvelimizdi.",
+      "seconds": 3.51
+    },
+    {
+      "id": "s038",
+      "type": "clip",
+      "source": "pexels",
+      "query": "telescope pointing at stars | astronomer telescope night",
+      "fallback": "telescope",
+      "narration": "Could we skip that trap, and measure a star directly?",
+      "narrationDe": "Können wir die Falle umgehen und direkt messen?",
+      "narrationTr": "Bu tuzağı atlayıp bir yıldızı doğrudan ölçebilir miyiz?",
+      "seconds": 3.7
+    },
+    {
+      "id": "s039",
+      "type": "clip",
+      "source": "pexels",
+      "query": "atacama desert night stars | desert milky way timelapse",
+      "fallback": "milky way atacama",
+      "narration": "For a few giants, we can. In Chile, telescopes work together as if they were one.",
+      "narrationDe": "Bei wenigen Riesen ja. In Chile arbeiten Teleskope zusammen wie ein einziges.",
+      "narrationTr": "Birkaç dev için evet. Şili'de teleskoplar tek bir teleskop gibi birlikte çalışıyor.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s040",
+      "type": "clip",
+      "source": "pexels",
+      "query": "radio telescope array | satellite dish array night",
+      "fallback": "deep space network antenna",
+      "narration": "The farther apart they stand, the finer the detail they can see.",
+      "narrationDe": "Je weiter sie auseinanderstehen, desto feiner sehen sie.",
+      "narrationTr": "Birbirlerinden ne kadar uzak dururlarsa o kadar ince ayrıntı görürler.",
+      "seconds": 4.4
+    },
+    {
+      "id": "s041",
+      "type": "clip",
+      "source": "pexels",
+      "query": "coin macro close up | coin spinning",
+      "fallback": "coin",
+      "narration": "Together they can see the width of a coin from more than four hundred kilometers away.",
+      "narrationDe": "Zusammen erkennen sie die Breite einer Münze aus über vierhundert Kilometern.",
+      "narrationTr": "Birlikte, bir madeni paranın genişliğini dört yüz kilometreden uzaktan görebilirler.",
+      "seconds": 5.79
+    },
+    {
+      "id": "s042",
+      "type": "film",
+      "shot": "cloud",
+      "look": "cocoon",
+      "hit": true,
+      "card": {
+        "title": "VY CANIS MAJORIS",
+        "text": "A dying giant in its own dust",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "They pointed them at VY Canis Majoris, a dying giant wrapped in its own dust.",
+      "narrationDe": "Sie blickten auf VY Canis Majoris, einen sterbenden Riesen in seinem Staub.",
+      "narrationTr": "Onları VY Canis Majoris'e çevirdiler. Kendi tozuna sarılmış, ölmekte olan bir dev.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s043",
+      "type": "film",
+      "shot": "pull",
+      "ratio": 1420,
+      "card": {
+        "title": "VY CANIS MAJORIS",
+        "text": "1,420 ± 120 Suns",
+        "kind": "MEASURED · Wittkowski 2012"
+      },
+      "narration": "The answer was about fourteen hundred and twenty times as wide as the Sun.",
+      "narrationDe": "Das Ergebnis: etwa vierzehnhundertzwanzigmal so breit wie die Sonne.",
+      "narrationTr": "Sonuç, Güneş'in genişliğinin yaklaşık bin dört yüz yirmi katıydı.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s044",
+      "type": "clip",
+      "source": "pexels",
+      "query": "star trails night sky | stars timelapse",
+      "fallback": "star trails",
+      "narration": "And this time, the distance was measured as well, by following its motion across the sky.",
+      "narrationDe": "Auch die Entfernung wurde gemessen, anhand seiner Bewegung am Himmel.",
+      "narrationTr": "Bu kez uzaklık da ölçüldü, yıldızın gökyüzündeki hareketi izlenerek.",
+      "seconds": 5.98
+    },
+    {
+      "id": "s045",
+      "type": "film",
+      "shot": "limb",
+      "size": 1420,
+      "narration": "That makes it one of the best measured giants we know.",
+      "narrationDe": "So ist er einer der am besten vermessenen Riesen.",
+      "narrationTr": "Bu onu bildiğimiz en iyi ölçülmüş devlerden biri yapıyor.",
+      "seconds": 3.77
+    },
+    {
+      "id": "s046",
+      "type": "film",
+      "shot": "shore",
+      "from": 0.1,
+      "size": 0.9,
+      "x": 200,
+      "narration": "But why would a star grow this large in the first place?",
+      "narrationDe": "Aber warum wird ein Stern überhaupt so groß?",
+      "narrationTr": "Peki bir yıldız neden bu kadar büyür?",
+      "seconds": 3.89
+    },
+    {
+      "id": "s047",
+      "type": "film",
+      "shot": "cloud",
+      "look": "nursery",
+      "hit": true,
+      "narration": "It does not begin like this. It is born hot, blue, and far smaller.",
+      "narrationDe": "So beginnt er nicht. Er wird heiß, blau und viel kleiner geboren.",
+      "narrationTr": "Hayata böyle başlamaz. Sıcak, mavi ve çok daha küçük doğar.",
+      "seconds": 4.59
+    },
+    {
+      "id": "s048",
+      "type": "film",
+      "shot": "limb",
+      "size": 900,
+      "tint": 1,
+      "speed": 3,
+      "narration": "It holds much more gas than our Sun, and it burns through it at a furious speed.",
+      "narrationDe": "Er hat viel mehr Gas als unsere Sonne und verbrennt es rasend schnell.",
+      "narrationTr": "Güneşimizden çok daha fazla gaz taşır ve onu çılgın bir hızla tüketir.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s049",
+      "type": "clip",
+      "source": "pexels",
+      "query": "two candles burning | candles melting",
+      "fallback": "candle flame",
+      "narration": "Our Sun can shine for ten billion years. A star like this gets only millions.",
+      "narrationDe": "Unsere Sonne leuchtet zehn Milliarden Jahre. So ein Stern nur Millionen.",
+      "narrationTr": "Güneşimiz on milyar yıl parlayabilir. Böyle bir yıldızın yalnızca milyonlarca yılı vardır.",
+      "seconds": 5.22
+    },
+    {
+      "id": "s050",
+      "type": "clip",
+      "source": "pexels",
+      "query": "dinosaur skeleton museum | dinosaur skeleton",
+      "fallback": "fossil",
+      "narration": "When these giants were born, the dinosaurs were already long gone.",
+      "narrationDe": "Als diese Riesen entstanden, waren die Dinosaurier längst fort.",
+      "narrationTr": "Bu devler doğduğunda dinozorlar çoktan yok olmuştu.",
+      "seconds": 4.53
+    },
+    {
+      "id": "s051",
+      "type": "film",
+      "shot": "cloud",
+      "look": "core",
+      "tag": "ILLUSTRATION · NOT TO SCALE",
+      "narration": "Then the hydrogen in its core runs out, and the core shrinks and heats up.",
+      "narrationDe": "Dann geht im Kern der Wasserstoff aus. Der Kern schrumpft und wird heißer.",
+      "narrationTr": "Sonra çekirdeğindeki hidrojen biter. Çekirdek küçülür ve ısınır.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s052",
+      "type": "film",
+      "shot": "resize",
+      "from": 70,
+      "to": 1100,
+      "tint": [
+        1,
+        0
+      ],
+      "hit": true,
+      "narration": "The outer layers do the opposite. They swell, cool down, and turn red.",
+      "narrationDe": "Die Hülle tut das Gegenteil. Sie schwillt an, kühlt ab und wird rot.",
+      "narrationTr": "Dış katmanlar tersini yapar. Şişer, soğur ve kızarır.",
+      "seconds": 4.78
+    },
+    {
+      "id": "s053",
+      "type": "film",
+      "shot": "cloud",
+      "look": "veil",
+      "narration": "So the giant you see is not extra matter. It is the same star, stretched almost to nothing.",
+      "narrationDe": "Der Riese ist also nicht mehr Materie. Es ist derselbe Stern, fast ins Nichts gedehnt.",
+      "narrationTr": "Yani gördüğün dev, fazladan madde değil. Aynı yıldızın neredeyse yok olacak kadar gerilmiş hâli.",
+      "seconds": 6.11
+    },
+    {
+      "id": "s054",
+      "type": "film",
+      "shot": "edge",
+      "size": 1800,
+      "out": true,
+      "music": "tension",
+      "narration": "Now back to our record holder. How solid is its crown?",
+      "narrationDe": "Zurück zum Rekordhalter. Wie fest sitzt seine Krone?",
+      "narrationTr": "Şimdi rekortmenimize dönelim. Tacı ne kadar sağlam?",
+      "seconds": 3.77
+    },
+    {
+      "id": "s055",
+      "type": "film",
+      "shot": "point",
+      "mark": "Calculated, not seen",
+      "narration": "Every size you have heard for it was calculated, not seen.",
+      "narrationDe": "Jede Größe, die du kennst, wurde berechnet, nicht gesehen.",
+      "narrationTr": "Onun için duyduğun her büyüklük hesaplandı, görülmedi.",
+      "seconds": 4.02
+    },
+    {
+      "id": "s056",
+      "type": "film",
+      "shot": "cluster",
+      "narration": "Its distance was borrowed from a cluster of stars that lies close by in the sky.",
+      "narrationDe": "Seine Entfernung stammt von einem Sternhaufen gleich daneben am Himmel.",
+      "narrationTr": "Uzaklığı, gökyüzünde yakınında duran bir yıldız kümesinden alındı.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s057",
+      "type": "film",
+      "shot": "cluster",
+      "drift": true,
+      "mark": "Its own way",
+      "narration": "But the star does not move quite like the others. It may not belong to them.",
+      "narrationDe": "Doch er bewegt sich anders als die anderen. Vielleicht gehört er nicht dazu.",
+      "narrationTr": "Ama bu yıldız diğerleri gibi hareket etmiyor. Onlardan olmayabilir.",
+      "seconds": 5.16
+    },
+    {
+      "id": "s058",
+      "type": "film",
+      "shot": "resize",
+      "from": 1800,
+      "to": 1800,
+      "pulse": 0.22,
+      "fill": 0.66,
+      "narration": "If it is closer, it shrinks. If it is farther away, it grows.",
+      "narrationDe": "Ist er näher, schrumpft er. Ist er ferner, wächst er.",
+      "narrationTr": "Daha yakınsa küçülür. Daha uzaksa büyür.",
+      "seconds": 4.21
+    },
+    {
+      "id": "s059",
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "2012",
+          "r": 2150
+        },
+        {
+          "label": "2026",
+          "r": 1840
+        }
+      ],
+      "narration": "One study gave more than two thousand Suns. In twenty twenty-six, a new one gave about eighteen hundred.",
+      "narrationDe": "Eine Studie nannte über zweitausend Sonnen. Zweitausendsechsundzwanzig waren es rund achtzehnhundert.",
+      "narrationTr": "Bir çalışma iki binden fazla Güneş dedi. 2026'da yenisi yaklaşık bin sekiz yüz buldu.",
+      "seconds": 6.93
+    },
+    {
+      "id": "s060",
+      "type": "film",
+      "shot": "resize",
+      "from": 600,
+      "to": 1480,
+      "limit": 1500,
+      "limitLabel": "ABOUT 1,500 SUNS",
+      "card": {
+        "title": "THE LIMIT IN THEORY",
+        "text": "About 1,500 Suns",
+        "kind": "MODELS · Levesque 2005"
+      },
+      "narration": "And there is another problem. Our theories say stars should stop growing at around fifteen hundred.",
+      "narrationDe": "Und noch ein Problem: Laut Theorie ist bei rund fünfzehnhundert Sonnen Schluss.",
+      "narrationTr": "Bir sorun daha var. Teorilerimiz yıldızların bin beş yüz civarında büyümeyi bırakması gerektiğini söylüyor.",
+      "seconds": 6.62
+    },
+    {
+      "id": "s061",
+      "type": "film",
+      "shot": "cloud",
+      "look": "outflow",
+      "narration": "Beyond that, a star can hardly hold on to its own gas.",
+      "narrationDe": "Darüber kann ein Stern sein Gas kaum noch halten.",
+      "narrationTr": "Bunun ötesinde bir yıldız kendi gazını zor tutar.",
+      "seconds": 3.77
+    },
+    {
+      "id": "s062",
+      "type": "film",
+      "shot": "cloud",
+      "look": "push",
+      "narration": "Light from inside pushes the gas outward, while gravity slowly loses its grip.",
+      "narrationDe": "Licht von innen drückt das Gas hinaus, die Schwerkraft verliert den Halt.",
+      "narrationTr": "İçeriden gelen ışık gazı dışarı iter, kütleçekimi yavaş yavaş gücünü kaybeder.",
+      "seconds": 5.29
+    },
+    {
+      "id": "s063",
+      "type": "film",
+      "shot": "shore",
+      "from": 0.5,
+      "size": 1.2,
+      "x": 120,
+      "narration": "So either this star breaks the rules, or our estimate is still too large.",
+      "narrationDe": "Entweder bricht er die Regeln, oder unser Wert ist noch zu groß.",
+      "narrationTr": "Yani ya bu yıldız kuralları bozuyor ya da tahminimiz hâlâ fazla büyük.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s064",
+      "type": "clip",
+      "source": "pexels",
+      "query": "milky way timelapse | night sky stars galaxy",
+      "fallback": "spiral galaxy hubble",
+      "narration": "And it has a rival, in another galaxy.",
+      "narrationDe": "Und er hat einen Rivalen, in einer anderen Galaxie.",
+      "narrationTr": "Üstelik bir rakibi var, başka bir galakside.",
+      "seconds": 2.76
+    },
+    {
+      "id": "s065",
+      "type": "clip",
+      "source": "nasa",
+      "query": "Large Magellanic Cloud",
+      "fallback": "Large Magellanic Cloud",
+      "photo": {
+        "nasaId": "PIA15254"
+      },
+      "card": {
+        "title": "LARGE MAGELLANIC CLOUD",
+        "text": "Seen in infrared light",
+        "kind": "REAL IMAGE"
+      },
+      "hit": true,
+      "narration": "Beside the Milky Way floats a small companion, the Large Magellanic Cloud.",
+      "narrationDe": "Neben der Milchstraße schwebt ein kleiner Begleiter: die Große Magellansche Wolke.",
+      "narrationTr": "Samanyolu'nun yanında küçük bir eşlikçi süzülür: Büyük Macellan Bulutu.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s066",
+      "type": "clip",
+      "source": "nasa",
+      "query": "Large Magellanic Cloud",
+      "fallback": "Large Magellanic Cloud",
+      "photo": {
+        "nasaId": "iss071e418742"
+      },
+      "card": {
+        "title": "SEEN FROM THE SPACE STATION",
+        "text": "The bright cloud in the middle",
+        "kind": "REAL IMAGE"
+      },
+      "narration": "From the southern half of the Earth, you can see it with your own eyes, like a torn piece of cloud.",
+      "narrationDe": "Auf der Südhalbkugel siehst du sie mit bloßem Auge, wie ein abgerissenes Stück Wolke.",
+      "narrationTr": "Dünya'nın güney yarısından onu kendi gözünle görebilirsin, kopmuş bir bulut parçası gibi.",
+      "seconds": 6.62
+    },
+    {
+      "id": "s067",
+      "type": "film",
+      "shot": "cloud",
+      "look": "nursery",
+      "seed": 31,
+      "narration": "In there lives a star with a plain name: W O H G sixty-four.",
+      "narrationDe": "Dort lebt ein Stern mit schlichtem Namen: W O H G vierundsechzig.",
+      "narrationTr": "Orada sıradan isimli bir yıldız yaşıyor: WOH G64.",
+      "seconds": 4.15
+    },
+    {
+      "id": "s068",
+      "type": "film",
+      "shot": "dive",
+      "gas": [
+        [
+          0.15,
+          0.35,
+          0.7
+        ],
+        [
+          0.2,
+          0.45,
+          0.55
+        ],
+        [
+          0.45,
+          0.2,
+          0.5
+        ]
+      ],
+      "narration": "Its light travels for about a hundred and sixty thousand years to reach us.",
+      "narrationDe": "Sein Licht reist etwa hundertsechzigtausend Jahre bis zu uns.",
+      "narrationTr": "Işığı bize ulaşmak için yaklaşık yüz altmış bin yıl yol alıyor.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s069",
+      "type": "film",
+      "shot": "hillclose",
+      "sky": "milkyway",
+      "narration": "That sounds worse than nineteen thousand. But for measuring, it is actually better.",
+      "narrationDe": "Das klingt schlimmer als neunzehntausend. Zum Messen ist es aber besser.",
+      "narrationTr": "On dokuz binden daha kötü gibi duruyor. Ama ölçmek için aslında daha iyi.",
+      "seconds": 5.6
+    },
+    {
+      "id": "s070",
+      "type": "clip",
+      "source": "nasa",
+      "query": "Large Magellanic Cloud",
+      "fallback": "Large Magellanic Cloud",
+      "photo": {
+        "nasaId": "PIA07137"
+      },
+      "narration": "We know the distance to that whole galaxy very well, so there is no trap.",
+      "narrationDe": "Die Entfernung dieser Galaxie kennen wir sehr gut. Keine Falle also.",
+      "narrationTr": "Çünkü o galaksinin tamamının uzaklığını çok iyi biliyoruz. Yani tuzak yok.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s071",
+      "type": "clip",
+      "source": "pexels",
+      "query": "campfire night forest | bonfire dark",
+      "fallback": "fire",
+      "narration": "When it left, Neanderthals still walked across Europe.",
+      "narrationDe": "Als es aufbrach, lebten in Europa noch Neandertaler.",
+      "narrationTr": "Yola çıktığında Avrupa'da hâlâ Neandertaller yürüyordu.",
+      "seconds": 3.77
+    },
+    {
+      "id": "s072",
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "WOH G64",
+          "r": 1540
+        },
+        {
+          "label": "VY Canis Majoris",
+          "r": 1420
+        }
+      ],
+      "narration": "One careful study puts it at about fifteen hundred and forty Suns.",
+      "narrationDe": "Eine sorgfältige Studie nennt etwa fünfzehnhundertvierzig Sonnen.",
+      "narrationTr": "Dikkatli bir çalışma onu yaklaşık bin beş yüz kırk Güneş olarak veriyor.",
+      "seconds": 4.53
+    },
+    {
+      "id": "s073",
+      "type": "clip",
+      "source": "pexels",
+      "query": "telescope laser night | observatory milky way",
+      "fallback": "observatory laser",
+      "music": "tension",
+      "narration": "And in twenty twenty-four, something remarkable was published.",
+      "narrationDe": "Zweitausendvierundzwanzig erschien dann etwas Besonderes.",
+      "narrationTr": "Ve 2024'te dikkat çekici bir şey yayınlandı.",
+      "seconds": 4.27
+    },
+    {
+      "id": "s074",
+      "type": "clip",
+      "source": "nasa",
+      "query": "WOH G64",
+      "fallback": "Large Magellanic Cloud",
+      "hit": true,
+      "photo": {
+        "url": "https://cdn.eso.org/images/large/eso2417a.jpg",
+        "credit": "Image: ESO/K. Ohnaka et al. (CC BY 4.0)",
+        "real": "REAL IMAGE · ESO",
+        "link": "https://www.eso.org/public/images/eso2417a/",
+        "title": "WOH G64 taken by the VLTI"
+      },
+      "card": {
+        "title": "WOH G64",
+        "text": "160,000 light-years away",
+        "kind": "REAL IMAGE · 2024"
+      },
+      "narration": "This is it. The first close-up image of a star outside our galaxy.",
+      "narrationDe": "Das hier. Die erste Nahaufnahme eines Sterns außerhalb unserer Galaxie.",
+      "narrationTr": "İşte bu. Galaksimizin dışındaki bir yıldızın ilk yakın çekim görüntüsü.",
+      "seconds": 4.53
+    },
+    {
+      "id": "s075",
+      "type": "film",
+      "shot": "cloud",
+      "look": "cocoon",
+      "seed": 17,
+      "narration": "The glowing egg is not the star itself. It is a cocoon of gas and dust around it.",
+      "narrationDe": "Das leuchtende Ei ist nicht der Stern. Es ist seine Hülle aus Gas und Staub.",
+      "narrationTr": "Parlayan yumurta yıldızın kendisi değil. Çevresindeki gaz ve toz kozası.",
+      "seconds": 5.48
+    },
+    {
+      "id": "s076",
+      "type": "film",
+      "shot": "cloud",
+      "look": "fading",
+      "music": "dread",
+      "narration": "The star had faded, and some astronomers thought its final act had begun.",
+      "narrationDe": "Er war schwächer geworden. Manche hielten es für seinen letzten Akt.",
+      "narrationTr": "Yıldız sönükleşmişti ve bazı gökbilimciler son perdesinin başladığını düşündü.",
+      "seconds": 4.97
+    },
+    {
+      "id": "s077",
+      "type": "film",
+      "shot": "cloud",
+      "look": "clearing",
+      "hit": true,
+      "narration": "But in twenty twenty-six, new observations found it is still a red supergiant. For now.",
+      "narrationDe": "Doch zweitausendsechsundzwanzig zeigte sich: Er ist noch ein Roter Überriese. Vorerst.",
+      "narrationTr": "Ama 2026'da yeni gözlemler onun hâlâ kızıl bir süperdev olduğunu buldu. Şimdilik.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s078",
+      "type": "film",
+      "shot": "edge",
+      "size": 1500,
+      "narration": "So which one is the largest? Remember our question: where does a star end?",
+      "narrationDe": "Welcher ist nun der größte? Denk an unsere Frage: Wo endet ein Stern?",
+      "narrationTr": "Peki hangisi en büyük? Sorumuzu hatırla: Bir yıldız nerede biter?",
+      "seconds": 5.03
+    },
+    {
+      "id": "s079",
+      "type": "clip",
+      "source": "nasa",
+      "query": "sun",
+      "fallback": "sun solar dynamics observatory",
+      "photo": {
+        "nasaId": "PIA26681"
+      },
+      "narration": "Our Sun seems to have a sharp edge. These giants do not.",
+      "narrationDe": "Unsere Sonne scheint einen scharfen Rand zu haben. Diese nicht.",
+      "narrationTr": "Güneşimizin keskin bir kenarı var gibi görünür. Bu devlerin yok.",
+      "seconds": 3.89
+    },
+    {
+      "id": "s080",
+      "type": "clip",
+      "source": "pexels",
+      "query": "fog lake sunrise | misty lake morning",
+      "fallback": "fog",
+      "narration": "They fade outward, like fog over a lake in the morning.",
+      "narrationDe": "Sie verblassen nach außen, wie Nebel über einem See.",
+      "narrationTr": "Sabah gölün üstündeki sis gibi, dışarı doğru yavaşça kaybolurlar.",
+      "seconds": 3.83
+    },
+    {
+      "id": "s081",
+      "type": "film",
+      "shot": "cloud",
+      "look": "inside",
+      "narration": "Near the visible surface, their gas is about a million times thinner than the air you breathe.",
+      "narrationDe": "An der sichtbaren Oberfläche ist ihr Gas rund eine Million Mal dünner als unsere Luft.",
+      "narrationTr": "Görünen yüzeyin yakınında gazları, soluduğun havadan yaklaşık bir milyon kat daha seyrektir.",
+      "seconds": 6.3
+    },
+    {
+      "id": "s082",
+      "type": "film",
+      "shot": "cloud",
+      "look": "fly",
+      "narration": "You could fly into such a star, and never notice the moment you entered it.",
+      "narrationDe": "Du könntest hineinfliegen und würdest den Moment nicht bemerken.",
+      "narrationTr": "Böyle bir yıldızın içine uçsan, girdiğin anı fark etmezdin.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s083",
+      "type": "film",
+      "shot": "edge",
+      "size": 2100,
+      "out": true,
+      "music": "wonder",
+      "narration": "So the edge we draw is a choice. It is simply where the gas becomes too thick to see through.",
+      "narrationDe": "Der Rand ist also eine Wahl: dort, wo das Gas zu dicht wird, um hindurchzusehen.",
+      "narrationTr": "Yani çizdiğimiz kenar bir seçim. Gazın, arkasını göremeyeceğimiz kadar yoğunlaştığı yer.",
+      "seconds": 6.24
+    },
+    {
+      "id": "s084",
+      "type": "film",
+      "shot": "resize",
+      "from": 350,
+      "to": 350,
+      "fill": 1.7,
+      "speed": 9,
+      "music": "tension",
+      "narration": "And the surface never rests. On one red giant, astronomers watched it boil.",
+      "narrationDe": "Und die Oberfläche ruht nie. Bei einem Roten Riesen sah man sie brodeln.",
+      "narrationTr": "Yüzey de hiç durmaz. Gökbilimciler bir kızıl devin yüzeyini kaynarken izledi.",
+      "seconds": 5.1
+    },
+    {
+      "id": "s085",
+      "type": "film",
+      "shot": "pull",
+      "ratio": 75,
+      "card": {
+        "title": "ONE BUBBLE ON R DORADUS",
+        "text": "About 75 Suns wide",
+        "kind": "OBSERVED · ESO 2024"
+      },
+      "narration": "Each bubble was about seventy-five times the size of our Sun.",
+      "narrationDe": "Jede Blase war etwa fünfundsiebzigmal so groß wie die Sonne.",
+      "narrationTr": "Her kabarcık Güneşimizin yaklaşık yetmiş beş katı büyüklüğündeydi.",
+      "seconds": 4.21
+    },
+    {
+      "id": "s086",
+      "type": "clip",
+      "source": "pexels",
+      "query": "texas desert road aerial | desert highway drone",
+      "fallback": "texas from space",
+      "tone": "any",
+      "narration": "On the Sun, bubbles like that are only about as wide as Texas.",
+      "narrationDe": "Auf der Sonne sind solche Blasen nur etwa so breit wie Texas.",
+      "narrationTr": "Güneş'te böyle kabarcıklar yalnızca Teksas eyaleti kadar geniştir.",
+      "seconds": 4.27
+    },
+    {
+      "id": "s087",
+      "type": "film",
+      "shot": "hill",
+      "sky": "orion",
+      "mark": "Betelgeuse",
+      "narration": "Then look at a star you can find yourself tonight. The orange one in Orion: Betelgeuse.",
+      "narrationDe": "Such heute Nacht selbst einen Stern: den orangen im Orion, Beteigeuze.",
+      "narrationTr": "Şimdi bu gece kendin de bulabileceğin bir yıldıza bak. Orion'daki turuncu olan: Betelgeuse.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s088",
+      "type": "film",
+      "shot": "cloud",
+      "look": "outflow",
+      "seed": 11,
+      "hit": true,
+      "card": {
+        "title": "BETELGEUSE, 2019",
+        "text": "A piece of the surface leaves the star",
+        "kind": "ILLUSTRATION"
+      },
+      "narration": "In twenty nineteen, it threw a piece of its surface into space.",
+      "narrationDe": "Zweitausendneunzehn schleuderte er ein Stück seiner Oberfläche ins All.",
+      "narrationTr": "2019'da yüzeyinin bir parçasını uzaya fırlattı.",
+      "seconds": 4.34
+    },
+    {
+      "id": "s089",
+      "type": "film",
+      "shot": "cloud",
+      "look": "shade",
+      "narration": "The gas cooled into dust, and Betelgeuse grew dark in front of our eyes.",
+      "narrationDe": "Das Gas wurde zu Staub, und Beteigeuze verdunkelte sich vor unseren Augen.",
+      "narrationTr": "Gaz soğuyup toza dönüştü ve Betelgeuse gözümüzün önünde karardı.",
+      "seconds": 4.91
+    },
+    {
+      "id": "s090",
+      "type": "clip",
+      "source": "pexels",
+      "query": "person rooftop night city | man looking at night sky",
+      "fallback": "orion",
+      "narration": "For weeks, anyone who looked up could see that Orion had changed.",
+      "narrationDe": "Wochenlang konnte jeder sehen, dass sich Orion verändert hatte.",
+      "narrationTr": "Haftalarca, başını kaldıran herkes Orion'un değiştiğini görebiliyordu.",
+      "seconds": 4.46
+    },
+    {
+      "id": "s091",
+      "type": "film",
+      "shot": "resize",
+      "from": 700,
+      "to": 700,
+      "halo": 2.5,
+      "fill": 0.92,
+      "card": {
+        "title": "ULTRAVIOLET VIEW",
+        "text": "About 2.5 times as wide",
+        "kind": "OBSERVED · Hubble"
+      },
+      "narration": "Now change the light you look at. In ultraviolet, Betelgeuse looks about two and a half times as wide.",
+      "narrationDe": "Nun wechsle das Licht. Im Ultraviolett wirkt Beteigeuze rund zweieinhalbmal so breit.",
+      "narrationTr": "Şimdi baktığın ışığı değiştir. Morötesinde Betelgeuse yaklaşık iki buçuk kat geniş görünür.",
+      "seconds": 6.81
+    },
+    {
+      "id": "s092",
+      "type": "film",
+      "shot": "resize",
+      "from": 700,
+      "to": 700,
+      "halo": 2.5,
+      "fill": 0.7,
+      "toggle": true,
+      "narration": "It is the same star. Only your eyes are different.",
+      "narrationDe": "Es ist derselbe Stern. Nur deine Augen sind andere.",
+      "narrationTr": "Yıldız aynı yıldız. Değişen yalnızca gözlerin.",
+      "seconds": 3.51
+    },
+    {
+      "id": "s093",
+      "type": "film",
+      "shot": "edge",
+      "size": 700,
+      "narration": "A record needs a finish line. And stars do not have one.",
+      "narrationDe": "Ein Rekord braucht eine Ziellinie. Sterne haben keine.",
+      "narrationTr": "Bir rekorun bitiş çizgisi olmalı. Yıldızların böyle bir çizgisi yok.",
+      "seconds": 3.89
+    },
+    {
+      "id": "s094",
+      "type": "film",
+      "shot": "hillclose",
+      "sky": "milkyway",
+      "music": "quiet",
+      "narration": "So here is the honest answer.",
+      "narrationDe": "Hier ist also die ehrliche Antwort.",
+      "narrationTr": "O zaman dürüst cevap şu.",
+      "seconds": 2.19
+    },
+    {
+      "id": "s095",
+      "type": "film",
+      "shot": "resize",
+      "from": 1840,
+      "to": 1840,
+      "shake": true,
+      "pulse": 0.05,
+      "fill": 0.95,
+      "narration": "The largest number belongs to Stephenson two dash eighteen. But it is the shakiest one.",
+      "narrationDe": "Die größte Zahl hat Stephenson zwei achtzehn. Aber sie ist die wackeligste.",
+      "narrationTr": "En büyük sayı Stephenson 2-18'in. Ama en sallantılı olan da o.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s096",
+      "type": "film",
+      "shot": "compare",
+      "items": [
+        {
+          "label": "Stephenson 2-18 ?",
+          "r": 1840
+        },
+        {
+          "label": "WOH G64",
+          "r": 1540
+        },
+        {
+          "label": "VY Canis Majoris",
+          "r": 1420
+        }
+      ],
+      "narration": "W O H G sixty-four stands on firmer ground, and VY Canis Majoris on the firmest.",
+      "narrationDe": "W O H G vierundsechzig steht fester, VY Canis Majoris am festesten.",
+      "narrationTr": "WOH G64 daha sağlam bir zeminde, VY Canis Majoris ise en sağlamında.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s097",
+      "type": "film",
+      "shot": "resize",
+      "from": 1420,
+      "to": 1840,
+      "pulse": 0.12,
+      "fill": 0.75,
+      "narration": "And one better distance could change the order again.",
+      "narrationDe": "Und eine bessere Entfernung könnte alles wieder ändern.",
+      "narrationTr": "Ve daha iyi tek bir uzaklık ölçümü sırayı yeniden değiştirebilir.",
+      "seconds": 3.7
+    },
+    {
+      "id": "s098",
+      "type": "clip",
+      "source": "pexels",
+      "query": "scientist computer night | control room screens",
+      "fallback": "telescope mirror engineers",
+      "narration": "That is not a failure. That is what it looks like when we are still discovering.",
+      "narrationDe": "Das ist kein Scheitern. So sieht es aus, wenn wir noch entdecken.",
+      "narrationTr": "Bu bir başarısızlık değil. Hâlâ keşfediyor olmak böyle görünür.",
+      "seconds": 5.41
+    },
+    {
+      "id": "s099",
+      "type": "film",
+      "shot": "cloud",
+      "look": "hidden",
+      "hit": true,
+      "narration": "Maybe the largest star of all is still hiding in the dust, without a name.",
+      "narrationDe": "Vielleicht steckt der größte Stern noch namenlos im Staub.",
+      "narrationTr": "Belki de en büyük yıldız hâlâ tozun içinde, isimsiz saklanıyor.",
+      "seconds": 5.03
+    },
+    {
+      "id": "s100",
+      "type": "film",
+      "shot": "hillclose",
+      "sky": "orion",
+      "narration": "Tonight, look up at that orange point in Orion. It has no edge, and it is still moving.",
+      "narrationDe": "Schau heute Nacht zu dem orangen Punkt im Orion. Er hat keinen Rand und bewegt sich noch.",
+      "narrationTr": "Bu gece Orion'daki o turuncu noktaya bak. Bir kenarı yok ve hâlâ hareket ediyor.",
+      "seconds": 5.86
+    },
+    {
+      "id": "s101",
+      "type": "film",
+      "shot": "resize",
+      "from": 700,
+      "to": 700,
+      "shake": true,
+      "speed": 4,
+      "fill": 1.3,
+      "music": "dread",
+      "narration": "One day, it will do what every one of these giants must do.",
+      "narrationDe": "Eines Tages tut er, was all diese Riesen tun müssen.",
+      "narrationTr": "Bir gün bu devlerin hepsinin yapmak zorunda olduğu şeyi yapacak.",
+      "seconds": 4.08
+    },
+    {
+      "id": "s102",
+      "type": "film",
+      "shot": "resize",
+      "from": 700,
+      "to": 700,
+      "collapse": true,
+      "hit": true,
+      "music": "dread",
+      "narration": "Its core will collapse in less than a second. What happens next is our next story, on Stellarcane.",
+      "narrationDe": "Sein Kern stürzt in unter einer Sekunde zusammen. Was dann geschieht, erzählen wir als Nächstes, auf Stellarcane.",
+      "narrationTr": "Çekirdeği bir saniyeden kısa sürede çökecek. Sonrasında ne olduğu bir sonraki hikâyemiz, Stellarcane'de.",
+      "seconds": 6.55
+    }
+  ]
+}

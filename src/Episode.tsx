@@ -82,10 +82,10 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
 );
 
 /** What the viewer is looking at: real NASA image, or 3D animation (and whether it is to scale). */
-const FILM_TAG = { starflight: "REAL STAR POSITIONS · HIPPARCOS", hill: "ILLUSTRATION", hillclose: "ILLUSTRATION", camp: "ILLUSTRATION", shore: "IMAGINED VIEW", jet: "IMAGINED VIEW · NOT TO SCALE", pull: "TRUE RELATIVE SIZE", dive: "ILLUSTRATION", swallow: "STAR AND ORBITS TO SCALE", limb: "ILLUSTRATION", infrared: "ILLUSTRATION", edge: "ILLUSTRATION", compare: "TRUE RELATIVE SIZE" } as const;
+const FILM_TAG = { starflight: "REAL STAR POSITIONS · HIPPARCOS", hill: "ILLUSTRATION", hillclose: "ILLUSTRATION", camp: "ILLUSTRATION", shore: "IMAGINED VIEW", jet: "IMAGINED VIEW · NOT TO SCALE", pull: "TRUE RELATIVE SIZE", dive: "ILLUSTRATION", swallow: "STAR AND ORBITS TO SCALE", limb: "ILLUSTRATION", infrared: "ILLUSTRATION", edge: "ILLUSTRATION", compare: "TRUE RELATIVE SIZE", cloud: "ILLUSTRATION", resize: "ILLUSTRATION", point: "ILLUSTRATION", cluster: "ILLUSTRATION" } as const;
 const tagFor = (scene: Scene, asset?: AssetEntry): string | null => {
   const hasAsset = !!asset;
-  if (scene.type === "film") return FILM_TAG[scene.shot];
+  if (scene.type === "film") return scene.tag ?? FILM_TAG[scene.shot];
   if (scene.type === "clip") return asset ? (asset.real ?? "REAL IMAGE · NASA") : null;
   if (scene.type === "scene3d") {
     const toScale = scene.toScale ?? (scene.shot !== "orbit" && scene.shot !== "crowd");

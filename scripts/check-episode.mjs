@@ -39,7 +39,7 @@ for (const sh of shorts) {
 }
 const catalog = [...readFileSync("src/three/bodies.ts", "utf8").matchAll(/^ {2}(\w+): \{ name:/gm)].map((m) => m[1]);
 const TYPES = ["title", "image", "fact", "outro", "scene3d", "sky", "film", "clip"];
-const FILM = ["starflight", "hill", "hillclose", "camp", "shore", "jet", "pull", "dive", "swallow", "limb", "infrared", "edge", "compare"];
+const FILM = ["starflight", "hill", "hillclose", "camp", "shore", "jet", "pull", "dive", "swallow", "limb", "infrared", "edge", "compare", "cloud", "resize", "point", "cluster"];
 const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd", "engulf", "fill"];
 for (const s of ep.scenes ?? []) {
   if (!TYPES.includes(s.type)) errors.push(`${s.id}: bilinmeyen sahne türü "${s.type}"`);
@@ -61,7 +61,7 @@ for (const s of ep.scenes ?? []) {
 if (!isTest(id) && !existsSync(path.join(ROOT, id, "sources.md"))) errors.push("sources.md yok. Kaynaksız bölüm yayınlanmaz.");
 
 // ---------- 2) variety inside the episode ----------
-const sig = (s) => (s.type === "film" ? `film:${s.shot}${s.shot === "starflight" ? `-${s.from ?? 0}` : ""}` : s.type === "scene3d" ? `3d:${s.shot}${s.view ? `-${s.view}` : ""}` : s.graphic ? `fact-${s.graphic.kind}` : s.type);
+const sig = (s) => (s.type === "film" ? `film:${s.shot}${s.shot === "starflight" ? `-${s.from ?? 0}` : s.look ? `-${s.look}` : ""}` : s.type === "scene3d" ? `3d:${s.shot}${s.view ? `-${s.view}` : ""}` : s.graphic ? `fact-${s.graphic.kind}` : s.type === "clip" ? `clip:${s.query}` : s.type);
 const subject = (s) =>
   [sig(s), s.body, s.orbiter, ...(s.bodies ?? []), s.query, s.nasaId]
     .filter(Boolean)

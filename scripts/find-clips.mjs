@@ -12,8 +12,10 @@ const file = path.join(dir, "assets.json");
 const assets = existsSync(file) ? JSON.parse(await readFile(file, "utf8")) : {};
 const KEY = process.env.PEXELS_API_KEY;
 const NASA = "https://images-api.nasa.gov";
-const BLOCK = /astronaut|portrait|crew|people|logo|insignia|interview|briefing|press conference|launch|podcast|trailer|copyright|©|courtesy of/i;
+const BLOCK = /astronaut|portrait|crew|people|logo|insignia|interview|briefing|press conference|launch|podcast|trailer|what'?s up|this week|report|skywatching|sounds? (from|of)|sonif|anniversary|webinar|lecture|copyright|©|courtesy of/i;
+const DRAWN = /annotated|label(l)?ed|diagram|chart|\bmap\b|inset|infographic|comparison|locator|side.by.side/i;
 const notes = [];
+const used = new Set();
 const get = async (url, headers = {}) => {
   const r = await fetch(url, { headers: { "User-Agent": "stellarcane", ...headers } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
@@ -21,6 +23,25 @@ const get = async (url, headers = {}) => {
 };
 const words = (t) => new Set(t.toLowerCase().split(/\W+/).filter((w) => w.length > 2));
 const score = (q, t) => { const a = words(q), b = words(t); return [...a].filter((w) => b.has(w)).length / a.size; };
+/** "a b c | d e" -> [a b c, d e, a b, a, d]: NASA only answers when every word matches, so shorter versions follow. */
+const versions = (q) => {
+  const all = q.split("|").map((x) => x.trim().split(/\s+/));
+  const out = all.map((w) => w.join(" "));
+  for (let n = 3; n >= 2; n--) for (const w of all) if (w.length > n) out.push(w.slice(0, n).join(" "));
+  return [...new Set(out)];
+};
+const nasaItems = async (q, media) => {
+  for (const v of versions(q)) {
+    const r = await get(`${NASA}/search?q=${encodeURIComponent(v)}&media_type=${media}&page_size=60`);
+    if (r.collection.items.length) return { v, items: r.collection.items };
+  }
+  return { v: q, items: [] };
+};
+/** Average brightness (0-255) of a picture on the web, to match the dark look of the episode. */
+const luma = (url) => {
+  const o = execFileSync("ffmpeg", ["-nostdin", "-hide_banner", "-loglevel", "error", "-i", url, "-vf", "scale=32:18,format=gray", "-frames:v", "1", "-f", "rawvideo", "-"]);
+  return o.reduce((a, b) => a + b, 0) / Math.max(1, o.length);
+};
 const save = async (url, name) => {
   const r = await fetch(encodeURI(decodeURI(url.replace(/^http:/, "https:"))));
   if (!r.ok) throw new Error(`${r.status} ${url}`);
@@ -28,20 +49,20 @@ const save = async (url, name) => {
 };
 const probe = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString().trim());
 /** Cuts the needed seconds, skipping the title card at the start, and removes the sound. */
-const cut = (src, out, need) => {
+const cut = (src, out, need, grade = "") => {
   const len = probe(src);
   if (len < need) throw new Error(`too short: ${len.toFixed(1)} s`);
   const from = Math.min(len - need, len > need + 8 ? len * 0.3 : 0);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(from), "-i", src, "-t", String(need), "-an", "-r", String(ep.fps), "-vf", "scale='min(1920,iw)':-2", "-c:v", "libx264", "-crf", "16", "-g", "12", "-pix_fmt", "yuv420p", out]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(from), "-i", src, "-t", String(need), "-an", "-r", String(ep.fps), "-vf", `scale='min(1920,iw)':-2${grade}`, "-c:v", "libx264", "-crf", "16", "-g", "12", "-pix_fmt", "yuv420p", out]);
 };
 
+const text = (d) => `${d.title} ${d.description ?? ""} ${(d.keywords ?? []).join(" ")}`;
 const fromNasaVideo = async (s, need) => {
-  const r = s.clipId ? await get(`${NASA}/search?nasa_id=${encodeURIComponent(s.clipId)}`) : await get(`${NASA}/search?q=${encodeURIComponent(s.query)}&media_type=video&page_size=60`);
-  const list = r.collection.items
+  const { v, items } = s.clipId ? { v: "", items: (await get(`${NASA}/search?nasa_id=${encodeURIComponent(s.clipId)}`)).collection.items } : await nasaItems(s.query, "video");
+  const list = items
     .map((i) => i.data[0])
-    .filter((d) => s.clipId || !BLOCK.test(`${d.title} ${d.description ?? ""} ${(d.keywords ?? []).join(" ")}`))
-    .map((d) => ({ d, k: score(s.query, `${d.title} ${d.description ?? ""} ${(d.keywords ?? []).join(" ")}`) }))
-    .filter((x) => s.clipId || x.k >= 0.5)
+    .filter((d) => s.clipId || (!BLOCK.test(text(d)) && !used.has(d.nasa_id)))
+    .map((d) => ({ d, k: s.clipId ? 1 : score(v, text(d)) + score(v, d.title) }))
     .sort((a, b) => b.k - a.k);
   for (const { d } of list.slice(0, 5)) {
     try {
@@ -61,26 +82,51 @@ const fromNasaVideo = async (s, need) => {
 };
 const fromPexels = async (s, need) => {
   if (!KEY) return void console.warn(`! ${s.id}: PEXELS_API_KEY yok, Pexels atlandı`);
-  const r = await get(`https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(s.query)}&per_page=30&orientation=landscape&size=large`, { Authorization: KEY });
-  for (const v of (r.videos ?? []).filter((v) => v.duration >= need).slice(0, 4)) {
-    const f = v.video_files.filter((x) => x.file_type === "video/mp4" && x.width >= 1920).sort((a, b) => a.width - b.width)[0];
-    if (!f) continue;
-    try {
-      await save(f.link, `tmp-${s.id}.mp4`);
-      cut(path.join(dir, `tmp-${s.id}.mp4`), path.join(dir, `clip-${s.id}.mp4`), need);
-      return { file: `clip-${s.id}.mp4`, video: true, title: s.query, nasaId: `pexels-${v.id}`, credit: `Video: ${v.user.name} / Pexels`, real: "REAL FOOTAGE", link: v.url };
-    } catch (e) {
-      console.warn(`! ${s.id}: pexels ${v.id}: ${e.message}`);
-    } finally {
-      await rm(path.join(dir, `tmp-${s.id}.mp4`), { force: true });
+  for (const q of versions(s.query)) {
+    const r = await get(`https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(q)}&per_page=30&orientation=landscape&size=large`, { Authorization: KEY });
+    const list = (r.videos ?? []).filter((v) => v.duration >= need && !used.has(v.id)).slice(0, 10);
+    // the first results fit the words best; among them a dark picture suits the film look ("tone": "any" switches this off)
+    const rank = list.map((v, i) => {
+      let l = 90;
+      if (s.tone !== "any") try { l = luma(v.image); } catch { /* keep the default */ }
+      return { v, k: i * 7 + (s.tone === "any" ? 0 : Math.max(0, l - 70)) };
+    }).sort((a, b) => a.k - b.k).slice((s.pick ?? 1) - 1);
+    for (const { v } of rank.slice(0, 4)) {
+      const f = v.video_files.filter((x) => x.file_type === "video/mp4" && x.width >= 1920 && x.width <= 2600).sort((a, b) => a.width - b.width)[0];
+      if (!f) continue;
+      try {
+        await save(f.link, `tmp-${s.id}.mp4`);
+        cut(path.join(dir, `tmp-${s.id}.mp4`), path.join(dir, `clip-${s.id}.mp4`), need, s.tone === "any" ? "" : ",eq=contrast=1.10:brightness=-0.03:saturation=0.90");
+        used.add(v.id);
+        return { file: `clip-${s.id}.mp4`, video: true, title: q, nasaId: `pexels-${v.id}`, credit: `Video: ${v.user.name} / Pexels`, real: "STOCK FOOTAGE", link: v.url };
+      } catch (e) {
+        console.warn(`! ${s.id}: pexels ${v.id}: ${e.message}`);
+      } finally {
+        await rm(path.join(dir, `tmp-${s.id}.mp4`), { force: true });
+      }
     }
   }
 };
+/** A picture chosen by hand: "photo": { "nasaId" } or { "url", "credit", "real", "link", "title" }. */
+const fromPhoto = async (s) => {
+  if (!s.photo?.url) return;
+  await save(s.photo.url, `img-${s.id}.jpg`);
+  const { url, ...rest } = s.photo;
+  return { file: `img-${s.id}.jpg`, nasaId: "photo", ...rest, link: s.photo.link ?? url };
+};
 const fromNasaPhoto = async (s) => {
-  const q = s.fallback ?? s.query;
-  const r = await get(`${NASA}/search?q=${encodeURIComponent(q)}&media_type=image&page_size=60`);
-  const d = r.collection.items.map((i) => i.data[0]).find((d) => !BLOCK.test(`${d.title} ${d.description ?? ""}`) && !/artist'?s? (concept|impression|rendering)/i.test(`${d.title} ${d.description ?? ""}`));
+  let d;
+  if (s.photo?.nasaId) d = (await get(`${NASA}/search?nasa_id=${encodeURIComponent(s.photo.nasaId)}`)).collection.items[0]?.data[0];
+  if (!d) {
+    const { v, items } = await nasaItems(s.fallback ?? s.query, "image");
+    d = items
+      .map((i) => i.data[0])
+      .filter((x) => !BLOCK.test(text(x)) && !DRAWN.test(text(x)) && !used.has(x.nasa_id) && !/artist'?s? (concept|impression|rendering)|illustration/i.test(text(x)))
+      .map((x, i) => ({ x, k: 2 * score(v, x.title) + score(v, text(x)) - i * 0.02 }))
+      .sort((a, b) => b.k - a.k)[0]?.x;
+  }
   if (!d) return;
+  used.add(d.nasa_id);
   const m = await get(`${NASA}/asset/${encodeURIComponent(d.nasa_id)}`);
   const h = m.collection.items.map((i) => i.href);
   const url = ["~large.jpg", "~orig.jpg", "~medium.jpg"].map((e) => h.find((x) => x.endsWith(e))).find(Boolean);
@@ -89,12 +135,16 @@ const fromNasaPhoto = async (s) => {
   return { file: `img-${s.id}.jpg`, title: d.title, nasaId: d.nasa_id, credit: `Image: NASA${d.center ? ` / ${d.center}` : ""}`, real: "REAL IMAGE · NASA", link: `https://images.nasa.gov/details/${d.nasa_id}` };
 };
 
+if (!KEY && ep.scenes.some((s) => s.source === "pexels")) {
+  console.error("✗ Bu bölüm Pexels görüntüsü istiyor ama PEXELS_API_KEY bulunamadı. GitHub'da Settings → Secrets and variables → Actions → New repository secret ile ekle.");
+  process.exit(1);
+}
 await mkdir(dir, { recursive: true });
 const timing = existsSync(path.join(dir, "timing.json")) ? JSON.parse(await readFile(path.join(dir, "timing.json"), "utf8")).scenes : {};
 let missing = 0;
 for (const s of ep.scenes.filter((s) => s.type === "clip")) {
   const need = (timing[s.id]?.duration ?? s.seconds) + 0.8;
-  const order = s.source === "pexels" ? [fromPexels, fromNasaVideo, fromNasaPhoto] : [fromNasaVideo, fromPexels, fromNasaPhoto];
+  const order = s.photo ? [fromPhoto, fromNasaPhoto] : s.source === "pexels" ? [fromPexels, fromNasaVideo, fromNasaPhoto] : [fromNasaVideo, fromPexels, fromNasaPhoto];
   let hit;
   for (const f of order) {
     try { hit = await f(s, need); } catch (e) { console.warn(`! ${s.id}: ${e.message}`); }

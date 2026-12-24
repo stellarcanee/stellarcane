@@ -22,7 +22,29 @@ export type SceneBase = {
 export type FilmScene = SceneBase & {
   type: "film";
   /** hill / hillclose = person under the night sky · camp = ice-age camp · shore = person facing the giant star · jet = airliner over the star · pull = Sun vanishes before the giant · dive = flight through the stars */
-  shot: "starflight" | "hill" | "hillclose" | "camp" | "shore" | "jet" | "pull" | "dive" | "swallow" | "limb" | "infrared" | "edge" | "compare";
+  shot: "starflight" | "hill" | "hillclose" | "camp" | "shore" | "jet" | "pull" | "dive" | "swallow" | "limb" | "infrared" | "edge" | "compare" | "cloud" | "resize" | "point" | "cluster";
+  /** cloud: which kind of gas and dust (list in film/render_film.py), other shape with another seed */
+  look?: string;
+  seed?: number;
+  /** right-top label, if the usual one of the shot does not fit */
+  tag?: string;
+  /** resize, limb, compare, hill: settings read by film/render_film.py */
+  tint?: number | number[];
+  count?: boolean;
+  label?: string;
+  limit?: number;
+  limitLabel?: string;
+  halo?: number;
+  toggle?: boolean;
+  lap?: boolean;
+  pulse?: number;
+  shake?: boolean;
+  collapse?: boolean;
+  fill?: number;
+  speed?: number;
+  drift?: boolean;
+  ball?: boolean;
+  out?: boolean;
   sky?: "orion" | "milkyway";
   mark?: string;
   ratio?: number;
@@ -35,10 +57,10 @@ export type FilmScene = SceneBase & {
   labels?: "in" | "on";
   sun?: "in" | "on";
   lines?: boolean;
-  items?: { label: string; r: number }[];
+  items?: { label: string; r: number; text?: string; tint?: number }[];
 };
 /** Real footage, found by scripts/find-clips.mjs (NASA first, then Pexels). `fallback` = NASA photo search if no footage fits. */
-export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string };
+export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string; tone?: "any"; pick?: number; photo?: { nasaId?: string; url?: string; credit?: string; real?: string; link?: string; title?: string } };
 
 export type TitleScene = SceneBase & { type: "title"; text: string; subtitle?: string };
 export type ImageScene = SceneBase & {
@@ -107,6 +129,8 @@ export type VideoConfig = {
   format?: "long" | "short";
   /** Test episode: skips the length and variety rules. */
   pilot?: boolean;
+  /** every film scene shows another side of the star */
+  vary?: boolean;
   /** 2–3 vertical Shorts cut from this episode. Scene order is free (a later scene can be the hook). */
   shorts?: ShortDef[];
   /** Old form with a single Short; still accepted. */

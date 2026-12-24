@@ -5,7 +5,7 @@
 import sys, os, json, math, subprocess, glob, shutil
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); FPS=24; XF=12
 SIZE={'wide':(1920,1080),'tall':(1080,1920)}
-SLOW={'shore':6,'jet':12,'hillclose':10,'infrared':10}            # pictures per parallel job
+SLOW={'shore':6,'jet':12,'hillclose':10,'infrared':10,'cloud':40}            # pictures per parallel job
 def episode(ep): d=os.path.join(ROOT,'public','episodes',ep); return d,json.load(open(os.path.join(d,'video.json')))
 def frames(d,s):
     t=os.path.join(d,'timing.json'); sec=json.load(open(t))['scenes'][s['id']]['duration'] if os.path.exists(t) else s['seconds']; return round(sec*FPS)+XF+2
@@ -21,9 +21,11 @@ def folder(d,s,fmt): return os.path.join(d,'film',f'{s["id"]}-{fmt}')
 
 if sys.argv[1]=='plan':
     d,c=episode(sys.argv[2]); assert c['fps']==FPS or not wanted(c),'Film sahnesi olan bölümde fps 24 olmalı'; jobs=[]
-    prev='--preview' in sys.argv
+    prev='--preview' in sys.argv; W0=wanted(c); k=1.0   # GitHub allows 256 jobs in one matrix: longer parts if there would be more than 240
+    cnt=lambda k:sum(min(12,max(1,math.ceil(frames(d,s)/(SLOW[s['shot']]*k)))) if s['shot'] in SLOW else 1 for s,_ in W0)
+    while not prev and cnt(k)>240: k*=1.1
     for s,fmt in wanted(c):
-        n=frames(d,s); step=0 if prev else SLOW.get(s['shot'],0); N=max(1,math.ceil(n/step)) if step else 1; N=min(N,12); e=[round(n*i/N) for i in range(N+1)]
+        n=frames(d,s); step=0 if prev else SLOW.get(s['shot'],0)*k; N=max(1,math.ceil(n/step)) if step else 1; N=min(N,12); e=[round(n*i/N) for i in range(N+1)]
         jobs+=[{'scene':s['id'],'fmt':fmt,'a':e[i],'b':e[i+1]} for i in range(N)]
     print(json.dumps(jobs)); sys.exit()
 if sys.argv[1]=='join':
@@ -81,6 +83,7 @@ def skyplate(kind):
     from sky import sky,BETELGEUSE; return sky(kind),(BETELGEUSE if kind=='orion' else (1890,1640))
 def skyview(p,z,pt,X,Y): return cv2.warpAffine(p,np.float32([[z,0,X-z*pt[0]],[0,z,Y-z*pt[1]]]),(W,H),flags=cv2.INTER_AREA if z<.9 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 K=lambda i:i/max(1,N-1)
+VAR=(int(''.join(c for c in SID if c.isdigit()) or 0)*37)%100*.31 if CFG.get('vary') else 0   # every scene shows another side of the star
 STEP=int(os.environ.get('FILM_STEP','1')); FR=range(A,B,STEP) if STEP<999 else [A+int((B-A)*.6)]   # FILM_STEP=2: quick draft, every second picture
 shot=P['shot']; sys.path.insert(0,HERE)
 
@@ -104,6 +107,9 @@ def hill():
         if not close: meteor(im,f,14,W*.86,150)
         if close: q=os.path.join(TMP,'p.png'); import shots; shots.shot(S,q,f+1); plate=rgba(q,.9)
         k=pw/plate.shape[1]; im=over(im,plate,k*(1+(.06 if close else .10)*u),plate.shape[1]/2,plate.shape[0]*.72,W/2-14*u,H*.72+(22*u if not close else 0))
+        if P.get('ball') and not close:
+            if f==FR[0]: ball=star(((700,700,g*.012,.4+g*.004,1000,0,0,2800,350,350,0,1) for g in FR),700,700)
+            zz=1+.10*u; fx,fy,ph=(W*.603,H*.715,H*.205) if WIDE else (W*.60,H*.735,H*.150); fx,fy=W/2+(fx-W/2)*zz-14*u,H*.72+(fy-H*.72)*zz+22*u; ph*=zz; b=bloom(cv2.resize(next(ball),(W,H)),0) if 0 else next(ball); m2=1.0*ph*1.4/700; bx,by=fx-(1.75 if WIDE else 1.35)*ph,fy-ph*.47; glow(im,bx,by,ph*1.1,(255,96,28),.55); q=cv2.warpAffine(b,np.float32([[m2,0,bx-350*m2],[0,m2,by-350*m2]]),(W,H),flags=cv2.INTER_AREA); dd=np.hypot(xx-bx,yy-by)/(ph*.5); k2=np.clip((1.02-dd)/.04,0,1)[...,None]; im=np.clip(im*(1-k2)+q*np.where(dd<1.35,1,0)[...,None],0,255).astype(np.uint8)
         m=P.get('mark')
         if m: im=ring(im,X,Y,46 if len(m)>1 else 60,m.upper(),ease((f-9)/7))
         yield f,finish(im,f)
@@ -125,9 +131,9 @@ def infrared(): # the person looks up; a wave turns the sky infrared, the dust o
         if al>0: im=ring(im,X,Y,84,P.get('mark','HIDDEN GIANT').upper(),al,(255,255,255))
         yield f,finish(im,f)
 def edge(): # from the whole star to its rim: the sharp line dissolves into gas
-    R=P.get('size',1800); v0=(3.5 if WIDE else 2.5)*R; v1=(.20 if WIDE else .12)*R; an=math.radians(62 if WIDE else 68); L=[]
+    R=P.get('size',1800); v0=(3.5 if WIDE else 2.5)*R; v1=(.20 if WIDE else .12)*R; an=math.radians((62 if WIDE else 68)+(0 if not VAR else (VAR*50)%56-28)); L=[]; out=P.get('out')
     for f in range(N):
-        e=.80*ease(K(f)/.72)+.20*K(f); v=v0*(v1/v0)**e; k=1-(v-v1)/(v0-v1); k=k**1.0; L.append((W,H,.5+f*.012,.9+f*.0006,R,R*math.cos(an)*k*1.002,R*math.sin(an)*k*1.002,v,W*.5,H*(.5 if WIDE else .44),0,2))
+        x=1-K(f) if out else K(f); e=.80*ease(x/.72)+.20*x; v=v0*(v1/v0)**e; k=1-(v-v1)/(v0-v1); k=k**1.0; L.append((W,H,VAR+.5+f*.012,.9+VAR+f*.0006,R,R*math.cos(an)*k*1.002,R*math.sin(an)*k*1.002,v,W*.5,H*(.5 if WIDE else .44),0,2))
     for f,im in zip(FR,star([L[i] for i in FR],W,H)): yield f,finish(bloom(im,.16,190),f)
 def camp():
     import shots; sp,pt=skyplate('milkyway'); pw=int(W*(1.12 if WIDE else 1.2))//2*2; q=[os.path.join(HERE,'.cache',f'{EP}-{SID}-{FMT}-{k}.png') for k in('on','off')]
@@ -207,22 +213,96 @@ def swallow(): # a star takes the Sun's place and grows to its real size across 
                 if au>4: lab.append((n,x,y-36,28 if WIDE else 32,1,(255,255,255)))
         yield f,finish(label(im,lab),f)
 def limb(): # slow flight along the edge of the giant
-    R=P.get('size',1800); v=(.34 if WIDE else .22)*R; g=star(((W,H,.9+f*.010,1.1+.05*K(f),R,v*(.10-.16*K(f)),R*.995,v*(1.06-.10*K(f)),W*.5,H*(.60-.05*K(f)) if WIDE else H*(.52-.04*K(f)),0,1) for f in FR),W,H)
-    for f in FR: yield f,finish(bloom(next(g),.22,170),f)
+    R=P.get('size',1800); v=(.34 if WIDE else .22)*R; sp=P.get('speed',1); g=star(((W,H,VAR+.9+f*.010*sp,1.1+VAR+.05*K(f),R,v*(.10-.16*K(f)),R*.995,v*(1.06-.10*K(f)),W*.5,H*(.60-.05*K(f)) if WIDE else H*(.52-.04*K(f)),0,1) for f in FR),W,H)
+    for f in FR: yield f,finish(bloom(tint(next(g),P.get('tint',0)),.22,170),f)
 def compare(): # stars side by side in the same scale: "items": [{"label","r"}]
     it=P['items']; m=max(q['r'] for q in it); n=len(it); cell=(W/n,H) if WIDE else (W,H*.62/n); d1=min(cell[0]*.80,cell[1]*(.62 if WIDE else .72)); g=[]
     for i,q in enumerate(it):
-        d=d1*q['r']/m; c=int(d*1.34)//2*2; X=(i+.5)*W/n if WIDE else W/2; Y=H*.42 if WIDE else H*.17+(i+.5)*cell[1]; g.append((q,d,c,X,Y,star(((c,c,f*.012+i*3,.4+i*1.3+f*.0012,q['r'],0,0,2*q['r']*c/d,c/2,c/2,0,1) for f in FR),c,c)))
+        d=d1*q['r']/m; c=int(d*1.34)//2*2; X=(i+.5)*W/n if WIDE else W/2; Y=H*.42 if WIDE else H*.17+(i+.5)*cell[1]; g.append((q,d,c,X,Y,star(((c,c,VAR+f*.012+i*3,.4+VAR+i*1.3+f*.0012,q['r'],0,0,2*q['r']*c/d,c/2,c/2,0,1) for f in FR),c,c)))
     for f in FR:
         im=np.full((H,W,3),(3,4,10),np.uint8); lab=[]
         for i,(q,d,c,X,Y,s) in enumerate(g):
-            t=next(s).astype(np.float32); a=ease((f-3-i*13)/12); gy,gx=np.mgrid[0:c,0:c]-c/2+.5; rr=np.hypot(gx,gy); t*=(np.clip((c/2-rr)/(c*.10),0,1)*a)[...,None]; x0,y0=int(X-c/2),int(Y-c/2+(1-a)*30); u0,v0=max(0,-x0),max(0,-y0); w,h=min(c,W-x0)-u0,min(c,H-y0)-v0; r=im[y0+v0:y0+v0+h,x0+u0:x0+u0+w]; r[:]=np.maximum(r,np.clip(t[v0:v0+h,u0:u0+w],0,255).astype(np.uint8))
-            y=(H*.42+d1/2+70) if WIDE else Y+d/2+44; lab+=[(q['label'].upper(),X,y,30 if WIDE else 34,a,GOLD),(f"{q['r']:,} SUNS WIDE",X,y+54,50 if WIDE else 54,a,(255,255,255))]
+            t=tint(next(s),q.get('tint',0)).astype(np.float32); a=ease((f-3-i*13)/12); gy,gx=np.mgrid[0:c,0:c]-c/2+.5; rr=np.hypot(gx,gy); t*=(np.clip((c/2-rr)/(c*.10),0,1)*a)[...,None]; x0,y0=int(X-c/2),int(Y-c/2+(1-a)*30); u0,v0=max(0,-x0),max(0,-y0); w,h=min(c,W-x0)-u0,min(c,H-y0)-v0; r=im[y0+v0:y0+v0+h,x0+u0:x0+u0+w]; r[:]=np.maximum(r,np.clip(t[v0:v0+h,u0:u0+w],0,255).astype(np.uint8))
+            y=(H*.42+d1/2+70) if WIDE else Y+d/2+44; lab+=[(q['label'].upper(),X,y,30 if WIDE else 34,a,GOLD),(q.get('text',f"{q['r']:,} SUNS WIDE").upper(),X,y+54,50 if WIDE else 54,a,(255,255,255))]
         yield f,finish(label(bloom(im,.14,190),lab),f)
 def starflight(): # real stars at measured distances, see film/starflight.py
     import starflight as sf
     for f,im in sf.frames(P,W,H,N-XF-2,FR,FPS): yield f,finish(im,f)
-FN={'infrared':infrared,'edge':edge,'starflight':starflight,'swallow':swallow,'limb':limb,'compare':compare,'hill':hill,'hillclose':hill,'camp':camp,'shore':shore,'jet':jet,'pull':pull,'dive':dive}
+# ---- tools that build a scene from settings in video.json: cloud, resize, point, cluster ----
+def tint(im,k): # k=0 cool red star, k=1 hot blue star
+    if k<=0: return im
+    b=im[...,::-1].astype(np.float32); b[...,1]=b[...,1]*.55+b[...,2]*.42; b[...,0]=b[...,0]*.75+b[...,1]*.25; r=im.astype(np.float32); w=4*k*(1-k); m=r*(1-k)+b*k; lum=im.max(2,keepdims=True).astype(np.float32); return np.clip(m*(1-.55*w)+lum*np.array([1,.86,.62],np.float32)*.95*w,0,255).astype(np.uint8)
+def clouds(rows):
+    exe=os.path.join(HERE,'.cache','cloud')
+    if not os.path.exists(exe): t=f'{exe}.{os.getpid()}'; subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp',os.path.join(HERE,'cloud.c'),'-o',t,'-lm'],check=True); os.replace(t,exe)
+    w,h=W//2,H//2; p=subprocess.Popen([exe],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    for r in rows:
+        p.stdin.write((f'{w} {h} '+' '.join(f'{v:.5f}' if i!=13 else str(int(v)) for i,v in enumerate(r))+'\n').encode()); p.stdin.flush(); im=np.frombuffer(p.stdout.read(w*h*3),np.uint8).reshape(h,w,3)
+        im=cv2.bilateralFilter(im,5,26,2.2); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC); yield cv2.addWeighted(im,1.25,cv2.GaussianBlur(im,(0,0),2.2),-.25,0)
+    p.stdin.close(); p.wait()
+RED,ORANGE,BLUE,DEEP=(1,.30,.08),(1,.46,.10),(.42,.62,1.7),(1,.20,.045)
+# look: camera from -> to, field of view, star radius, star colour, star light from -> to, mode, density from -> to, cover from -> to, scale, r0, r1, flow, dust colour, ambient, stars, seed
+LOOK={
+ 'dust':   ((0,.5,-3.6),(.25,.1,-1.7),58,.05,RED,.7,.9,0,1.3,1.5,.36,.40,1.9,0,0,.05,(.80,.66,.55),(.010,.012,.024),1,1),
+ 'hidden': ((0,.2,-2.9),(.15,.05,-2.0),58,.05,DEEP,.35,.75,0,2.2,1.7,.42,.36,2.2,0,0,.04,(.8,.6,.5),(.006,.009,.02),1,9),
+ 'cocoon': ((-1.6,.5,-5.6),(.9,.3,-4.5),42,.55,ORANGE,.5,.55,1,1.3,1.3,.34,.34,1.9,.8,2.7,0,(.9,.75,.6),(.004,.004,.01),1,2),
+ 'fading': ((.3,.4,-4.7),(.1,.3,-5.1),42,.62,ORANGE,.7,.22,1,.3,1.7,.18,.44,1.9,.8,2.6,0,(.8,.66,.55),(.004,.004,.01),1,6),
+ 'clearing':((.1,.3,-5.1),(.5,.2,-4.3),42,.62,ORANGE,.24,.7,1,1.7,.35,.44,.18,1.9,.8,2.6,0,(.9,.72,.55),(.004,.004,.01),1,6),
+ 'outflow':((0,.5,-5.6),(1.2,.4,-5.0),42,.8,ORANGE,.42,.5,2,1.3,1.8,.32,.38,2.6,0,3.3,.55,(.9,.7,.5),(0,0,0),1,3),
+ 'push':   ((1.7,.3,-3.4),(1.2,.5,-3.0),46,.9,ORANGE,.5,.7,2,1.6,2.0,.36,.42,3.0,0,3.0,.9,(.9,.7,.5),(0,0,0),1,8),
+ 'nursery':((0,.3,-3.8),(.4,.2,-2.7),50,.11,BLUE,.6,.6,0,1.0,1.0,.30,.30,1.7,0,0,.03,(.8,.8,.95),(.020,.008,.020),1,4),
+ 'veil':   ((.9,.3,-2.6),(.3,.1,-1.9),56,.30,RED,.5,.5,1,1.9,.7,.44,.26,2.4,.35,2.6,0,(.9,.62,.5),(.006,.003,.006),1,12),
+ 'inside': ((0,.1,-2.9),(0,0,-1.1),62,0,ORANGE,.30,.50,0,.9,1.7,.40,.50,1.7,0,0,.08,(1,.60,.42),(.07,.011,.003),0,5),
+ 'fly':    ((.6,.4,-3.0),(-.3,-.1,-.9),70,0,ORANGE,.42,.55,0,1.3,1.5,.32,.40,2.4,0,0,.10,(1,.58,.36),(.045,.007,.002),0,15),
+ 'core':   ((0,0,-2.6),(0,0,-1.25),58,.34,(1.3,.85,.45),.5,1.0,1,.55,.40,.34,.30,2.6,.30,2.4,0,(1,.55,.3),(.03,.004,.001),0,7),
+ 'shade':  ((.5,.2,-4.6),(-.2,.1,-4.4),40,.95,ORANGE,.35,.25,1,.2,3.6,.10,.56,1.5,1.0,2.0,0,(.55,.42,.36),(.004,.004,.008),1,21)}
+def cloud(): # flight through real 3D gas and dust; "look" picks the preset, "seed" and "shift" vary it
+    q=LOOK[P.get('look','dust')]; c0,c1,fov,rs,col,g0,g1,mode,d0,d1,cv0,cv1,sc,r0,r1,fl,du,am,sky,seed=q; seed=P.get('seed',seed); mix=lambda a,b,u:a+(b-a)*u
+    if not WIDE: fov=min(88,fov*1.35)
+    def row(f):
+        u=ease(K(f))*.75+K(f)*.25; c=[mix(a,b,u) for a,b in zip(c0,c1)]; return [f/24,*c,0,0,0,fov,rs,*col,mix(g0,g1,u),mode,mix(d0,d1,u),mix(cv0,cv1,u),sc,r0,r1,fl,*du,*am,sky,seed]
+    for f,im in zip(FR,clouds(row(f) for f in FR)):
+        if 0<rs<.2 and mode==0 and g0<1: # a far star is a bright point, not a ball
+            u=ease(K(f))*.75+K(f)*.25; d=math.sqrt(sum(mix(a,b,u)**2 for a,b in zip(c0,c1))); r=rs/d/math.tan(math.radians(fov/2))*H/2; c=np.array(col); c=c/c.max()*255; glow(im,W/2,H/2,r*1.6,c,1.0); glow(im,W/2,H/2,r*.7,(255,236,214),1.0)
+        yield f,finish(bloom(im,.35,150),f)
+def resize(): # a star changes its size in front of us. "from"/"to" in Suns, "count": running number, "tint": [0..1, 0..1] red->blue, "limit": ring in Suns, "halo": outer layer, "lap": light running round it, "pulse", "collapse"
+    a,b=P.get('from',1000),P.get('to',1000); k0,k1=P.get('tint',[0,0]); hal=P.get('halo'); lim=P.get('limit'); big=max(a,b,(lim or 0),(hal or 0)*max(a,b)); fill=P.get('fill',.80); half=big/fill; v=2*half*(W/H if WIDE else 1); cx,cy=W/2,H*(.47 if WIDE else .40); px=v/W; pul=P.get('pulse',0); col=P.get('collapse')
+    e=lambda f:ease((K(f)-.12)/.62); R=lambda f:math.exp(math.log(a)+(math.log(b)-math.log(a))*e(f))*(1+pul*math.sin(f*.16))*(1+(.004*math.sin(f*2.9)*K(f) if P.get('shake') else 0))
+    t0=.62; rc=lambda f:R(f) if not col or K(f)<t0 else max(b*.004,R(f)*(1-ease((K(f)-t0)/.07)))
+    for f,im in zip(FR,star(((W,H,VAR+f*.012*P.get('speed',1),.3+VAR+f*.0015,rc(f),0,0,v,cx,cy,0,1) for f in FR),W,H)):
+        im=tint(im,k0+(k1-k0)*e(f)); im=bloom(im,.20,190); r=rc(f)/px; lab=[]
+        if hal: # the extended outer atmosphere, seen in ultraviolet light
+            al=ease((K(f)-.30)/.3) if not P.get('toggle') else (.5-.5*math.cos(K(f)*math.pi*4)); d=np.hypot(xx-cx,yy-cy)/r; an=np.arctan2(yy-cy,xx-cx); w=hal*(1+.05*np.sin(an*3+f*.03)+.035*np.sin(an*7-f*.05)+.02*np.sin(an*13+2)); q=np.clip((d-.97)/(w-.97),0,1); m=np.where(d>.97,(1-q)**.8*(.55+.45*q),.30)*(d<w*1.02); im=np.clip(im*(1-.45*al*(d<1.02))[...,None]+(m*al*235)[...,None]*np.array([.30,.48,1.0],np.float32),0,255).astype(np.uint8)
+        if lim:
+            al=ease((K(f)-.35)/.2); rl=lim/px; o=np.zeros_like(im); n=72
+            for i in range(n): t=2*math.pi*i/n+f*.002; cv2.ellipse(o,(int(cx),int(cy)),(int(rl),int(rl)),0,math.degrees(t),math.degrees(t)+3.0,tuple(int(c*al) for c in (255,255,255)),3,cv2.LINE_AA)
+            im=cv2.add(im,o); lab.append((P.get('limitLabel','THE LIMIT'),cx,cy-rl-34 if cy-rl>60 else cy-rl+40,32,al,(255,255,255)))
+        if P.get('lap'):
+            im=np.ascontiguousarray(im); th=-2.4+K(f)*.42
+            for i in range(60): t=th-i*.0065; q=1.035*r; glow(im,cx+q*math.cos(t),cy+q*math.sin(t),13 if i==0 else 7,(170,215,255),1.0 if i==0 else .20*(1-i/60))
+        if col and K(f)>=t0:
+            u=(K(f)-t0)/.10; fl=max(0,1-abs(u-1.1)/1.0) if u<2.1 else 0; im=np.ascontiguousarray(im); glow(im,cx,cy,40+500*min(1,max(0,u-.7)),(255,240,225),min(1,fl*1.6)); im=cv2.add(im,(int(255*min(1,fl*fl*1.5)),)*3+(0,)); fade=1-ease((K(f)-t0-.21)/.12); im=(im*fade).astype(np.uint8)
+        if P.get('count'): lab+=[(P.get('label','').upper(),cx,H*(.88 if WIDE else .66),30 if WIDE else 34,1,GOLD),(f'{round(R(f)/10)*10:,} SUNS WIDE',cx,H*(.88 if WIDE else .66)+54,52,1,(255,255,255))]
+        yield f,finish(label(im,lab),f)
+def point(): # the telescope zooms in, but the star stays a point
+    sp,pt=skyplate('milkyway'); m=P.get('mark')
+    for f in FR:
+        u=ease(K(f)); z=.55*(4.6**u); X,Y=W*.5,H*(.46 if WIDE else .42); im=np.ascontiguousarray(skyview(sp,z,(1690,1180),X,Y)); im=cv2.GaussianBlur(im,(0,0),.3+1.6*u); im=(im*(1-.45*u)).astype(np.uint8); tw=1+.10*math.sin(f*.9)+.06*math.sin(f*2.3); glow(im,X,Y,26*tw,(255,120,56),1); glow(im,X,Y,7,(255,235,215),1)
+        for t in (0,90): L=cv2.ellipse(np.zeros_like(im),(int(X),int(Y)),(int(190*tw),2),t,0,360,(150,84,48),-1,cv2.LINE_AA); im=cv2.add(im,cv2.GaussianBlur(L,(0,0),1.4))
+        if m: im=ring(im,X,Y,84,m.upper(),ease((K(f)-.45)/.12),(255,255,255))
+        yield f,finish(bloom(im,.5,150),f)
+def cluster(): # a group of red giants in dust; "drift": the group moves together, one star goes its own way
+    rng=np.random.default_rng(12); sp,pt=skyplate('infrared'); n=26; Q=np.stack([rng.normal(0,.14,n),rng.normal(0,.17,n),rng.uniform(.5,1.3,n)],1); S0=(.24,.20) if WIDE else (.26,.24); dr=P.get('drift')
+    for f in FR:
+        u=K(f); z=.80+.10*u; im=skyview(sp,z,(1800,1700),W/2+10*u,H/2); im=np.ascontiguousarray((im*.62).astype(np.uint8)); s=min(W,H)*1.05; ox,oy=(W*.43,H*.50) if WIDE else (W*.46,H*.38); g=ease(u/.95)*(1 if dr else 0)
+        for x,y,b in Q:
+            X,Y=ox+x*s+g*150,oy+y*s-g*44
+            if dr: [glow(im,X-150*g*i/14,Y+44*g*i/14,3.2*b,(255,120,60),.20*(1-i/14)) for i in range(1,14)]
+            glow(im,X,Y,(9+8*b)*(1+.05*math.sin(f*.7+x*90)),(255,104,44),.95); glow(im,X,Y,4.5*b,(255,226,196),1)
+        X,Y=ox+S0[0]*s-g*70,oy+S0[1]*s+g*105
+        if dr: [glow(im,X+70*g*i/14,Y-105*g*i/14,5,(255,90,40),.25*(1-i/14)) for i in range(1,14)]
+        glow(im,X,Y,34*(1+.05*math.sin(f*.8)),(255,70,24),1); glow(im,X,Y,10,(255,225,190),1); im=bloom(im,.5,150); yield f,finish(ring(im,X,Y,58,P.get('mark','STEPHENSON 2-18').upper(),ease((u-.18)/.12),(255,255,255),-1 if WIDE else -1),f)
+FN={'cloud':cloud,'resize':resize,'point':point,'cluster':cluster,'infrared':infrared,'edge':edge,'starflight':starflight,'swallow':swallow,'limb':limb,'compare':compare,'hill':hill,'hillclose':hill,'camp':camp,'shore':shore,'jet':jet,'pull':pull,'dive':dive}
 for f,im in FN[shot]():
     t=os.path.join(OUT,f'.{f:05d}.jpg'); cv2.imwrite(t,im[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,96]); os.replace(t,os.path.join(OUT,f'{f:05d}.jpg'))
     for g in (range(f+1,min(B,f+STEP)) if STEP<999 else [q for q in range(A,B) if q!=f]): shutil.copy(os.path.join(OUT,f'{f:05d}.jpg'),os.path.join(OUT,f'{g:05d}.jpg'))
