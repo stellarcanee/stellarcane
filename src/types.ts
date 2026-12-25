@@ -16,6 +16,10 @@ export type SceneBase = {
   card?: { title: string; text?: string; kind?: string };
   /** Big moment: short flash and a deep hit in the music when this scene starts. */
   hit?: boolean;
+  /** how this scene follows the one before; usually chosen by itself (joinOf in Episode.tsx) */
+  join?: "fade" | "slide" | "through" | "flash";
+  /** own sound effects instead of the usual ones of the shot: names in film/sfx, `at` = seconds or a spoken word */
+  sfx?: { s: string; at?: number | string; g?: number; loop?: boolean }[];
 };
 
 /** Film scene drawn in advance by film/render_film.py. All extra fields are read there. */

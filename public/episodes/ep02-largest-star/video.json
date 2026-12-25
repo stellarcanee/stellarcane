@@ -279,7 +279,14 @@
       "narrationDe": "Und du selbst? Viel zu klein für jedes Lichtmikroskop der Welt.",
       "narrationTr": "Ya sen bu ölçekte? Işıkla çalışan hiçbir mikroskobun göremeyeceği kadar küçük.",
       "seconds": 4.97,
-      "clipId": "pixabay-74254"
+      "clipId": "pixabay-74254",
+      "sfx": [
+        {
+          "s": "tick-wood",
+          "at": 0.6,
+          "g": 0.3
+        }
+      ]
     },
     {
       "id": "s017",
@@ -322,7 +329,15 @@
       "narrationDe": "Du könntest nachts fliegen, schlafen und landen, bevor es zurück ist.",
       "narrationTr": "Gece uçağına binip uyur, ışık turunu bitirmeden inmiş olurdun.",
       "seconds": 5.1,
-      "clipId": "pixabay-255761"
+      "clipId": "pixabay-255761",
+      "sfx": [
+        {
+          "s": "wind-open",
+          "at": 0,
+          "g": 0.35,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s020",
@@ -439,7 +454,15 @@
       "narrationDe": "Eine nahe Kerze kann so hell wirken wie ein ferner Leuchtturm.",
       "narrationTr": "Yakındaki bir mum, uzaktaki bir deniz feneri kadar parlak görünebilir.",
       "seconds": 4.53,
-      "clipId": "pixabay-143419"
+      "clipId": "pixabay-143419",
+      "sfx": [
+        {
+          "s": "fire-small",
+          "at": 0,
+          "g": 0.6,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s028",
@@ -451,7 +474,15 @@
       "narrationDe": "Stimmt die Entfernung nicht, stimmt auch die Größe nicht.",
       "narrationTr": "Uzaklığı yanlış bilirsen büyüklüğü de yanlış hesaplarsın.",
       "seconds": 4.02,
-      "clipId": "pixabay-141639"
+      "clipId": "pixabay-141639",
+      "sfx": [
+        {
+          "s": "waves-rocks",
+          "at": 0,
+          "g": 0.55,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s029",
@@ -578,7 +609,15 @@
       "narration": "Could we skip that trap, and measure a star directly?",
       "narrationDe": "Können wir die Falle umgehen und direkt messen?",
       "narrationTr": "Bu tuzağı atlayıp bir yıldızı doğrudan ölçebilir miyiz?",
-      "seconds": 3.7
+      "seconds": 3.7,
+      "sfx": [
+        {
+          "s": "wind-open",
+          "at": 0,
+          "g": 0.4,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s039",
@@ -600,7 +639,15 @@
       "narration": "For a few giants, we can. In Chile, telescopes work together as if they were one.",
       "narrationDe": "Bei wenigen Riesen ja. In Chile arbeiten Teleskope zusammen wie ein einziges.",
       "narrationTr": "Birkaç dev için evet. Şili'de teleskoplar tek bir teleskop gibi birlikte çalışıyor.",
-      "seconds": 5.48
+      "seconds": 5.48,
+      "sfx": [
+        {
+          "s": "wind-mountain",
+          "at": 0,
+          "g": 0.4,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s040",
@@ -617,7 +664,15 @@
       "narration": "The farther apart they stand, the finer the detail they can see.",
       "narrationDe": "Je weiter sie auseinanderstehen, desto feiner sehen sie.",
       "narrationTr": "Birbirlerinden ne kadar uzak dururlarsa o kadar ince ayrıntı görürler.",
-      "seconds": 4.4
+      "seconds": 4.4,
+      "sfx": [
+        {
+          "s": "night-crickets",
+          "at": 0,
+          "g": 0.35,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s041",
@@ -639,7 +694,15 @@
       "narration": "Together they can see the width of a coin from more than four hundred kilometers away.",
       "narrationDe": "Zusammen erkennen sie die Breite einer Münze aus über vierhundert Kilometern.",
       "narrationTr": "Birlikte, bir madeni paranın genişliğini dört yüz kilometreden uzaktan görebilirler.",
-      "seconds": 5.79
+      "seconds": 5.79,
+      "sfx": [
+        {
+          "s": "space_hum-ship",
+          "at": 0,
+          "g": 0.5,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s042",
@@ -942,7 +1005,15 @@
       "narrationDe": "Und er hat einen Rivalen, in einer anderen Galaxie.",
       "narrationTr": "Üstelik bir rakibi var, başka bir galakside.",
       "seconds": 2.76,
-      "clipId": "pixabay-232408"
+      "clipId": "pixabay-232408",
+      "sfx": [
+        {
+          "s": "wind-mountain",
+          "at": 0,
+          "g": 0.5,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s065",
@@ -981,7 +1052,15 @@
       "narration": "From the southern half of the Earth, you can see it with your own eyes, like a torn piece of cloud.",
       "narrationDe": "Auf der Südhalbkugel siehst du sie mit bloßem Auge, wie ein abgerissenes Stück Wolke.",
       "narrationTr": "Dünya'nın güney yarısından onu kendi gözünle görebilirsin, kopmuş bir bulut parçası gibi.",
-      "seconds": 6.62
+      "seconds": 6.62,
+      "sfx": [
+        {
+          "s": "space_hum-ship",
+          "at": 0,
+          "g": 0.45,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s067",
@@ -1038,7 +1117,15 @@
       "narrationDe": "Als es aufbrach, lebten in Europa noch Neandertaler.",
       "narrationTr": "Yola çıktığında Avrupa'da hâlâ Neandertaller yürüyordu.",
       "seconds": 3.77,
-      "clipId": "pixabay-269866"
+      "clipId": "pixabay-269866",
+      "sfx": [
+        {
+          "s": "fire-camp",
+          "at": 0,
+          "g": 0.65,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s072",
@@ -1099,7 +1186,14 @@
       "narration": "This is it. The first close-up image of a star outside our galaxy.",
       "narrationDe": "Das hier. Die erste Nahaufnahme eines Sterns außerhalb unserer Galaxie.",
       "narrationTr": "İşte bu. Galaksimizin dışındaki bir yıldızın ilk yakın çekim görüntüsü.",
-      "seconds": 4.53
+      "seconds": 4.53,
+      "sfx": [
+        {
+          "s": "reverse_swell-ring",
+          "at": 0,
+          "g": 0.4
+        }
+      ]
     },
     {
       "id": "s075",
@@ -1168,7 +1262,15 @@
       "narrationDe": "Sie verblassen nach außen, wie Nebel über einem See.",
       "narrationTr": "Sabah gölün üstündeki sis gibi, dışarı doğru yavaşça kaybolurlar.",
       "seconds": 3.83,
-      "clipId": "pixabay-133115"
+      "clipId": "pixabay-133115",
+      "sfx": [
+        {
+          "s": "forest-morning",
+          "at": 0,
+          "g": 0.55,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s081",
@@ -1244,7 +1346,15 @@
       "narration": "On the Sun, bubbles like that are only about as wide as Texas.",
       "narrationDe": "Auf der Sonne sind solche Blasen nur etwa so breit wie Texas.",
       "narrationTr": "Güneş'te böyle kabarcıklar yalnızca Teksas eyaleti kadar geniştir.",
-      "seconds": 4.27
+      "seconds": 4.27,
+      "sfx": [
+        {
+          "s": "space_hum-ship",
+          "at": 0,
+          "g": 0.45,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "s087",

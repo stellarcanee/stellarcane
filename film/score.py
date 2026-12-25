@@ -14,6 +14,18 @@ CH={ # two chords per mood: (frequency, level)
  'drive':[[(55,1),(82.4,.6),(110,.6),(164.8,.45),(329.6,.2)],[(49,1),(98,.7),(146.8,.5),(293.7,.25),(392,.12)]],
  'tension':[[(41.2,1),(82.4,.8),(123.5,.45),(185,.28),(246.9,.18)],[(38.9,1),(77.8,.8),(116.5,.45),(185,.28),(233.1,.16)]],
  'quiet':[[(55,.5),(110,.3)],[(55,.5),(110,.3)]]}
+# Sound effects (film/sfx, see KAYNAK.md there). One line = (sound, when, level, loop?). "when": seconds after the scene starts, negative = before its end, or a word of the voice.
+# A scene adds its own with "sfx": [{"s": "fire-camp", "at": "campfire", "g": .5, "loop": true}] or switches the usual ones off with "sfx": [].
+SFX={'hrd':[('shine-sweep',.1,.45,0),('sparkle-magic',0,.35,1)],'galaxy':[('whoosh-long',0,.40,0),('sparkle-magic',.3,.40,1)],'sight':[('whoosh-low','closer',.55,0),('whoosh-low','farther',.55,0)],
+ 'cutaway':[('rumble-quake',0,.40,1),('riser-swell','heats',.35,0)],'eclipse':[('drone-dark',0,.55,1)],'profile':[('whoosh-airy',.1,.30,0),('tick-glass','choice',.35,0)],'point':[('shine-glint',.4,.22,0)],'cluster':[('sparkle-magic',0,.30,1)],
+ 'hill':[('night-crickets',0,.45,1)],'hillclose':[('night-crickets',0,.40,1)],'camp':[('fire-camp',0,.60,1),('wind-mountain',0,.45,1)],'shore':[('waves-sand',0,.60,1)],'infrared':[('reverse_swell-ring',1.2,.35,0)],'limb':[('drone-dark',0,.40,1)],'starflight':[('whoosh-long',.2,.35,0)]}
+LIB={}
+def sample(k):
+    if k not in LIB:
+        q=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfx',k+'.ogg'); x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',q,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).T if os.path.exists(q) else np.zeros((2,1),np.float32)
+        if x.shape[1]<2: print('! ses efekti yok:',k)
+        LIB[k]=x/max(1e-9,np.sqrt(np.mean(x**2)))*.10   # same loudness for all
+    return LIB[k]
 PULSE={'drive':(2.0,.55),'tension':(1.0,.40),'dread':(.75,.45)}
 def bp(x,lo,hi): return sosfilt(butter(2,[lo,min(hi,SR*.45)],'band',fs=SR,output='sos'),x)
 def lp(x,f): return sosfilt(butter(2,f,'low',fs=SR,output='sos'),x)
@@ -69,8 +81,28 @@ def make(name,ids):
         if sh in('hill','hillclose','camp','infrared'): e=np.clip((q-a+.3)/.8,0,1)*np.clip((b+.3-q)/.8,0,1); amb[:,j0:j1]+=np.stack([.40*nrm(lp(rng.standard_normal(m0),600)*(.7+.3*np.sin(2*np.pi*.21*q+k)))*e for k in(0,1.4)])
         if sh=='camp':
             for _ in range(int(9*s['_d'])): i0=int((a+rng.random()*s['_d'])*SR); m=min(n-i0,int(.02*SR)); g=.10+.5*rng.random()**3; c=rng.random(); x=rng.standard_normal(max(0,m))*np.exp(-np.arange(max(0,m))/SR*260)*g; amb[0,i0:i0+m]+=x*(1-c*.6); amb[1,i0:i0+m]+=x*(.4+c*.6)
-    m=int(2.2*SR); ir=np.stack([lp(rng.standard_normal(m),4500)*np.exp(-np.arange(m)/SR*2.4) for _ in(0,1)]); ir/=np.sqrt((ir**2).sum(1,keepdims=True)); wet=np.stack([fftconvolve(fx[c]+.25*bed[c]+.4*pul,ir[c])[:n] for c in(0,1)])
-    mus=(.62*bed*lvl+.22*pul+.20*amb+.50*fx+.30*wet)*np.clip(t/.15,0,1)*np.clip((T+.25-t)/1.0,0,1)
+    sf=np.zeros((2,n))
+    def when(s,q):
+        if isinstance(q,(int,float)): return q if q>=0 else max(0,s['_d']+q)
+        return next((c['start']-s['_s'] for c in CAP if s['_s']-.02<=c['start']<s['_s']+s['_d'] and c['text'].lower().strip('.,?!:;"').startswith(q.lower())),None)
+    def lay(k,at,g,loop,end):
+        x=sample(k); i=max(0,int(at*SR))
+        if loop: # fades in and out with the picture
+            m=min(n,int((end+.4)*SR))-i
+            if m<SR//2: return
+            y=np.tile(x,(1,m//x.shape[1]+2))[:,:m]; q=np.arange(m)/SR; y=y*np.clip(q/.6,0,1)*np.clip((m/SR-q)/.7,0,1)
+        else: y=x[:,:max(0,n-i)]
+        sf[:,i:i+y.shape[1]]+=g*y
+    for s,a in L:
+        own=s.get('sfx'); todo=[(q['s'],q.get('at',0),q.get('g',.5),q.get('loop',False)) for q in own] if own is not None else list(SFX.get(s.get('shot') or '',[]))
+        if own is None and s.get('shot')=='gauge': todo+=[('tick-glass',q['at'],.40,0) for q in s['items'] if q.get('at')]+[('whoosh-low',q['toAt'],.5,0) for q in s['items'] if q.get('toAt')]
+        if own is None and s.get('collapse'): todo+=[('riser-shepard',max(0,s['_d']*.62-3.6),.45,0),('impact-blast',s['_d']*.64,.95,0)]
+        if own is None and s.get('mark') and s.get('shot') in('hill','cluster'): todo.append(('shine-glint',s['_d']*.45,.22,0))
+        for k,at,g,loop in todo:
+            w=when(s,at)
+            if w is not None: lay(k,a+w,g,loop,a+s['_d'])
+    m=int(2.2*SR); ir=np.stack([lp(rng.standard_normal(m),4500)*np.exp(-np.arange(m)/SR*2.4) for _ in(0,1)]); ir/=np.sqrt((ir**2).sum(1,keepdims=True)); wet=np.stack([fftconvolve(fx[c]+.25*bed[c]+.4*pul+.5*sf[c],ir[c])[:n] for c in(0,1)])
+    mus=(.62*bed*lvl+.22*pul+.20*amb+.50*fx+.72*sf+.30*wet)*np.clip(t/.15,0,1)*np.clip((T+.25-t)/1.0,0,1)
     # quieter under the voice
     sp=np.zeros(n)
     for s,a in L:

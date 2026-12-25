@@ -140,6 +140,33 @@ const Fade3D: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
 };
 
+/** How two scenes are joined. One reason per join: "slide" = we open or leave a chart, "through" = the camera keeps flying forward, "flash" = big moment, "fade" = everything calm. */
+type Join = "fade" | "slide" | "through" | "flash";
+const CHART = new Set(["hrd", "gauge", "sight", "galaxy", "cutaway", "profile", "compare"]);
+const FLIGHT = new Set(["dive", "cloud", "resize", "edge", "eclipse", "limb", "pull", "point", "swallow", "infrared", "cluster"]);
+const joinOf = (a: Scene | undefined, b: Scene | undefined): Join => {
+  if (!a || !b) return "fade";
+  if (b.join) return b.join;
+  if (b.hit) return "flash";
+  const s = (x: Scene) => (x.type === "film" ? x.shot : "");
+  const ca = CHART.has(s(a)), cb = CHART.has(s(b));
+  if (ca !== cb) return "slide";
+  if (FLIGHT.has(s(a)) && FLIGHT.has(s(b))) return "through";
+  return "fade";
+};
+const Joined: React.FC<{ into: Join; out: Join; own: number; children: React.ReactNode }> = ({ into, out, own, children }) => {
+  const frame = useCurrentFrame();
+  const inn = Math.min(1, frame / CROSSFADE), e = 1 - Math.pow(1 - inn, 3); // arrives fast, settles softly
+  const o = Math.min(1, Math.max(0, (frame - own) / CROSSFADE)), q = o * o; // leaves slowly, then faster, in the same direction
+  const t: string[] = [];
+  if (into === "slide" && inn < 1) t.push(`translateX(${(1 - e) * 100}%)`);
+  if (out === "slide" && q > 0) t.push(`translateX(${-8 * q}%) scale(${1 + 0.17 * q})`);
+  if (out === "through" && q > 0) t.push(`scale(${1 + 0.32 * q})`);
+  const r = e * 95;
+  const mask = into === "through" && inn < 1 ? `radial-gradient(circle at 50% 46%, #000 ${Math.max(0, r - 22)}%, transparent ${r + 8}%)` : into === "slide" && inn < 1 ? "linear-gradient(90deg, transparent 0%, #000 22%)" : undefined;
+  return <AbsoluteFill style={{ transform: t.join(" ") || undefined, maskImage: mask, WebkitMaskImage: mask }}>{children}</AbsoluteFill>;
+};
+
 /** Bright flash at a big moment. */
 const Flash: React.FC = () => {
   const frame = useCurrentFrame();
@@ -209,7 +236,9 @@ export const Episode: React.FC<EpisodeProps & { vertical: boolean }> = ({ episod
         const seqLen = own + (i < placed.length - 1 ? CROSSFADE : 0);
         return (
           <Sequence key={scene.id} from={f(at)} durationInFrames={seqLen} name={scene.id}>
-            <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
+            <Joined into={joinOf(placed[i - 1]?.scene, scene)} out={joinOf(scene, placed[i + 1]?.scene)} own={own}>
+              <SceneView scene={scene} data={data} episode={episode} vertical={vertical} dur={own} />
+            </Joined>
             <Overlay scene={scene} asset={data.assets[scene.useAssetOf ?? scene.id]} vertical={vertical} dur={own} />
             {scene.hit && i > 0 ? <Flash /> : null}
           </Sequence>
