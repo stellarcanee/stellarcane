@@ -28,6 +28,20 @@
       "Beteigoize"
     ]
   },
+  "cover": {
+    "scene": "s001",
+    "at": 0.55,
+    "text": [
+      "We were",
+      "wrong"
+    ],
+    "crop": [
+      0.03,
+      0.05,
+      0.8
+    ],
+    "pos": "tl"
+  },
   "shorts": [
     {
       "id": "a",
@@ -43,7 +57,15 @@
         "s034",
         "s035",
         "s037"
-      ]
+      ],
+      "cover": {
+        "scene": "s030",
+        "at": 0.62,
+        "text": [
+          "Half",
+          "gone"
+        ]
+      }
     },
     {
       "id": "b",
@@ -58,7 +80,15 @@
         "s072",
         "s076",
         "s077"
-      ]
+      ],
+      "cover": {
+        "scene": "s077",
+        "at": 0.7,
+        "text": [
+          "Not our",
+          "galaxy"
+        ]
+      }
     },
     {
       "id": "c",
@@ -75,7 +105,15 @@
         "s091",
         "s092",
         "s093"
-      ]
+      ],
+      "cover": {
+        "scene": "s093",
+        "at": 0.6,
+        "text": [
+          "No",
+          "edge"
+        ]
+      }
     }
   ],
   "scenes": [

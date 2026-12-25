@@ -117,6 +117,14 @@ if (!isTest(id) && !errors.length) {
   });
 }
 
+// ---------- 3a) covers: few words that do not repeat the title ----------
+if (!isTest(id)) for (const [c, title, what] of [[ep.cover, ep.title, "uzun video"], ...(ep.shorts ?? []).map((s) => [s.cover, s.title, `Short ${s.id}`])]) {
+  const w = (c?.text ?? []).join(" ").toLowerCase().split(/\s+/).filter(Boolean);
+  if (!w.length) warnings.push(`${what}: kapak yazısı yok (video.json → cover.text). Kapak yazısız üretilir.`);
+  else if (w.length > 3) warnings.push(`${what}: kapak yazısı ${w.length} kelime, en çok 3 olsun.`);
+  else if (w.some((x) => x.length > 4 && (title ?? "").toLowerCase().includes(x))) warnings.push(`${what}: kapak yazısı başlığı tekrar ediyor.`);
+}
+
 // ---------- 3b) the same composition again and again inside one episode ----------
 const FLAGS = ["mode", "view", "look", "ball", "lap", "count", "limit", "halo", "collapse", "out", "drift", "figure"];
 const comp = (s) => (s.type === "film" ? [s.shot, ...FLAGS.filter((k) => s[k] !== undefined).map((k) => (typeof s[k] === "string" ? s[k] : k)), s.items ? `x${s.items.length}` : ""].join("/") : null);

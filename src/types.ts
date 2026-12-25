@@ -140,11 +140,16 @@ export type VideoConfig = {
   vary?: boolean;
   /** 2–3 vertical Shorts cut from this episode. Scene order is free (a later scene can be the hook). */
   shorts?: ShortDef[];
+  cover?: Cover;
   /** Old form with a single Short; still accepted. */
   short?: { scenes: string[] };
 };
 
-export type ShortDef = { id: string; title?: string; scenes: string[] };
+/** Cover picture, made by scripts/kapak.py: at most 3 words that do not repeat the title */
+export type Cover = { scene?: string; text?: string[]; at?: number; crop?: [number, number, number]; pos?: "tl" | "bl" | "tr" | "br" | "t" | "b" };
+
+export type ShortDef = {
+  cover?: Cover; id: string; title?: string; scenes: string[] };
 
 export type AssetEntry = { file: string; title: string; nasaId: string; credit: string; video?: boolean; seconds?: number; real?: string };
 export type Assets = Record<string, AssetEntry>;

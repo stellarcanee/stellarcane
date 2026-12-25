@@ -120,6 +120,9 @@ jobs:
         run: python3 film/render_film.py join "$EPISODE"
       - name: Sahne resimleri
         run: node scripts/preview.mjs "$EPISODE"
+      - name: Kapaklar
+        run: |
+          bash scripts/dene.sh "pip install -q pillow numpy" && python3 scripts/kapak.py "$EPISODE" && mkdir -p out/resimler/kapak && cp out/kapak/*.jpg out/resimler/kapak/ || echo "::warning::Kapaklar üretilemedi"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,4 +148,5 @@ jobs:
             out/*.md
             out/*.mp3
             out/*.srt
+            out/kapak/*.jpg
           if-no-files-found: ignore
