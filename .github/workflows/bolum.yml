@@ -1,0 +1,182 @@
+name: "Bölüm hattı"
+run-name: "Bölüm kartı #${{ github.event.issue.number || inputs.kart || 0 }}"
+# Kart aç: "Bölüm: ep03-adi" → sahne resimleri gelir. Yorumlar: onay · ses · ses s031 s073 · video · resim
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:   # bekçi ve Claude buradan başlatır
+    inputs:
+      komut: {description: "resim, onay, ses, video, kontrol ya da dene", required: true}
+      kart: {description: "Kart (issue) numarası; kontrol ve dene için boş", required: false}
+      bolum: {description: "Yalnızca dene için: bölüm klasörü", required: false}
+concurrency:
+  group: bolum-${{ github.event.issue.number || inputs.kart || github.run_id }}
+permissions:
+  contents: read
+env:
+  NO: ${{ github.event.issue.number || inputs.kart }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  karar:
+    name: "Komutu oku"
+    # herkese açık depo: kartı ve yorumu yalnızca depo sahibi kullanabilir
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.actor == github.repository_owner && !github.event.issue.pull_request && startsWith(github.event.issue.title, 'Bölüm')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      is: ${{ steps.k.outputs.is }}
+      ep: ${{ steps.k.outputs.ep }}
+      ids: ${{ steps.k.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - id: k
+        env:
+          OLAY: ${{ github.event_name }}
+          YORUM: ${{ github.event.comment.body }}
+          KOMUT: ${{ inputs.komut }}
+          BOLUM: ${{ inputs.bolum }}
+        run: |
+          R="$GITHUB_REPOSITORY"; case "$OLAY" in issues) C=resim;; workflow_dispatch) C="$KOMUT";; *) C="$YORUM";; esac
+          C=$(printf '%s' "$C" | head -c 200 | python3 -c "import sys;print(' '.join(sys.stdin.read().replace('İ','i').lower().split()))")
+          case "$C" in kontrol) IS=kontrol;; dene) IS=dene;; onay*) IS=onay;; ses*) IS=ses;; video*) IS=video;; resim*) IS=resim;; *) echo "is=yok" >> "$GITHUB_OUTPUT"; exit 0;; esac
+          if [ "$IS" = kontrol ] || [ "$IS" = dene ]; then
+            [ "$OLAY" = workflow_dispatch ] || exit 0
+            EP=$(printf '%s' "$BOLUM" | grep -oE '^ep[0-9]+-[a-z0-9-]+$' || true); echo "is=$IS" >> "$GITHUB_OUTPUT"; echo "ep=${EP:-ep02-pilot}" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          EP=$(gh api "repos/$R/issues/$NO" --jq .title | grep -oE 'ep[0-9]+-[a-z0-9-]+' | head -1 || true)
+          if [ -z "$EP" ] || [ ! -f "public/episodes/$EP/video.json" ]; then
+            gh issue comment "$NO" -R "$R" -b "❌ Kartın başlığındaki bölüm depoda yok. Başlık şöyle olmalı: \`Bölüm: ep02-largest-star\`"; exit 0
+          fi
+          { echo "is=$IS"; echo "ep=$EP"; echo "ids=$(printf '%s' "$C" | grep -oE '\bs[0-9]{3}\b' | paste -sd, || true)"; } >> "$GITHUB_OUTPUT"
+          gh label create bekliyor-ses -R "$R" --force >/dev/null || true
+          gh issue edit "$NO" -R "$R" --remove-label bekliyor-ses >/dev/null || true
+          case "$IS" in resim) M="🖼️ Sahne resimlerini hazırlıyorum.";; video) M="🎬 Videolar çiziliyor.";; *) M="🎙️ Önce ses, sonra videolar. Hepsi kendiliğinden ilerleyecek.";; esac
+          [ "${{ github.run_attempt }}" != 1 ] || gh issue comment "$NO" -R "$R" -b "$M [Canlı durum]($GITHUB_SERVER_URL/$R/actions/runs/$GITHUB_RUN_ID)"
+  kaggle:
+    name: "Kaggle denemesi"
+    needs: karar
+    if: ${{ needs.karar.outputs.is == 'kontrol' || needs.karar.outputs.is == 'dene' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: bash scripts/dene.sh "pip install -q 'kaggle>=2.2.6'"
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KULLANICI: ${{ vars.KAGGLE_KULLANICI }}
+          SES_VERISI: ${{ vars.SES_VERISI }}
+          EP: ${{ needs.karar.outputs.ep }}
+        run: python scripts/kaggle_ses.py "$EP" --${{ needs.karar.outputs.is }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ needs.karar.outputs.is == 'dene' }}
+        with:
+          name: ses-denemesi
+          path: out/deneme/
+          retention-days: 3
+          overwrite: true
+  ses:
+    name: "Ses (Kaggle)"
+    needs: karar
+    if: ${{ contains(fromJson('["onay","ses","video"]'), needs.karar.outputs.is) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      sha: ${{ steps.kaydet.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          EP: ${{ needs.karar.outputs.ep }}
+        run: node scripts/check-episode.mjs "$EP" --before-voice && bash scripts/dene.sh "pip install -q 'kaggle>=2.2.6'"
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KULLANICI: ${{ vars.KAGGLE_KULLANICI }}
+          SES_VERISI: ${{ vars.SES_VERISI }}
+          EP: ${{ needs.karar.outputs.ep }}
+          IDS: ${{ needs.karar.outputs.ids }}
+        run: python scripts/kaggle_ses.py "$EP" $IDS
+      - id: kaydet
+        env:
+          EP: ${{ needs.karar.outputs.ep }}
+        run: |
+          git config user.name "Stellarcane hattı"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "public/episodes/$EP"
+          git diff --cached --quiet || { git commit -q -m "Ses $EP (#$NO)"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done; }
+          [ "$(git rev-parse HEAD)" = "$(git ls-remote origin "refs/heads/$(git branch --show-current)" | cut -f1)" ] || git merge-base --is-ancestor HEAD "@{u}"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          [ ! -s out/ses-notu.md ] || gh issue comment "$NO" -R "$GITHUB_REPOSITORY" -F out/ses-notu.md
+      - name: Hatanın nedenini yaz, bekçiye bırak
+        if: ${{ failure() }}
+        run: |
+          [ -f out/ses-hata.md ] || exit 0
+          gh issue edit "$NO" -R "$GITHUB_REPOSITORY" --add-label bekliyor-ses
+          if [ "${{ github.event_name }}" != workflow_dispatch ]; then { printf '⏸️ Ses şu an üretilemedi. **Birkaç saatte bir kendim yeniden deneyeceğim.**\n\n🔎 Neden: '; cat out/ses-hata.md; } > out/h.md; gh issue comment "$NO" -R "$GITHUB_REPOSITORY" -F out/h.md; fi
+  video:
+    name: "Render"
+    needs: [karar, ses]
+    if: ${{ !cancelled() && (needs.ses.result == 'success' || needs.karar.outputs.is == 'resim') }}
+    uses: ./.github/workflows/render.yml
+    with:
+      episode: ${{ needs.karar.outputs.ep }}
+      preview_only: ${{ needs.karar.outputs.is == 'resim' }}
+      ref: ${{ needs.ses.outputs.sha }}
+    secrets: inherit
+  sonuc:
+    name: "Haber ver"
+    needs: [karar, ses, video]
+    if: ${{ always() && contains(fromJson('["onay","ses","video","resim"]'), needs.karar.outputs.is) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ needs.karar.outputs.is == 'resim' && needs.video.result == 'success' }}
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.karar.outputs.is == 'resim' && needs.video.result == 'success' }}
+        with:
+          name: resimler-${{ needs.karar.outputs.ep }}
+          path: /tmp/resimler
+      - env:
+          EP: ${{ needs.karar.outputs.ep }}
+          IS: ${{ needs.karar.outputs.is }}
+          S: ${{ needs.ses.result }}
+          V: ${{ needs.video.result }}
+          SAHIP: ${{ github.repository_owner }}
+          DENEME: ${{ github.run_attempt }}
+        run: |
+          R="$GITHUB_REPOSITORY"; L="$GITHUB_SERVER_URL/$R/actions/runs/$GITHUB_RUN_ID"
+          if [ "$V" = success ] && [ "$IS" = resim ]; then
+            pip install -q pillow; python3 scripts/tablo.py /tmp/resimler /tmp/tablo
+            git config user.name "Stellarcane hattı"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -q --orphan resim; git rm -rfq .; cp /tmp/tablo/*.jpg .; git add -- *.jpg; git commit -q -m "Ön izleme (#$NO)"; git push -q -f origin "HEAD:refs/heads/onizleme-$NO"
+            U="https://raw.githubusercontent.com/$R/$(git rev-parse HEAD)"
+            { echo "@$SAHIP 🖼️ **$EP: sahne resimleri hazır.** Beğendiysen \`onay\` yaz: ses ve videolar kendiliğinden üretilir."; echo; for f in *.jpg; do echo "![$f]($U/$f)"; done; } > /tmp/y.md
+            gh issue comment "$NO" -R "$R" -F /tmp/y.md
+          elif [ "$V" = success ]; then
+            gh issue comment "$NO" -R "$R" -b "@$SAHIP ✅ **$EP hazır.** [Bu sayfanın en altından]($L#artifacts) \`video-$EP\` dosyasını indir. İçinde uzun video, Short'lar, Almanca ses ve iki dilde altyazı var."
+          elif [ "$S" = failure ] && gh issue view "$NO" -R "$R" --json labels --jq '.labels[].name' | grep -qx bekliyor-ses; then exit 0
+          elif [ "$DENEME" -lt 3 ]; then
+            gh issue comment "$NO" -R "$R" -b "⏸️ Bir parça tamamlanmadı. **Yalnızca o parçayı kendim yeniden deniyorum ($DENEME/3), bir şey yapma.** [Ayrıntı]($L)"
+          else
+            gh issue comment "$NO" -R "$R" -b "@$SAHIP 🆘 Üç kez denedim, olmadı. Bu sayfanın bağlantısını Claude'a gönder. [Ayrıntı]($L)"
+          fi

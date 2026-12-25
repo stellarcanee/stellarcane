@@ -13,6 +13,14 @@ on:
         description: "Sadece resimler (video üretme)"
         type: boolean
         default: false
+  workflow_call:   # "Bölüm hattı" buradan çağırır
+    inputs:
+      episode: {type: string, required: true}
+      force: {type: boolean, default: false}
+      preview_only: {type: boolean, default: false}
+      ref: {type: string, default: ""}
+permissions:
+  contents: read
 env:
   EPISODE: ${{ inputs.episode }}
 jobs:
@@ -24,6 +32,8 @@ jobs:
       isler: ${{ steps.plan.outputs.isler }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,7 +42,7 @@ jobs:
           python-version: "3.13"
       - name: Bölüm kontrolü
         run: node scripts/check-episode.mjs "$EPISODE" ${{ inputs.force && '--force' || '' }} ${{ inputs.preview_only && '--before-voice' || '' }}
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy scipy
+      - run: bash scripts/dene.sh "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy scipy"
       - name: NASA fotoğrafları
         run: test -f "public/episodes/$EPISODE/assets.json" || node scripts/fetch-nasa.mjs "$EPISODE"
       - name: Gerçek görüntüler
@@ -46,6 +56,7 @@ jobs:
         run: echo "isler=$(python film/render_film.py plan "$EPISODE" ${{ inputs.preview_only && '--preview' || '' }})" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
+          overwrite: true
           name: ara-hazirlik
           path: public/episodes/${{ inputs.episode }}/
           retention-days: 1
@@ -62,18 +73,21 @@ jobs:
         is: ${{ fromJson(needs.hazirlik.outputs.isler) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: film/requirements.txt
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q -r film/requirements.txt
+      - run: bash scripts/dene.sh "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q -r film/requirements.txt"
       - name: Çizim
         run: python film/render_film.py draw "$EPISODE" ${{ matrix.is.scene }} ${{ matrix.is.fmt }} ${{ matrix.is.a }} ${{ matrix.is.b }}
         env:
           FILM_STEP: ${{ inputs.preview_only && '999' || '1' }}
       - uses: actions/upload-artifact@v4
         with:
+          overwrite: true
           name: ara-film-${{ matrix.is.scene }}-${{ matrix.is.fmt }}-${{ matrix.is.a }}
           path: public/episodes/${{ inputs.episode }}/film/*.mp4
           retention-days: 1
@@ -85,6 +99,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -99,7 +115,7 @@ jobs:
           path: public/episodes/${{ inputs.episode }}/film/
           merge-multiple: true
       - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg || true
-      - run: npm ci
+      - run: bash scripts/dene.sh "npm ci"
       - name: Film parçalarını birleştir
         run: python3 film/render_film.py join "$EPISODE"
       - name: Sahne resimleri
@@ -107,17 +123,26 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          overwrite: true
           name: resimler-${{ inputs.episode }}
           path: out/resimler/
           if-no-files-found: ignore
       - name: Videolar
         if: ${{ !inputs.preview_only }}
         run: node scripts/render-all.mjs "$EPISODE"
+      - name: Almanca ses ve altyazı dosyaları
+        if: ${{ !inputs.preview_only }}
+        run: |
+          python3 scripts/altyazi.py "$EPISODE"
+          cp "public/episodes/$EPISODE/narration-de.mp3" "out/$EPISODE-almanca-ses.mp3" || true
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !inputs.preview_only }}
         with:
+          overwrite: true
           name: video-${{ inputs.episode }}
           path: |
             out/*.mp4
             out/*.md
+            out/*.mp3
+            out/*.srt
           if-no-files-found: ignore
