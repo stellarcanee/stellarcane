@@ -31,3 +31,9 @@ Generated files in the same folder: `assets.json`, `img-*.jpg`, `credits.md` (sc
 - GitHub runners have no GPU: `remotion.config.ts` sets `swangle`. A 1-minute vertical 3D scene renders in roughly 10 minutes.
 - Do not open two episodes in a row with the same shot; never use the same shot twice in a row in a long video.
 - New shots go in `src/three/Scene3D.tsx` (add to `SHOTS`) and must be documented here and in the channel handbook.
+
+## Production line ("Bölüm hattı")
+One issue per episode, title `Bölüm: <id>`. Opening it draws the scene pictures and posts them. Owner comments: `onay` (voice on Kaggle, then render) · `ses s031 s073` (read these scenes again, then render) · `video` · `resim`. `scripts/kaggle_ses.py` reads only what is missing or changed. `scripts/bekci.py` repeats failed parts (3 attempts) and waits for Kaggle GPU time.
+- The owner approves the Turkish text in chat before an episode is pushed, and looks at the pictures before `onay`.
+- Without the issue: Actions → Bölüm hattı → Run workflow with `komut` = `kontrol` (key check) or `dene` (voice test, nothing is saved).
+- Never put the voice sample or any key into this public repository.
