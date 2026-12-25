@@ -216,9 +216,10 @@ def limb(): # slow flight along the edge of the giant
     R=P.get('size',1800); v=(.34 if WIDE else .22)*R; sp=P.get('speed',1); g=star(((W,H,VAR+.9+f*.010*sp,1.1+VAR+.05*K(f),R,v*(.10-.16*K(f)),R*.995,v*(1.06-.10*K(f)),W*.5,H*(.60-.05*K(f)) if WIDE else H*(.52-.04*K(f)),0,1) for f in FR),W,H)
     for f in FR: yield f,finish(bloom(tint(next(g),P.get('tint',0)),.22,170),f)
 def compare(): # stars side by side in the same scale: "items": [{"label","r"}]
-    it=P['items']; m=max(q['r'] for q in it); n=len(it); cell=(W/n,H) if WIDE else (W,H*.62/n); d1=min(cell[0]*.80,cell[1]*(.62 if WIDE else .72)); g=[]
+    it=P['items']; m=max(q['r'] for q in it); n=len(it); cell=(W/n,H) if WIDE else (W,H*.55/n); d1=min(cell[0]*.80,cell[1]*(.62 if WIDE else .56))  # tall: everything stays above the captions
+    d1=int(d1); g=[]
     for i,q in enumerate(it):
-        d=d1*q['r']/m; c=int(d*1.34)//2*2; X=(i+.5)*W/n if WIDE else W/2; Y=H*.42 if WIDE else H*.17+(i+.5)*cell[1]; g.append((q,d,c,X,Y,star(((c,c,VAR+f*.012+i*3,.4+VAR+i*1.3+f*.0012,q['r'],0,0,2*q['r']*c/d,c/2,c/2,0,1) for f in FR),c,c)))
+        d=d1*q['r']/m; c=int(d*1.34)//2*2; X=(i+.5)*W/n if WIDE else W/2; Y=H*.42 if WIDE else H*.12+(i+.40)*cell[1]; g.append((q,d,c,X,Y,star(((c,c,VAR+f*.012+i*3,.4+VAR+i*1.3+f*.0012,q['r'],0,0,2*q['r']*c/d,c/2,c/2,0,1) for f in FR),c,c)))
     for f in FR:
         im=np.full((H,W,3),(3,4,10),np.uint8); lab=[]
         for i,(q,d,c,X,Y,s) in enumerate(g):

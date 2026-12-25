@@ -33,6 +33,7 @@
       "id": "a",
       "title": "The Largest Star That Lost Its Crown",
       "scenes": [
+        "s036",
         "s029",
         "s030",
         "s031",
@@ -41,7 +42,6 @@
         "s033",
         "s034",
         "s035",
-        "s036",
         "s037"
       ]
     },
@@ -1011,8 +1011,8 @@
       "id": "s067",
       "type": "film",
       "shot": "cloud",
-      "look": "nursery",
-      "seed": 31,
+      "look": "dust",
+      "seed": 33,
       "narration": "In there lives a star with a plain name: W O H G sixty-four.",
       "narrationDe": "Dort lebt ein Stern mit schlichtem Namen: W O H G vierundsechzig.",
       "narrationTr": "Orada sıradan isimli bir yıldız yaşıyor: WOH G64.",
