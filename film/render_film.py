@@ -302,7 +302,7 @@ def cluster(): # a group of red giants in dust; "drift": the group moves togethe
             glow(im,X,Y,(9+8*b)*(1+.05*math.sin(f*.7+x*90)),(255,104,44),.95); glow(im,X,Y,4.5*b,(255,226,196),1)
         X,Y=ox+S0[0]*s-g*70,oy+S0[1]*s+g*105
         if dr: [glow(im,X+70*g*i/14,Y-105*g*i/14,5,(255,90,40),.25*(1-i/14)) for i in range(1,14)]
-        glow(im,X,Y,34*(1+.05*math.sin(f*.8)),(255,70,24),1); glow(im,X,Y,10,(255,225,190),1); im=bloom(im,.5,150); yield f,finish(ring(im,X,Y,58,P.get('mark','STEPHENSON 2-18').upper(),ease((u-.18)/.12),(255,255,255),-1 if WIDE else -1),f)
+        glow(im,X,Y,34*(1+.05*math.sin(f*.8)),(255,70,24),1); glow(im,X,Y,10,(255,225,190),1); im=bloom(im,.5,150); yield f,finish(ring(im,X,Y,58,P.get('mark','STEPHENSON 2-18').upper(),ease((u-.18)/.12),(255,255,255),1 if WIDE else -1),f)
 FN={'cloud':cloud,'resize':resize,'point':point,'cluster':cluster,'infrared':infrared,'edge':edge,'starflight':starflight,'swallow':swallow,'limb':limb,'compare':compare,'hill':hill,'hillclose':hill,'camp':camp,'shore':shore,'jet':jet,'pull':pull,'dive':dive}
 for f,im in FN[shot]():
     t=os.path.join(OUT,f'.{f:05d}.jpg'); cv2.imwrite(t,im[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,96]); os.replace(t,os.path.join(OUT,f'{f:05d}.jpg'))

@@ -518,7 +518,6 @@
       "id": "s034",
       "type": "film",
       "shot": "dive",
-      "toward": "us",
       "gas": [
         [
           0.55,
@@ -938,11 +937,12 @@
       "id": "s062",
       "type": "film",
       "shot": "cloud",
-      "look": "push",
+      "look": "clearing",
       "narration": "Light from inside pushes the gas outward, while gravity slowly loses its grip.",
       "narrationDe": "Licht von innen drückt das Gas hinaus, die Schwerkraft verliert den Halt.",
       "narrationTr": "İçeriden gelen ışık gazı dışarı iter, kütleçekimi yavaş yavaş gücünü kaybeder.",
-      "seconds": 5.29
+      "seconds": 5.29,
+      "seed": 14
     },
     {
       "id": "s063",
