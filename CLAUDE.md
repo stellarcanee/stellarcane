@@ -37,3 +37,6 @@ One issue per episode, title `Bölüm: <id>`. Opening it draws the scene picture
 - The owner approves the Turkish text in chat before an episode is pushed, and looks at the pictures before `onay`.
 - Without the issue: Actions → Bölüm hattı → Run workflow with `komut` = `kontrol` (key check) or `dene` (voice test, nothing is saved).
 - Never put the voice sample or any key into this public repository.
+
+## Scene direction
+Read `.claude/skills/stellarcane-yonetmen/SKILL.md` before planning scenes. Explaining scenes (`hrd`, `gauge`, `sight`, `galaxy`, `cutaway`, `eclipse`, `profile`) live in `film/info.py`; `shore` takes `view`. Words on screen are timed with `said("word")`. `scripts/tekrar.py` reports look-alike scenes on the episode card.

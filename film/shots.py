@@ -101,7 +101,14 @@ def shore(p,W,H,n,pct,spp,facefile):
     px,py=(-.15 if wide else -.95),1.7; human((px,py,bz(px,py)-.015),math.pi-.10,p.get('person','Male_Adult_18'),dark=.55)
     L=area((40,300,75),(0,0,1),5.2e5,110,(1,.25,.08)); L.visible_camera=False; L.visible_glossy=False
     C=cam(S,(0,0,0),((94.5 if wide else 94.8),0,0),31 if wide else 27); sx=p.get('x',330 if wide else 120)
-    def at(k): # k = 0..1 through the shot
+    view=p.get('view')
+    def at(k): # k = 0..1 through the shot; "view": side = beside the person, high = crane, near = low and close
+        if view:
+            st.location=(sx,1900,R*(.50 if wide else .56)+40*k); st.rotation_euler=(0,.04*k,0); sea.location=(0,3000-1.5*k,0)
+            if view=='side': C.location=(px-2.0+.35*k,py-1.15,1.42+.04*k); C.rotation_euler=aim(C.location,(px+2.6,py+3.2,2.05)); C.data.lens=30
+            elif view=='high': C.location=(-1.5+1.2*k,-11+1.5*k,4.2+6.5*k); C.rotation_euler=aim(C.location,(0.6,30,4.6-1.5*k)); C.data.lens=27
+            else: C.location=(px+.45,py-3.1+.7*k,.42+.05*k+.55); C.rotation_euler=aim(C.location,(px+.75,py+3,2.0)); C.data.lens=28
+            return
         C.location=(-.55+.75*k,-8.0+(2.2 if wide else 2.5)*k,1.62+.12*k); st.location=(sx,1900,R*(.50 if wide else .56)+70*k); st.rotation_euler=(0,.04*k,0); sea.location=(0,3000-1.5*k,0)
     def face(f): im.image.filepath=f; im.image.reload()
     return S,at,face

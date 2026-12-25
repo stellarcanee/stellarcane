@@ -82,7 +82,7 @@ const Brand: React.FC<{ vertical: boolean }> = ({ vertical }) => (
 );
 
 /** What the viewer is looking at: real NASA image, or 3D animation (and whether it is to scale). */
-const FILM_TAG = { starflight: "REAL STAR POSITIONS · HIPPARCOS", hill: "ILLUSTRATION", hillclose: "ILLUSTRATION", camp: "ILLUSTRATION", shore: "IMAGINED VIEW", jet: "IMAGINED VIEW · NOT TO SCALE", pull: "TRUE RELATIVE SIZE", dive: "ILLUSTRATION", swallow: "STAR AND ORBITS TO SCALE", limb: "ILLUSTRATION", infrared: "ILLUSTRATION", edge: "ILLUSTRATION", compare: "TRUE RELATIVE SIZE", cloud: "ILLUSTRATION", resize: "ILLUSTRATION", point: "ILLUSTRATION", cluster: "ILLUSTRATION" } as const;
+const FILM_TAG = { starflight: "REAL STAR POSITIONS · HIPPARCOS", hill: "ILLUSTRATION", hillclose: "ILLUSTRATION", camp: "ILLUSTRATION", shore: "IMAGINED VIEW", jet: "IMAGINED VIEW · NOT TO SCALE", pull: "TRUE RELATIVE SIZE", dive: "ILLUSTRATION", swallow: "STAR AND ORBITS TO SCALE", limb: "ILLUSTRATION", infrared: "ILLUSTRATION", edge: "ILLUSTRATION", compare: "TRUE RELATIVE SIZE", cloud: "ILLUSTRATION", resize: "ILLUSTRATION", point: "ILLUSTRATION", cluster: "ILLUSTRATION", hrd: "REAL STAR DATA · HIPPARCOS", gauge: "PUBLISHED VALUES", sight: "NOT TO SCALE", galaxy: "ILLUSTRATION · DISTANCES TO SCALE", cutaway: "ILLUSTRATION · NOT TO SCALE", eclipse: "ILLUSTRATION", profile: "ILLUSTRATION" } as const;
 const tagFor = (scene: Scene, asset?: AssetEntry): string | null => {
   const hasAsset = !!asset;
   if (scene.type === "film") return scene.tag ?? FILM_TAG[scene.shot];

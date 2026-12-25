@@ -173,12 +173,13 @@
     {
       "id": "s009",
       "type": "film",
-      "shot": "dive",
-      "toward": "us",
+      "shot": "galaxy",
+      "mode": "star",
+      "l": 26.1,
+      "ly": 19000,
       "hit": true,
       "narration": "It has been racing toward us ever since.",
       "narrationDe": "Seitdem rast es auf uns zu.",
-      "narrationTr": "O zamandan beri bize doğru koşuyor.",
       "seconds": 2.88
     },
     {
@@ -199,20 +200,19 @@
     {
       "id": "s011",
       "type": "film",
-      "shot": "compare",
+      "shot": "gauge",
       "items": [
         {
-          "label": "Low estimate",
-          "r": 1500
-        },
-        {
-          "label": "High estimate",
-          "r": 2150
+          "label": "Stephenson 2-18",
+          "lo": 1480,
+          "hi": 2150,
+          "v": 1840,
+          "text": "1,480 to 2,150",
+          "at": "nobody"
         }
       ],
       "narration": "Nobody knows exactly how big it is. The estimates differ by hundreds of Suns.",
       "narrationDe": "Niemand weiß genau, wie groß er ist. Die Werte liegen Hunderte Sonnen auseinander.",
-      "narrationTr": "Kimse tam olarak ne kadar büyük olduğunu bilmiyor. Tahminler arasında yüzlerce Güneş fark var.",
       "seconds": 5.22
     },
     {
@@ -226,7 +226,8 @@
       "narration": "To find the real champion, we must first ask: where does a star even end?",
       "narrationDe": "Um den wahren Rekordhalter zu finden, fragen wir zuerst: Wo endet ein Stern?",
       "narrationTr": "Gerçek rekortmeni bulmak için önce şunu sormalıyız: Bir yıldız nerede biter?",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "view": "side"
     },
     {
       "id": "s013",
@@ -411,12 +412,10 @@
     {
       "id": "s025",
       "type": "film",
-      "shot": "resize",
-      "from": 150,
-      "to": 1700,
+      "shot": "hrd",
+      "mode": "giants",
       "narration": "The second clue is brightness. A cool star that still shines powerfully must be enormous.",
       "narrationDe": "Der zweite ist die Helligkeit. Ein kühler Stern, der stark leuchtet, muss riesig sein.",
-      "narrationTr": "İkinci ipucu parlaklık. Serin olduğu hâlde güçlü parlayan bir yıldız dev olmak zorundadır.",
       "seconds": 5.98
     },
     {
@@ -466,14 +465,11 @@
     {
       "id": "s030",
       "type": "film",
-      "shot": "resize",
-      "from": 1500,
-      "to": 1708,
-      "fill": 1.25,
+      "shot": "eclipse",
+      "side": 1,
       "music": "awe",
       "narration": "For years, videos and articles called it the largest star of all.",
       "narrationDe": "Jahrelang nannten ihn Videos und Artikel den größten Stern.",
-      "narrationTr": "Yıllarca videolar ve yazılar ona en büyük yıldız dedi.",
       "seconds": 4.46
     },
     {
@@ -517,27 +513,10 @@
     {
       "id": "s034",
       "type": "film",
-      "shot": "dive",
-      "gas": [
-        [
-          0.55,
-          0.18,
-          0.1
-        ],
-        [
-          0.5,
-          0.24,
-          0.12
-        ],
-        [
-          0.35,
-          0.12,
-          0.2
-        ]
-      ],
+      "shot": "sight",
+      "mode": "near",
       "narration": "With its data, UY Scuti turned out to be much closer to us.",
       "narrationDe": "Mit ihren Daten rückte UY Scuti viel näher an uns heran.",
-      "narrationTr": "Onun verileriyle UY Scuti'nin bize çok daha yakın olduğu ortaya çıktı.",
       "seconds": 4.08
     },
     {
@@ -730,7 +709,8 @@
       "narration": "But why would a star grow this large in the first place?",
       "narrationDe": "Aber warum wird ein Stern überhaupt so groß?",
       "narrationTr": "Peki bir yıldız neden bu kadar büyür?",
-      "seconds": 3.89
+      "seconds": 3.89,
+      "view": "high"
     },
     {
       "id": "s047",
@@ -797,29 +777,23 @@
     {
       "id": "s051",
       "type": "film",
-      "shot": "cloud",
-      "look": "core",
+      "shot": "cutaway",
+      "mode": "core",
       "tag": "ILLUSTRATION · NOT TO SCALE",
       "narration": "Then the hydrogen in its core runs out, and the core shrinks and heats up.",
       "narrationDe": "Dann geht im Kern der Wasserstoff aus. Der Kern schrumpft und wird heißer.",
-      "narrationTr": "Sonra çekirdeğindeki hidrojen biter. Çekirdek küçülür ve ısınır.",
       "seconds": 5.03
     },
     {
       "id": "s052",
       "type": "film",
-      "shot": "resize",
-      "from": 70,
-      "to": 1100,
-      "tint": [
-        1,
-        0
-      ],
+      "shot": "hrd",
+      "mode": "life",
       "hit": true,
       "narration": "The outer layers do the opposite. They swell, cool down, and turn red.",
       "narrationDe": "Die Hülle tut das Gegenteil. Sie schwillt an, kühlt ab und wird rot.",
-      "narrationTr": "Dış katmanlar tersini yapar. Şişer, soğur ve kızarır.",
-      "seconds": 4.78
+      "seconds": 4.78,
+      "tag": "ILLUSTRATION · REAL STAR DATA BEHIND"
     },
     {
       "id": "s053",
@@ -834,13 +808,13 @@
     {
       "id": "s054",
       "type": "film",
-      "shot": "edge",
-      "size": 1800,
-      "out": true,
+      "shot": "eclipse",
+      "side": -1,
+      "size": 1.35,
+      "planet": 0.07,
       "music": "tension",
       "narration": "Now back to our record holder. How solid is its crown?",
       "narrationDe": "Zurück zum Rekordhalter. Wie fest sitzt seine Krone?",
-      "narrationTr": "Şimdi rekortmenimize dönelim. Tacı ne kadar sağlam?",
       "seconds": 3.77
     },
     {
@@ -876,33 +850,35 @@
     {
       "id": "s058",
       "type": "film",
-      "shot": "resize",
-      "from": 1800,
-      "to": 1800,
-      "pulse": 0.22,
-      "fill": 0.66,
+      "shot": "sight",
+      "mode": "both",
       "narration": "If it is closer, it shrinks. If it is farther away, it grows.",
       "narrationDe": "Ist er näher, schrumpft er. Ist er ferner, wächst er.",
-      "narrationTr": "Daha yakınsa küçülür. Daha uzaksa büyür.",
       "seconds": 4.21
     },
     {
       "id": "s059",
       "type": "film",
-      "shot": "compare",
+      "shot": "gauge",
       "items": [
         {
-          "label": "2012",
-          "r": 2150
+          "label": "Study of 2012",
+          "lo": 2150,
+          "hi": 2150,
+          "v": 2150,
+          "text": "about 2,150",
+          "at": "one"
         },
         {
-          "label": "2026",
-          "r": 1840
+          "label": "Study of 2026",
+          "lo": 1480,
+          "hi": 2150,
+          "v": 1840,
+          "at": "twenty"
         }
       ],
       "narration": "One study gave more than two thousand Suns. In twenty twenty-six, a new one gave about eighteen hundred.",
       "narrationDe": "Eine Studie nannte über zweitausend Sonnen. Zweitausendsechsundzwanzig waren es rund achtzehnhundert.",
-      "narrationTr": "Bir çalışma iki binden fazla Güneş dedi. 2026'da yenisi yaklaşık bin sekiz yüz buldu.",
       "seconds": 6.93
     },
     {
@@ -936,13 +912,12 @@
     {
       "id": "s062",
       "type": "film",
-      "shot": "cloud",
-      "look": "clearing",
+      "shot": "cutaway",
+      "mode": "balance",
+      "tag": "ILLUSTRATION · NOT TO SCALE",
       "narration": "Light from inside pushes the gas outward, while gravity slowly loses its grip.",
       "narrationDe": "Licht von innen drückt das Gas hinaus, die Schwerkraft verliert den Halt.",
-      "narrationTr": "İçeriden gelen ışık gazı dışarı iter, kütleçekimi yavaş yavaş gücünü kaybeder.",
-      "seconds": 5.29,
-      "seed": 14
+      "seconds": 5.29
     },
     {
       "id": "s063",
@@ -954,7 +929,8 @@
       "narration": "So either this star breaks the rules, or our estimate is still too large.",
       "narrationDe": "Entweder bricht er die Regeln, oder unser Wert ist noch zu groß.",
       "narrationTr": "Yani ya bu yıldız kuralları bozuyor ya da tahminimiz hâlâ fazla büyük.",
-      "seconds": 4.97
+      "seconds": 4.97,
+      "view": "near"
     },
     {
       "id": "s064",
@@ -1021,27 +997,11 @@
     {
       "id": "s068",
       "type": "film",
-      "shot": "dive",
-      "gas": [
-        [
-          0.15,
-          0.35,
-          0.7
-        ],
-        [
-          0.2,
-          0.45,
-          0.55
-        ],
-        [
-          0.45,
-          0.2,
-          0.5
-        ]
-      ],
+      "shot": "galaxy",
+      "mode": "lmc",
+      "label": "WOH G64",
       "narration": "Its light travels for about a hundred and sixty thousand years to reach us.",
       "narrationDe": "Sein Licht reist etwa hundertsechzigtausend Jahre bis zu uns.",
-      "narrationTr": "Işığı bize ulaşmak için yaklaşık yüz altmış bin yıl yol alıyor.",
       "seconds": 5.1
     },
     {
@@ -1233,13 +1193,10 @@
     {
       "id": "s083",
       "type": "film",
-      "shot": "edge",
-      "size": 2100,
-      "out": true,
+      "shot": "profile",
       "music": "wonder",
       "narration": "So the edge we draw is a choice. It is simply where the gas becomes too thick to see through.",
       "narrationDe": "Der Rand ist also eine Wahl: dort, wo das Gas zu dicht wird, um hindurchzusehen.",
-      "narrationTr": "Yani çizdiğimiz kenar bir seçim. Gazın, arkasını göremeyeceğimiz kadar yoğunlaştığı yer.",
       "seconds": 6.24
     },
     {
@@ -1419,38 +1376,65 @@
     {
       "id": "s096",
       "type": "film",
-      "shot": "compare",
+      "shot": "gauge",
       "items": [
         {
-          "label": "Stephenson 2-18 ?",
-          "r": 1840
+          "label": "Stephenson 2-18",
+          "lo": 1480,
+          "hi": 2150,
+          "v": 1840,
+          "shaky": 1
         },
         {
           "label": "WOH G64",
-          "r": 1540
+          "lo": 1463,
+          "hi": 1617,
+          "v": 1540,
+          "at": "w"
         },
         {
           "label": "VY Canis Majoris",
-          "r": 1420
+          "lo": 1300,
+          "hi": 1540,
+          "v": 1420,
+          "at": "vy"
         }
       ],
       "narration": "W O H G sixty-four stands on firmer ground, and VY Canis Majoris on the firmest.",
       "narrationDe": "W O H G vierundsechzig steht fester, VY Canis Majoris am festesten.",
-      "narrationTr": "WOH G64 daha sağlam bir zeminde, VY Canis Majoris ise en sağlamında.",
       "seconds": 5.41
     },
     {
       "id": "s097",
       "type": "film",
-      "shot": "resize",
-      "from": 1420,
-      "to": 1840,
-      "pulse": 0.12,
-      "fill": 0.75,
+      "shot": "gauge",
+      "steady": true,
+      "items": [
+        {
+          "label": "Stephenson 2-18",
+          "lo": 1480,
+          "hi": 2150,
+          "v": 1840,
+          "to": 1370,
+          "toAt": "change"
+        },
+        {
+          "label": "WOH G64",
+          "lo": 1463,
+          "hi": 1617,
+          "v": 1540
+        },
+        {
+          "label": "VY Canis Majoris",
+          "lo": 1300,
+          "hi": 1540,
+          "v": 1420
+        }
+      ],
       "narration": "And one better distance could change the order again.",
       "narrationDe": "Und eine bessere Entfernung könnte alles wieder ändern.",
-      "narrationTr": "Ve daha iyi tek bir uzaklık ölçümü sırayı yeniden değiştirebilir.",
-      "seconds": 3.7
+      "seconds": 3.7,
+      "tag": "WHAT IF · ILLUSTRATION"
     },
     {
       "id": "s098",

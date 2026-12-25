@@ -167,10 +167,11 @@ jobs:
           R="$GITHUB_REPOSITORY"; L="$GITHUB_SERVER_URL/$R/actions/runs/$GITHUB_RUN_ID"
           if [ "$V" = success ] && [ "$IS" = resim ]; then
             pip install -q pillow; python3 scripts/tablo.py /tmp/resimler /tmp/tablo
+            { pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch && python3 scripts/tekrar.py "$EP" /tmp/resimler/uzun > /tmp/tekrar.md; } || echo "(Tekrar kontrolü bu kez çalışmadı.)" > /tmp/tekrar.md
             git config user.name "Stellarcane hattı"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -q --orphan resim; git rm -rfq .; cp /tmp/tablo/*.jpg .; git add -- *.jpg; git commit -q -m "Ön izleme (#$NO)"; git push -q -f origin "HEAD:refs/heads/onizleme-$NO"
             U="https://raw.githubusercontent.com/$R/$(git rev-parse HEAD)"
-            { echo "@$SAHIP 🖼️ **$EP: sahne resimleri hazır.** Beğendiysen \`onay\` yaz: ses ve videolar kendiliğinden üretilir."; echo; for f in *.jpg; do echo "![$f]($U/$f)"; done; } > /tmp/y.md
+            { echo "@$SAHIP 🖼️ **$EP: sahne resimleri hazır.** Beğendiysen \`onay\` yaz: ses ve videolar kendiliğinden üretilir."; echo; tail -40 /tmp/tekrar.md; echo; for f in *.jpg; do echo "![$f]($U/$f)"; done; } > /tmp/y.md
             gh issue comment "$NO" -R "$R" -F /tmp/y.md
           elif [ "$V" = success ]; then
             gh issue comment "$NO" -R "$R" -b "@$SAHIP ✅ **$EP hazır.** [Bu sayfanın en altından]($L#artifacts) \`video-$EP\` dosyasını indir. İçinde uzun video, Short'lar, Almanca ses ve iki dilde altyazı var."

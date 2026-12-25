@@ -39,7 +39,7 @@ for (const sh of shorts) {
 }
 const catalog = [...readFileSync("src/three/bodies.ts", "utf8").matchAll(/^ {2}(\w+): \{ name:/gm)].map((m) => m[1]);
 const TYPES = ["title", "image", "fact", "outro", "scene3d", "sky", "film", "clip"];
-const FILM = ["starflight", "hill", "hillclose", "camp", "shore", "jet", "pull", "dive", "swallow", "limb", "infrared", "edge", "compare", "cloud", "resize", "point", "cluster"];
+const FILM = ["starflight", "hill", "hillclose", "camp", "shore", "jet", "pull", "dive", "swallow", "limb", "infrared", "edge", "compare", "cloud", "resize", "point", "cluster", "hrd", "gauge", "sight", "galaxy", "cutaway", "eclipse", "profile"];
 const SHOTS = ["ladder", "closeup", "orbit", "rings", "lineup", "crowd", "engulf", "fill"];
 for (const s of ep.scenes ?? []) {
   if (!TYPES.includes(s.type)) errors.push(`${s.id}: bilinmeyen sahne türü "${s.type}"`);
@@ -115,6 +115,19 @@ if (!isTest(id) && !errors.length) {
       if (ratio > 0.85) similar.push(`Sahne sırası ${d} ile %${Math.round(ratio * 100)} aynı.`);
     }
   });
+}
+
+// ---------- 3b) the same composition again and again inside one episode ----------
+const FLAGS = ["mode", "view", "look", "ball", "lap", "count", "limit", "halo", "collapse", "out", "drift", "figure"];
+const comp = (s) => (s.type === "film" ? [s.shot, ...FLAGS.filter((k) => s[k] !== undefined).map((k) => (typeof s[k] === "string" ? s[k] : k)), s.items ? `x${s.items.length}` : ""].join("/") : null);
+if (!isTest(id) && ep.scenes?.length) {
+  const where = {};
+  ep.scenes.forEach((s, i) => { const c = comp(s); if (c) (where[c] ??= []).push(i); });
+  for (const [c, at] of Object.entries(where)) {
+    if (at.length > 4) similar.push(`${c} çekimi bu bölümde ${at.length} kez var (en çok 4): ${at.map((i) => ids[i]).join(", ")}. Başka açı ya da film/info.py'den bilgi veren bir sahne seç.`);
+    else if (at.length > 2) warnings.push(`${c} çekimi ${at.length} kez var: ${at.map((i) => ids[i]).join(", ")}`);
+    at.forEach((i, k) => { if (k && i - at[k - 1] < 3) warnings.push(`${ids[at[k - 1]]} ve ${ids[i]} art arda aynı çekim (${c}).`); });
+  }
 }
 
 // ---------- 4) length of the Shorts ----------

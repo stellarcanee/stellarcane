@@ -22,7 +22,10 @@ export type SceneBase = {
 export type FilmScene = SceneBase & {
   type: "film";
   /** hill / hillclose = person under the night sky · camp = ice-age camp · shore = person facing the giant star · jet = airliner over the star · pull = Sun vanishes before the giant · dive = flight through the stars */
-  shot: "starflight" | "hill" | "hillclose" | "camp" | "shore" | "jet" | "pull" | "dive" | "swallow" | "limb" | "infrared" | "edge" | "compare" | "cloud" | "resize" | "point" | "cluster";
+  shot: "starflight" | "hill" | "hillclose" | "camp" | "shore" | "jet" | "pull" | "dive" | "swallow" | "limb" | "infrared" | "edge" | "compare" | "cloud" | "resize" | "point" | "cluster" | "hrd" | "gauge" | "sight" | "galaxy" | "cutaway" | "eclipse" | "profile";
+  /** settings of the explaining scenes, see film/info.py */
+  mode?: "giants" | "life" | "near" | "both" | "star" | "lmc" | "core" | "balance";
+  max?: number; limitAt?: string; steady?: boolean; l?: number; ly?: number; side?: 1 | -1; planet?: number; view?: "side" | "high" | "near";
   /** cloud: which kind of gas and dust (list in film/render_film.py), other shape with another seed */
   look?: string;
   seed?: number;
@@ -57,7 +60,7 @@ export type FilmScene = SceneBase & {
   labels?: "in" | "on";
   sun?: "in" | "on";
   lines?: boolean;
-  items?: { label: string; r: number; text?: string; tint?: number }[];
+  items?: { label: string; r?: number; text?: string; tint?: number; lo?: number; hi?: number; v?: number; to?: number; toAt?: string; at?: string; shaky?: number; color?: number[] }[];
 };
 /** Real footage, found by scripts/find-clips.mjs (NASA first, then Pexels). `fallback` = NASA photo search if no footage fits. */
 export type ClipScene = SceneBase & { type: "clip"; query: string; source?: "nasa" | "pexels"; clipId?: string; fallback?: string; tone?: "any"; pick?: number; avoid?: string; show?: string; not?: string[]; photo?: { nasaId?: string; url?: string; credit?: string; real?: string; link?: string; title?: string } };

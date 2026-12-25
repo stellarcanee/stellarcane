@@ -5,7 +5,7 @@
 import sys, os, json, math, subprocess, glob, shutil
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); FPS=24; XF=12
 SIZE={'wide':(1920,1080),'tall':(1080,1920)}
-SLOW={'shore':6,'jet':12,'hillclose':10,'infrared':10,'cloud':40}            # pictures per parallel job
+SLOW={'galaxy':60,'shore':6,'jet':12,'hillclose':10,'infrared':10,'cloud':40}            # pictures per parallel job
 def episode(ep): d=os.path.join(ROOT,'public','episodes',ep); return d,json.load(open(os.path.join(d,'video.json')))
 def frames(d,s):
     t=os.path.join(d,'timing.json'); sec=json.load(open(t))['scenes'][s['id']]['duration'] if os.path.exists(t) else s['seconds']; return round(sec*FPS)+XF+2
@@ -304,6 +304,7 @@ def cluster(): # a group of red giants in dust; "drift": the group moves togethe
         if dr: [glow(im,X+70*g*i/14,Y-105*g*i/14,5,(255,90,40),.25*(1-i/14)) for i in range(1,14)]
         glow(im,X,Y,34*(1+.05*math.sin(f*.8)),(255,70,24),1); glow(im,X,Y,10,(255,225,190),1); im=bloom(im,.5,150); yield f,finish(ring(im,X,Y,58,P.get('mark','STEPHENSON 2-18').upper(),ease((u-.18)/.12),(255,255,255),1 if WIDE else -1),f)
 FN={'cloud':cloud,'resize':resize,'point':point,'cluster':cluster,'infrared':infrared,'edge':edge,'starflight':starflight,'swallow':swallow,'limb':limb,'compare':compare,'hill':hill,'hillclose':hill,'camp':camp,'shore':shore,'jet':jet,'pull':pull,'dive':dive}
+if shot not in FN: import info; info.use(globals()); FN.update(info.SCENES)
 for f,im in FN[shot]():
     t=os.path.join(OUT,f'.{f:05d}.jpg'); cv2.imwrite(t,im[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,96]); os.replace(t,os.path.join(OUT,f'{f:05d}.jpg'))
     for g in (range(f+1,min(B,f+STEP)) if STEP<999 else [q for q in range(A,B) if q!=f]): shutil.copy(os.path.join(OUT,f'{f:05d}.jpg'),os.path.join(OUT,f'{g:05d}.jpg'))
